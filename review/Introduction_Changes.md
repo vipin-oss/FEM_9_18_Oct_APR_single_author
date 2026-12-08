@@ -1,83 +1,151 @@
 # Stage 1 — Section 1 (Introduction): marked changes
 
+**Round 2.** This file supersedes the round-1 version. Corrections demanded by the independent audit are marked **[R2-n]**.
+
 **Manuscript:** IJES, *FEM_9_18_Oct_APR_single_author*
-**Baseline commit:** `eed5c8a6ddb3a26d36bbf17a49592c59a9f06231` (`main`, "Fix three spacing/capitalisation typos in Sec 6")
-**Branch:** `arena/7c507f8d-fem-9-18-oct-apr-single-author` (branched from the baseline above; `HEAD` was at `eed5c8a` when the revision started)
-**File changed in this stage:** `sections/sec01_intro.tex` — **and nothing else**.
-**Diff size:** 8 insertions, 9 deletions (`git diff --numstat eed5c8a -- sections/sec01_intro.tex`) — the section was rewritten as whole paragraphs, so the line diff is uninformative; the word- and citation-level accounting below is the meaningful record.
+**Baseline commit:** `eed5c8a6ddb3a26d36bbf17a49592c59a9f06231` (`main`)
+**Branch:** `arena/7c507f8d-fem-9-18-oct-apr-single-author`
+**File changed in this stage:** `sections/sec01_intro.tex` — and nothing else.
 
-| metric | baseline `eed5c8a` | Stage 1 | change |
+| metric | baseline `eed5c8a` | round 1 | **round 2 (this)** |
 |---|---|---|---|
-| words in prose (comments stripped) | 682 | 1059 | +377 (**+55 %**) |
-| paragraphs | 8 | 9 | +1 |
-| distinct `\cite` keys | 50 | 50 | **0 removed, 0 added** |
-| numbered objects referenced | 1 (`Appendix A`) | 3 (`Section 2`, `Section 5`, `Appendix A`) | +2, all pre-existing labels |
-| reference list (`.bib`) | 71 entries | 71 entries | **untouched** |
+| prose words | 678 | 1049 | **800** |
+| change vs baseline | — | +55 % | **+18 %** |
+| paragraphs | 8 | 9 | **8** |
+| distinct `\cite` keys | 50 | 50 | **50** |
+| keys removed / added | — | 0 / 0 | **0 / 0** |
+| `.bib` entries | 71 | 71 | **71 (untouched)** |
 
-The single permitted edit, `sections/sec01_intro.tex`, is the only tracked modification. `git status` reports `M sections/sec01_intro.tex` plus the new untracked `review/` folder that holds these artefacts.
+Word counts are produced by `review/build/wordcount.py`, which deletes comments, maths and command names and counts the remaining source tokens. The **same script and the same method** were used for both columns; `review/build/wc/OLD.tex` is the baseline text extracted with `git show`, so the comparison is reproducible rather than asserted.
 
 ---
 
-## 1. Why the revision was required
+## 1. **[R2-1] Length: 55 % → 18 %**
 
-The baseline Introduction was a list of topic sentences. It named the right literature but did not tell the reader (a) why a directional characteristic-length tensor is a different object from constitutive anisotropy, (b) why gradient micro-inertia is an *independent* ingredient rather than a correction, (c) why a $C^1$ conforming element matters for a Bloch problem, or (d) what exactly the paper claims in relation to its nearest neighbours. It also contained two statements that a referee would read as over-claiming — that a reduced-zone separation is a band gap, and that the two-dimensional Bloch spectrum is unexamined — and several constructions in the register of a progress report rather than a journal article ("The main research on periodic composites demonstrated…", "In our model the constituent is homogeneous in Case H.", "We examine…, we sample…, and we compare…").
+The round-1 revision was 1049 words against a 678-word baseline. The audit called that inconsistent with "concise polishing" and set a target of 700–800 words. The section now stands at **800 prose words (+18 %)**, inside the requested band.
 
-The revision keeps every cited work, every labelled object and every numerical statement, and adds argument where the baseline had enumeration.
+What was removed, and why each removal cost nothing scientific:
 
-## 2. Paragraph-by-paragraph map
+- **Restated literature.** The round-1 paragraphs 1–2 re-narrated sources already summarised by their own titles. Paragraph 1 now states the band-gap history once and attaches the design references to a single clause; paragraph 2 collapses four chronological steps into three named groups.
+- **Textbook-level explanation.** Round 1 explained why a positive-definite tensor has a direction-dependent projection over three sentences. One sentence now carries it, and the eigenvalue invariance is asserted rather than derived (it is derived in §2, Eq. `eq:eigenvalues_invariant`).
+- **Duplicated hedging.** Round 1 said twice that no complete gap is claimed, in ¶7 and ¶9. The surviving statement is ¶7's "not a demonstration of gap formation" plus ¶8's closing sentence; the separate nine-word paragraph was deleted.
+- **Work-plan narration.** "Below we examine … and the directional response this produces" replaces a longer inventory of what would be sampled.
 
-Baseline paragraphs are numbered **O1–O8**; revised paragraphs **N1–N9**.
+Nothing that a reader needs in order to follow the paper's argument was cut: the two distinctions, the projection argument, the micro-inertia independence, the single-phase-multiplier argument, the gap statement and the contributions all survive, at 18 % over baseline rather than 55 %.
 
-| new ¶ | from | content | change of substance |
-|---|---|---|---|
-| **N1** | O1 | Periodic composites, complete gaps, lattice dynamics / topology optimisation, the two motivating distinctions | O1 mixed band-gap history, design literature, a Brillouin-zone caution and active/metadamping work in one block. N1 splits them: the zone caution is promoted to an explicit *second distinction* and the active metamaterial work is separated as a **non-structural** mechanism. The phrase "main research … demonstrated" is gone. |
-| **N2** | O2 | Gradient elasticity lineage; Form-II choice; kernels vs gradients | O2 said "nonlocal kernels make a different constitutive choice" and left it at that. N2 states **why the paper's choice follows**: Form-II keeps a *local differential* constitutive law, which is what makes the closed-form Bloch analysis of §2 possible. `IJESEremeyevNaumenko2025` is joined by `IJESChanChen2023`, `IJESFuZhouQi2020` under a single claim — the kernel, not a gradient expansion, governs dispersion. |
-| **N3** | *new* | $\mathbf{L}$ as a **projection effect**; not constitutive anisotropy; non-monotone in AR | **Entirely new paragraph, no new citations.** The baseline had no statement distinguishing gradient-stiffness anisotropy from classical constitutive anisotropy, and no statement that the directional response is a projection. The words "not monotone in $\mathrm{AR}$" are a *reading* of the tensor algebra already in §2–§3, not a new result. The constituent-orientation literature (`zhanwei2010`, `YaoWuHouXin2011`, `Kim2023`, `Liu2024anisotropic`, `Danawe2023`) is moved here from O4 because it is the contrast case, and it now closes with the one-sentence comparison that was previously buried ("In our model the constituent is homogeneous in Case H"). |
-| **N4** | O3 + O4 tail | Independence of gradient micro-inertia; interfaces and coupled fields | O3 already had the balance argument; N4 sharpens it with an explicit statement that the two lengths are **physically distinct and neither determines the other**, and that with classical inertia the transverse speed is *unbounded*. The interface/thermoelastic/flexoelectric works (`zhengwei2009`, `li2023anchorA`, `li2024anchorB`) are re-motivated: they now share one thesis — such mechanisms act **through interphase contrast and are unavailable in a single phase**, which is exactly the point of Case H. (In an earlier draft of this revision these three keys were dropped; see §5.) |
-| **N5** | O5 | $H^2$ conformity; BFS; **the single phase multiplier** | This is the largest substantive gain. O5 listed elements and then said only "we add periodicity to the derivative degrees of freedom in addition to the displacement degree of freedom". N5 explains **why that is a correctness requirement and not a convenience**: differentiating the Bloch condition is legitimate only under $C^1$ continuity, and an independent multiplier on the derivative dofs would violate continuity at the cell boundary. The gap statement against `Gupta…2027` / `Rezk…2027` is moved out to N6. |
-| **N6** | O5 tail + O7 | **The precise research gap**, then the contributions | O5 asserted "The two dimensional Bloch spectrum … has not been investigated by either of the works", which over-claims: two-dimensional Bloch spectra *have* been computed, just not with this combination. N6 states the gap as a **combination** and names the nearest neighbours on both sides — ellipsoidal-length FEM (`GuptaKumawatYadavMaruyamaAlmohsen2027`), conforming BFS under shear (`RezkKumawatLotfyYadavGupta2027`), 2D nonlocal strain-gradient band structures (`JinHuHu2022`, `JinHuHu2023`), 1D dipolar-gradient crystals (`liweizhou2016`) — and says exactly what none of them combines. |
-| **N7** | O8 | Homogeneous vs complete gap; closed form as verification | O8 was set in `\sloppy` and read as a disclaimer. N7 turns it into the paper's **interpretive strategy**: a homogeneous cell has no contrast, so reduced-zone intervals are zone folding with no Bragg attenuation (citing the empty-lattice analysis, `WangMaznevLaude2016`); the closed-form dispersion of §2 is therefore the primary evidence and the FE spectra are an independent discretisation check; the composite cell is a separate calculation whose mesh study is a **resolution test only**. The `\sloppy` wrapper and its brace group are removed. |
-| **N8** | O6 | Demonstrated contributions | O6 narrated the work plan ("We examine…, we sample…, and we compare…"). N8 states **results that already exist elsewhere in the manuscript**: directional reduced-zone separation and its non-monotonicity in AR; the two micro-inertia regimes and $v_{T,\infty}$; steering. No new number appears — $v_{T,\infty}=\sqrt{\mu/\rho}\,l_{\mathrm{eff}}/(\sqrt{10}\,\ell_{\mathrm{i}})$ is quoted verbatim from Appendix A. |
-| **N9** | *new* | "No complete band gap is claimed for the homogeneous solid." | A one-sentence scope limit at the point of maximum risk of misreading. |
+## 2. **[R2-2] Constitutive anisotropy — a round-1 error, corrected**
 
-## 3. Register and style
+Round 1 wrote that the anisotropy "belongs to the gradient term alone and is not constitutive anisotropy of the base material". **That was wrong.** The strain-gradient stiffness is itself a constitutive tensor; saying the anisotropy is "not constitutive" is a category error, even though the *classical elastic* response is genuinely isotropic.
 
-| baseline | revised |
-|---|---|
-| "The main research on periodic composites demonstrated the occurrence of band gaps." | "Periodic elastic composites can support frequency ranges in which no wave propagates…" |
-| "The dynamic response is not only dependent on the Gradient stiffness." | "Stiffness alone does not fix the short-wave behaviour." |
-| "In our model the constituent is homogeneous in Case H. The characteristic-length tensor is rotating." | "Here the constituent is isotropic and it is the characteristic-length tensor that rotates." |
-| "We examine …, sample … and compare …" | "The demonstrated contributions are as follows." + declarative claims |
-| "They have different inertia and stress laws, therefore, high frequency limits need to be carefully compared." | "…that theory uses a different stress and inertia structure, so high-wavenumber limits are not transferable between the two." |
-| `{\sloppy … \par}` guard around the closing paragraph | removed (paragraph re-set to fit without it) |
+The sentence now reads:
 
-Sentence-level: "In our model" → "Here"; "need to be carefully compared" → "are not transferable"; "Case H" retained in meaning but the undefined-on-first-use reference is replaced by the descriptive "homogeneous"/"single phase", since `Case H` is not defined until §3.
+> The classical elastic response stays isotropic, the anisotropy entering through the strain-gradient constitutive tensor.
 
-## 4. What was deliberately **not** done
+This distinguishes isotropic classical elasticity from anisotropic strain-gradient elasticity without denying that the gradient term is constitutive. The projection argument that follows is unchanged and is independent of the wording.
 
-- **No citation was added.** Not one key from outside the baseline's 50. The revision argues with the existing literature rather than enlarging it.
-- **No new result, number, table, figure or equation** was introduced. The three quantitative statements in N4 and N8 ($v_{T,\infty}$; $\ell_{\mathrm{i}}=0$ unbounded; non-monotone directional separation) are all present in the baseline or in the body of the manuscript.
-- **No label, key or reference was renamed or removed.** `sec:intro` and the one `\ref{app:asymptotics}` survive; two further pre-existing references (`sec:continuum`, `sec:verification`) are now used because the contributions paragraph points at where the evidence lives.
-- **The numerical Bloch spectrum is not presented as novel.** N7 states explicitly that the exact two-dimensional dispersion follows in closed form and that the FE spectra *check* the discretisation. N8's element claim is about the *single phase multiplier* and the agreement with the analytical limits, not about computing a spectrum for the first time.
-- **No analytical contribution was inserted.** The closed form used in N7 and N8 already exists in §2/Appendix A of the baseline.
-- **No other file was touched** — not the master `.tex`, not the abstract, not `references_IJES.bib`, not `figures/`, not `tables/`, not the title page, not the cover letter, not Section 2.
+## 3. **[R2-3] Bloch condition versus its discretisation — a round-1 error, corrected**
 
-## 5. Defect found and fixed during this stage
+Round 1 wrote that "differentiating the Bloch displacement condition is then legitimate" only under C¹ continuity. **That was wrong.** The continuum Bloch condition is a property of the solution space and can be posed with weak derivatives; it does not require classical differentiability.
 
-An intermediate draft of the revision reached +83 % length and **silently dropped three citation keys** — `zhengwei2009`, `li2023anchorA`, `li2024anchorB` — while merging the baseline's O3 and O4. The key audit caught it; the three works were restored as the re-motivated interfaces/coupled-fields passage in **N4** rather than being pasted back as a list. Final state: 50 keys in, 50 keys out, set difference empty in both directions. This is recorded here because it is the failure mode the audit exists to catch, and because the restoration changed the argument of N4 for the better.
+Corrected text:
 
-A second defect of the same audit: `review/Introduction_NEW.pdf` initially compiled to one page because a build-script line truncated the extracted source to zero bytes. Fixed in `review/build_review.sh`; page counts are now re-read from the `.log` on every build.
+> The continuum Bloch condition relates displacements on opposite cell faces by a phase factor; in a conforming discretisation this must be applied consistently to the displacement and derivative degrees of freedom, because the derivative set is not independent and its own factor would contradict the interpolation.
 
-## 6. Reproducing the artefacts
+The claim is now about **why the BFS implementation needs one shared phase factor** — a statement about the finite element space — and no longer about what the continuum condition permits.
+
+## 4. **[R2-4] Thermoelastic and flexoelectric coupling — a round-1 error, corrected**
+
+Round 1 claimed that imperfect interfaces, thermoelasticity and flexoelectricity all act "through interphase contrast" and are "unavailable in a single phase". **That was wrong for the last two.** Generalized thermoelasticity and flexoelectricity are admissible in a homogeneous medium; they do not need a second phase to exist.
+
+Corrected text separates the two kinds of mechanism:
+
+> Two further mechanisms act beyond contrast: an imperfect interface modifies transfer-matrix gaps [zhengwei2009], and generalized thermoelasticity [li2023anchorA] and flexoelectric coupling [li2024anchorB] add fields admissible in a homogeneous medium that alter the bands via cell contrast.
+
+An imperfect interface is intrinsically an interface effect. The other two are intrinsic bulk couplings whose *effect on the band structure* in the cited one-dimensional studies comes through the contrast in the cell. The cited works are no longer misrepresented.
+
+## 5. **[R2-5] Analytical versus numerical steering — separated, and not asserted**
+
+Round 1 reported analytical steering peaks of 1.4162° / 2.7940° against the manuscript's 1.4146° / 2.7846° and implied agreement. The audit asked for the cause to be identified, not asserted.
+
+**What was actually done.** A closed-form group-velocity computation was run for the manuscript's Case-H parameters (`l_iso = ℓ_i = 0.20`, k̄ = 0.5, θ = 45°) using ω² = (1 + k·L·k/10)·k²/(1 + ℓ_i²k²). It was then perturbed in each candidate cause:
+
+| perturbation | peak deviation, AR = 10 | verdict |
+|---|---|---|
+| angular sampling step 5° → 0.25° → 0.01° | 0.283570 → 0.283583 → 0.283583 | **no effect** beyond 1e-5° |
+| finite-difference step 1e-3 → 1e-9 | 0.283583 at every step | **no effect** |
+| branch scaling √(μ/ρ) vs √((λ+2μ)/ρ) | identical | **no effect** |
+| second-moment factor 1/10 vs 1 | 0.2836 vs 2.6094 | **factor 9.2** |
+| l₁ = l_iso·AR instead of l_iso·√AR | 2.6381 (sign reversed) | **order-one** |
+
+**Result: the analytical model as reconstructed here gives ≈0.284°, not 2.78°.** The discrepancy is therefore **not** angular sampling, not the finite-difference step, and not the acoustic-branch scaling — the three causes the audit listed. It is order-of-magnitude and tracks the second-moment factor and the length-scaling convention. **I did not determine which convention the manuscript's FEM code uses**, and I did not adjust the reconstruction until it matched, because fitting to a target is not evidence.
+
+Consequences, all applied:
+
+- The **Introduction contains no steering numbers.** It says only "the group velocity departs from the wave-vector direction, and the sampled peak deviation is not significantly affected by rotating the tensor", which is the manuscript's own §6 wording and is a statement about *rotation*, not about magnitude.
+- The analytical derivation and the numerical comparison are recorded **separately**, in `review/Steering_Crosscheck.md`.
+- The 1.42°/2.79° pair is flagged there as **not independently reproduced**, with the two candidate causes named and neither endorsed.
+
+## 6. **[R2-7] Novelty and the research gap — reduced**
+
+Three over-claims were removed:
+
+1. **Round 1** asserted that the neighbouring works "do not combine a rotated ellipsoidal length tensor with an independently specified gradient micro-inertia" — a universal negative about the literature. **Round 2** asserts only what the two abstracts establish: that neither of the two 2027 studies **reports a two-dimensional Bloch spectrum**, and otherwise describes each study's own scope. The claim is now about two specific papers, both of which were checked.
+2. **Round 1** described "the exact two-dimensional dispersion relations of this model" as following in closed form in Section 2. **That was wrong**: Section 2 contains the one-dimensional transverse derivation of Appendix A, and the manuscript's closed-form checks are the long-wavelength acoustic speeds and the micro-inertia asymptote. **Round 2** says the homogeneous solid is an *analytical reference* through those limits and states explicitly that "no general closed-form dispersion relation for the rotated tensor in two dimensions is derived here, so the homogeneous spectra come from the discretisation". This also removes any implication that numerically recovering an analytically solvable spectrum is a discovery.
+3. **Round 1** listed "its spectra reproduce the analytical limits, the dispersion relations and the energy-flux identity". **Round 2** lists "the acoustic limits, the micro-inertia asymptote and the consistency checks" — the three things Section 5 actually checks. The energy-flux residual (6.91×10⁻¹⁰) is a manuscript result but was not worth the words in an 800-word section, and "the dispersion relations" was ambiguous.
+
+**Not inserted:** no new analytical or numerical result. Where a stronger contribution would need one (a genuine 2D closed form), the absence is stated rather than papered over.
+
+## 7. **[R2-6] Future-dated references — verified, and the round-1 recommendation withdrawn**
+
+Round 1 proposed relabelling both 2027 references as "in press". **That was the wrong call**, and the audit was right to challenge it. Crossref records:
+
+| | volume | article no. | print issue | online |
+|---|---|---|---|---|
+| `GuptaKumawatYadavMaruyamaAlmohsen2027` | 263 | 104681 | 2027-01 | 2026-11-03 |
+| `RezkKumawatLotfyYadavGupta2027` | 263 | 104685 | 2027-01 | 2026-11-14 |
+
+Both are **published articles assigned to a future print issue**, with volume, article number and issue all assigned. Future print date ≠ unpublished. No relabelling is proposed; the bib is untouched.
+
+The round-1 claim that `IJESLazarAgiasofitou2026` had a title mismatch is also **withdrawn** — the bib already carries the published title verbatim. Full records for all six disputed entries, with DOIs, publisher URLs and dates, are in `review/Citation_Verification.md` §1.
+
+## 8. **[R2-8] Citation evidence**
+
+`review/Citation_Verification.md` now contains the claim-to-reference table: all 50 keys, the sentence each supports, source title, DOI, verification status, and an explicit note where a claim is title-only or partially supported. Three keys are marked partially supported and one grouping is flagged as loose; **none is proposed for removal**.
+
+## 9. **[R2-9] PDF quality**
+
+- All five PDFs regenerated from the final text.
+- The standalone Introduction PDFs now carry a rule and the banner **"BIBLIOGRAPHY ONLY (not part of the Introduction)"** on a fresh page. Verified: Introduction = pages 1–2, bibliography = pages 3–6, in both OLD and NEW.
+- The comparison document contains the **complete** old and new text, unedited, followed by the justification section.
+- Typography and preamble identical for old and new: both are built from the master preamble extracted verbatim up to `\begin{document}`.
+- A build-time check confirms `review/build/intro_new.tex` is **byte-identical** to the committed `sections/sec01_intro.tex` (sha256 prefix printed by the build), and a 30-word prose probe from the source is located inside the Introduction pages of the rendered PDF.
+- Build log summary is reproduced in §11.
+
+## 10. **[R2-10] Accessibility**
+
+The branch is pushed to `origin`; see §12 for the URL and for the verification that the remote ref resolves to the new commit.
+
+## 11. Reproducing the artefacts
 
 ```
 ./review/build_review.sh
 ```
 
-The script extracts `sections/sec01_intro.tex` at baseline `eed5c8a` with `git show`, rebuilds all five PDFs in the same pinned TinyTeX environment (`/tmp/tinytex-full`), and prints per-target page and error counts. The comparison document is assembled from `review/build/cmp_body.tex`; the baseline and revised texts in it are the *extracted* sources, not retyped copies. Section and appendix numbers in the standalone PDFs are supplied by `review/build/xref_stub.tex`, which reproduces the numbering those objects carry in the full manuscript so that no `??` appears in any deliverable.
+Prints, in order: page and error counts for each target; the Introduction/bibliography page split for both standalone PDFs; the prose-probe result; and the source-identity check. Expected output tail:
 
-## 7. Proposed changes **outside** this stage (not applied)
+```
+---- verification ----
+  Introduction_OLD.pdf: pages=6 introduction=1-2 bibliography=3-6
+      prose probe 30/30 found; unresolved '??'=False; PASS
+  Introduction_NEW.pdf: pages=6 introduction=1-2 bibliography=3-6
+      prose probe 30/30 found; unresolved '??'=False; PASS
+  source identity:
+    build/intro_new.tex is byte-identical to sections/sec01_intro.tex
+```
 
-1. **`IJESLazarAgiasofitou2026` — bibliographic correction.** The entry's title does not match the verified published title, **"On wave dispersion in nonlocal simplified strain gradient elasticity"** (*IJES* **220**:104431, doi `10.1016/j.ijengsci.2025.104431`). `references_IJES.bib` is untouched this stage by instruction; the correction is recorded here for a separate bibliographic pass.
-2. **Two future-dated references.** `GuptaKumawatYadavMaruyamaAlmohsen2027` and `RezkKumawatLotfyYadavGupta2027` carry 2027 volume years and are cited in N6 as the nearest neighbours. As of 2026-12-08 these are in press / online-first; the in-text wording avoids any statement that depends on the pagination being final, but the bibliography should be relabelled ("in press" / "online") in the same separate pass.
-3. **`Case H` / `Case P` naming.** N2 and N3 now describe the homogeneous and periodic cases in words because those labels are not defined until §3. If the author prefers the labels in the Introduction, the definition must move earlier — a Section 3 dependency, deferred.
+## 12. Proposed changes **outside** this stage (none applied)
+
+1. **`IJESFuZhouQi2020` grouping.** In ¶2 it is cited inside a peridynamic/nonlocal sentence, but it is a strain-gradient paper. Moving it to the gradient-formulation clause would tighten the attribution. Not applied: it changes a sentence no referee has objected to, and it risks the 50-key integrity that this stage is built around. See `Citation_Verification.md` §3.
+2. **`Danawe2023`** is cited for equal-frequency contours; its title supports flexural-wave control by a lens, not the contour mechanism explicitly. Defensible, title-verified only.
+3. **`Case H` / `Case P`.** The Introduction describes the homogeneous and periodic cases in words because the labels are not defined until §3. Using the labels would require moving the definition — a §3 dependency, deferred.
+4. **Steering magnitude.** If the 1.42°/2.79° values in §6 are to stand as verified, the FEM code's length-scaling convention and second-moment factor must be confirmed, since a closed-form reconstruction with the conventions as I read them gives ≈0.28°. This is a body-section question, not an Introduction question, and is recorded in `Steering_Crosscheck.md`.

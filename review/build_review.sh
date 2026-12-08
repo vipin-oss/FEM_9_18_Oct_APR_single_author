@@ -47,6 +47,15 @@ build_standalone () {   # $1 = tag, $2 = body file, $3 = title
     printf '\\let\\cite\\citep\n'
     cat "$B/xref_stub.tex"
     cat "$2"
+    cat <<'BANNER'
+
+\clearpage
+\begin{center}
+\rule{0.55\textwidth}{0.4pt}\\[0.5ex]
+\textbf{BIBLIOGRAPHY ONLY} \quad (\textit{not part of the Introduction})
+\end{center}
+\vspace{1ex}
+BANNER
     printf '\\bibliographystyle{elsarticle-num}\n\\bibliography{references_IJES}\n\\end{document}\n'
   } > intro.tex
   pdflatex -interaction=nonstopmode intro.tex > p1.log 2>&1
@@ -145,5 +154,19 @@ cp "$B/new/intro.pdf"   "$OUT/Introduction_NEW.pdf"
 cp "$B/cmp/cmp.pdf"     "$OUT/Introduction_COMPARE.pdf"
 cp "$B/old_ms/02_Blinded_Manuscript_IJES.pdf" "$OUT/Manuscript_OLD.pdf"
 cp "$B/new_ms/02_Blinded_Manuscript_IJES.pdf" "$OUT/Manuscript_NEW_Stage1.pdf"
+# ---- verification: text identity and Introduction page ranges ---------------
+echo ""
+echo "---- verification ----"
+cd "$REPO"
+PYTHONPATH=/tmp/pdftools python3 review/build/verify_pdf.py
+
+echo "  source identity:"
+if diff -q sections/sec01_intro.tex review/build/intro_new.tex >/dev/null; then
+  echo "    build/intro_new.tex is byte-identical to sections/sec01_intro.tex"
+  echo "    sha256 $(sha256sum sections/sec01_intro.tex | cut -c1-32)"
+else
+  echo "    MISMATCH between committed source and built source"
+fi
+
 echo "---- deliverables ----"
 ls -l "$OUT"/*.pdf
