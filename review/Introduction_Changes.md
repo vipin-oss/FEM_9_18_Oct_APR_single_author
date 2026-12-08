@@ -11,7 +11,7 @@
 | words in prose (comments stripped) | 682 | 1059 | +377 (**+55 %**) |
 | paragraphs | 8 | 9 | +1 |
 | distinct `\cite` keys | 50 | 50 | **0 removed, 0 added** |
-| numbered objects referenced | 1 (`Appendix A`) | 4 (`Section 2`, `Section 5`, `Appendix A`, `Table 2`) | +3, all pre-existing labels |
+| numbered objects referenced | 1 (`Appendix A`) | 3 (`Section 2`, `Section 5`, `Appendix A`) | +2, all pre-existing labels |
 | reference list (`.bib`) | 71 entries | 71 entries | **untouched** |
 
 The single permitted edit, `sections/sec01_intro.tex`, is the only tracked modification. `git status` reports `M sections/sec01_intro.tex` plus the new untracked `review/` folder that holds these artefacts.
@@ -57,7 +57,7 @@ Sentence-level: "In our model" → "Here"; "need to be carefully compared" → "
 
 - **No citation was added.** Not one key from outside the baseline's 50. The revision argues with the existing literature rather than enlarging it.
 - **No new result, number, table, figure or equation** was introduced. The three quantitative statements in N4 and N8 ($v_{T,\infty}$; $\ell_{\mathrm{i}}=0$ unbounded; non-monotone directional separation) are all present in the baseline or in the body of the manuscript.
-- **No label, key or reference was renamed or removed.** `sec:intro` and the one `\ref{app:asymptotics}` survive; three further pre-existing references (`sec:continuum`, `sec:verification`, `tab:consistency_suite`) are now used because the contributions paragraph points at where the evidence lives.
+- **No label, key or reference was renamed or removed.** `sec:intro` and the one `\ref{app:asymptotics}` survive; two further pre-existing references (`sec:continuum`, `sec:verification`) are now used because the contributions paragraph points at where the evidence lives.
 - **The numerical Bloch spectrum is not presented as novel.** N7 states explicitly that the exact two-dimensional dispersion follows in closed form and that the FE spectra *check* the discretisation. N8's element claim is about the *single phase multiplier* and the agreement with the analytical limits, not about computing a spectrum for the first time.
 - **No analytical contribution was inserted.** The closed form used in N7 and N8 already exists in §2/Appendix A of the baseline.
 - **No other file was touched** — not the master `.tex`, not the abstract, not `references_IJES.bib`, not `figures/`, not `tables/`, not the title page, not the cover letter, not Section 2.
