@@ -281,7 +281,7 @@ All six documents build with the same toolchain (TeX Live 2024, pdfTeX 1.40.26, 
 
 ## I. Final revision after the independent audit: evidence
 
-The audit of the 2.5-page expansion (commit `3f8a7a0`) returned "revision required". The Introduction was then rewritten as one integrated narrative; `Introduction_Changes.md` Part G lists what changed and why. This section is the evidence pack for the next audit.
+The audit of the 2.5-page expansion (commit `3f8a7a0`) returned "revision required". The Introduction was then rewritten as one integrated narrative; `Introduction_Changes.md` Part G lists what changed and why. This section is the evidence pack for the next audit. **This section records the revision committed as `1280973`.** The targeted patch that followed the reviewer's inspection is recorded in Section J, which supersedes the affected rows of §I.2 and the hash table of §I.4.
 
 ### I.1 Compiled length
 
@@ -357,3 +357,67 @@ Statements that are supported by the manuscript rather than by a citation:
 4. Is the qualified energy-flux sentence (¶7) correctly stated: lossless medium, cell-averaged flux and energy density, single propagating branch?
 5. Is the 2.333-page length (1501 words) within the requested 2–2.5 pages, and is the length used for substance rather than for repetition?
 6. Is the citation evidence sufficient — in particular the abstract-level support for `IJESChanChen2023`, `IJESAyad…2020`, `IJESBadinoBacigalupo2026`, `IJESZhaoZhangWuHu2026` and `RosiAuffray2019`, and the title-level support for the remaining keys?
+
+---
+
+## J. Targeted patch after the reviewer's inspection: evidence
+
+The reviewer accepted the revision committed as `1280973` and requested five targeted corrections; `Introduction_Changes.md` Part H lists them verbatim. This section is the evidence for the patched text. **Section I above records the state at `1280973`**; the rows of §I.2 affected by the patch are ¶2 (phase speed), ¶3 (non-spherical **L**), ¶5 (boundary-term cancellation), ¶7 (steering sentence) and ¶9 (complete-gap claim), and the hash table of §I.4 is the one of that commit.
+
+### J.1 Wording as rendered
+
+Each replacement was checked on the rendered PDFs by text extraction (whitespace and hyphenated line breaks normalised):
+
+| check | `Manuscript_NEW_Stage1.pdf` | `Introduction_NEW.pdf` | `Introduction_COMPARE.pdf` |
+|---|---|---|---|
+| six new spans present | yes | yes | yes |
+| seven superseded spans absent from the Introduction | yes | yes | yes |
+
+The sentence "No homogeneous configuration has a complete band gap." still occurs on page 16 of the manuscript because Section 6 (`sections/sec06_results.tex`, line 40) contains it. It is no longer in the Introduction (pages 1–3). That body sentence was not changed, because other sections are outside Stage 1.
+
+### J.2 Compiled length
+
+Method unchanged (`review/tools/measure_intro.py`, heading to the last line of the last paragraph, text-area height 697.89 pt).
+
+| document | heading | last line of the last paragraph | length |
+|---|---|---|---|
+| `Manuscript_NEW_Stage1.pdf` at `1280973` | page 1, 57.9 % down | page 3, 89.1 % down | 1628.1 pt = 2.333 pages |
+| **`Manuscript_NEW_Stage1.pdf` (patched)** | page 1, 57.9 % down | page 3, 95.3 % down | 1656.9 pt = **2.374 pages** |
+| `Introduction_NEW.pdf` (standalone, patched) | page 1, 15.6 % down | page 3, 53.9 % down | 1662.6 pt = 2.382 pages |
+
+Prose words: 1508 (1501 at `1280973`; 1564 in the expansion; 710 at round 3; 678 at the baseline). The seven additional words and the reflow of ¶7 account for the 0.041-page increase; no words were removed to compensate.
+
+### J.3 Scientific effect of the five corrections
+
+| # | correction | what it changes in the claim | where the manuscript supports the new wording |
+|---|---|---|---|
+| 1 | "can depend on wavelength" | no longer excludes a cancellation between gradient stiffness and gradient micro-inertia | §2 (`eq:strain_energy_W`, `eq:kinetic_energy_T`); Appendix A (`eq:appA_vp`) |
+| 2 | steering sentence | equal-frequency contours are generally non-circular; the group velocity can deviate from the wave-vector direction; the deviation may vanish along principal or symmetry directions | §3 (`eq:group_velocity`, `eq:steering_angle`); §6 (zero deviation at $\mathrm{AR}=1$; deviation field mirror co-symmetric, line 116); `Steering_Crosscheck.md` (field antisymmetric about the mirror axes of the rotated tensor) |
+| 3 | boundary-term clause removed | the cancellation of the natural boundary terms is no longer asserted in the Introduction | §4 keeps the statement; no change was made there |
+| 4 | "No complete band gap is found in the investigated homogeneous configurations" | a statement about the investigated configurations, not a general proof | §6 ("No homogeneous configuration has a complete band gap", Table `tab:gap_summary`); Appendix C |
+| 5 | "a length tensor with unequal principal values" | two-dimensional terminology; the tensor is not a three-dimensional object | §2 (`eq:L0_mat`, `eq:volume_equivalent`, `eq:eigenvalues_invariant`) |
+
+### J.4 Citation integrity
+
+Distinct keys **50**, `\cite` instances **50**, key set identical to the baseline (`removed = []`, `added = []`); every key resolves in `references_IJES.bib` (71 entries, file unmodified). Cross-references `sec:continuum`, `sec:verification`, `app:asymptotics`, `app:energy_flux` are unchanged and resolve. No citation was added, removed or moved by the patch.
+
+### J.5 Build and verification
+
+`bash review/build_review.sh` → rc 0; PDF verification `overall: PASS`. Seven builds with 0 LaTeX errors, 0 undefined citations and 0 undefined references; deliverables 6 / 7 / 12 / 9 / 32 / 33 pages. The manuscript build reports the same 14 overfull/underfull boxes as the baseline build; none is in the Introduction. A second run of the build reproduced the same hashes for `Introduction_NEW.pdf`, `Introduction_R3_vs_Final.pdf` and `Manuscript_NEW_Stage1.pdf`.
+
+| file | sha256 |
+|---|---|
+| `Introduction_OLD.pdf` | `2cf1586baf23908445686fc968e70b19234f83be9ea058d61814fad4570a2c1a` |
+| `Introduction_NEW.pdf` | `3168eb262bdd054c7880d840544f869251c77eebcea81bb5d4b0172ed15a0108` |
+| `Introduction_COMPARE.pdf` | `f2311cd60396df3cd8705dcec36977c6df32dcf24bbe03ed60f3ec1928a0adc2` |
+| `Introduction_R3_vs_Final.pdf` | `e5515516323ce1ccc266822f02bd4533602c037b55fa77eaf7387868c8fc2240` |
+| `Manuscript_OLD.pdf` | `986eec8e2757558b4f5185f3ab4c17accba9672b0eff9b0c6b23f07d0297f5d9` |
+| `Manuscript_NEW_Stage1.pdf` | `191335d53de42d1125de033f7ffb271765522603e5f5bf85719b8dd34bef29ed` |
+
+`Introduction_R3_vs_Final.pdf` is the word-level diff of the approved round 3 against the patched text (363 tokens unchanged, 1147 added, 355 removed).
+
+### J.6 Still open
+
+- **Bibliography findings F5–F13** (`Citation_Verification.md` §7.2) are unchanged and remain proposals for the bibliography-verification stage.
+- **Section 6 wording.** The body sentence "No homogeneous configuration has a complete band gap." (page 16) now differs from the Introduction's "No complete band gap is found in the investigated homogeneous configurations." The body was not touched.
+- **I5.1–I5.5** of Section I are unaffected by the patch: the couple-stress sentence still rests on secondary sources, `JinHuHu2023` is still cited at title level, and no full text has been read.

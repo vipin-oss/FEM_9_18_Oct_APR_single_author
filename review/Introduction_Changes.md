@@ -291,3 +291,23 @@ Expected output tail (final revision):
 ### Build and verification
 
 `bash review/build_review.sh` → rc 0, overall PASS. Seven builds, 0 LaTeX errors, 0 undefined citations, 0 undefined references; deliverables 6 / 7 / 12 / 9 / 32 / 33 pages. Word counts 678 / 710 / 1501 by the same counter. Cross-references used by the final text: `sec:continuum`, `sec:verification`, `app:asymptotics`, `app:energy_flux`. `review/Introduction_R3_vs_Final.pdf` is the word-level diff against the approved round 3 (365 tokens unchanged, 1139 added, 353 removed).
+
+---
+
+## Part H — Targeted patch after the reviewer's inspection (commit `1280973` → patched)
+
+**Request.** The independent reviewer inspected the revised Introduction and the Git diff and accepted the structure, the literature coverage, the research motivation, the length of 2.333 pages and the positioning of the contributions. Five targeted corrections were requested, with no other editorial or scientific change, no recovery of the words removed, all 50 citation keys preserved, and no change to the bibliography or to any other section.
+
+**Applied, verbatim.** Five spans of `sections/sec01_intro.tex` were replaced. A word-level diff against `1280973` shows five replacements and no other token changed.
+
+| # | ¶ | before (`1280973`) | after |
+|---|---|---|---|
+| 1 | 2 | "the phase speed depends on wavelength even in a homogeneous solid" | "the phase speed **can** depend on wavelength even in a homogeneous solid" |
+| 2 | 7 | "In an anisotropic medium the surfaces of constant frequency are generally not circles, so the group velocity, which is normal to them, is not parallel to the wave vector: energy is transported at an angle to the phase fronts." | "In an anisotropic medium, equal-frequency contours are generally non-circular, and the group velocity, which is normal to these contours, can deviate from the wave-vector direction. This angular deviation from the phase-front normal characterises energy-flow steering and may vanish along principal or symmetry directions." |
+| 3 | 5 | "In the Bloch reduction the same phase factor multiplies the displacement and the derivative unknowns on paired boundaries, and the natural boundary terms on opposite faces cancel." | "In the Bloch reduction, the same phase factor is applied to the displacement and derivative degrees of freedom on paired boundaries." |
+| 4 | 9 | "No homogeneous configuration has a complete band gap." | "No complete band gap is found in the investigated homogeneous configurations." |
+| 5 | 3 | "… varies with direction for a non-spherical $\mathbf{L}$, although …" | "… varies with direction for a length tensor with unequal principal values, although …" |
+
+**Effect.** 1508 prose words by `review/tools/wordcount.py` (was 1501), **2.374 text-area pages** in `review/Manuscript_NEW_Stage1.pdf` (was 2.333; 2.382 in the standalone `Introduction_NEW.pdf`). The growth is the reflow caused by the two-sentence replacement in ¶7; no words were removed to compensate. Distinct keys 50, `\cite` instances 50, key set unchanged; cross-references unchanged (`sec:continuum`, `sec:verification`, `app:asymptotics`, `app:energy_flux`); `references_IJES.bib` and all other manuscript files untouched.
+
+**Records.** `Introduction_Audit.md` Section J is the evidence for the patched text. `Citation_Verification.md` §7 needs no change: no citation was added, removed or moved, and the findings F5–F13 remain recorded for the later bibliography-verification stage.
