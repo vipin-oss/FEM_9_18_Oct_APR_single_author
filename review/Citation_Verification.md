@@ -166,10 +166,10 @@ The claim column quotes the sentence the key is attached to in the final `sectio
 | `Germain1973` | boundary terms / virtual power | The Method of Virtual Power in Continuum Mechanics. Part 2: Microstructure | 10.1137/0125053 | supported (title) |
 | `LamYangChongWangTong2003` | reproduce small-scale stiffening | Experiments and theory in strain gradient elasticity | 10.1016/S0022-5096(03)00053-X | supported (title) |
 | `askesaifantis2011` | hierarchy of gradient formulations | Gradient elasticity in statics and dynamics: an overview of formulations, length scale identification procedures | 10.1016/j.ijsolstr.2011.03.006 | supported (title) |
-| `polyzosfotiadis2012` | as above | Derivation of Mindlin's first and second strain gradient elastic theory via simple finite element formulations | 10.1016/j.ijsolstr.2011.10.021 | supported (title) |
+| `polyzosfotiadis2012` | as above | Derivation of Mindlin's first and second strain gradient elastic theory via simple lattice and continuum models | 10.1016/j.ijsolstr.2011.10.021 | supported (title) |
 | `IJESAyadKarathanasopoulosGanghofferLakiss2020` | higher-gradient beams | Higher-gradient and micro-inertia contributions on the mechanical response of composite beam structures | 10.1016/j.ijengsci.2020.103318 | supported (title) |
 | `IJESFuZhouQi2020` | strain-gradient elasticity has been analysed for isotropic materials | On the strain gradient elasticity theory for isotropic materials | 10.1016/j.ijengsci.2020.103348 | supported (title) — **re-attributed in round 3**: round 2 cited it inside the peridynamic/nonlocal sentence |
-| `IJESChanChen2023` | length scales also enter nonlocal descriptions, where the kernel choice governs dispersion | Modeling material length-scale effect using the second-order peridynamic material model | 10.1016/j.ijengsci.2023.103877 | **partially supported** — a peridynamic second-order model is a kernel model, so the grouping holds, but the title does not itself compare kernels to gradient expansions |
+| `IJESChanChen2023` | length scales also enter nonlocal descriptions, where the kernel choice governs dispersion | Modeling material length-scale effect using the second-order peridynamic material correspondence model | 10.1016/j.ijengsci.2023.103877 | **partially supported** — a peridynamic second-order model is a kernel model, so the grouping holds, but the title does not itself compare kernels to gradient expansions |
 | `IJESEremeyevNaumenko2025` | as above | Wave dispersion relations in peridynamics: influence of kernels and similarities | 10.1016/j.ijengsci.2025.104256 | supported (title) — this is the key the kernel claim rests on |
 
 ### 2.3 Directional length tensor and constituent anisotropy (¶3)
@@ -270,3 +270,126 @@ Checked by `review/tools/wordcount.py` on the round-3 source (`git show 9095a5b:
 | `\cite` tokens among the 856 added tokens | — | 0 |
 
 `references_IJES.bib` is unchanged (71 entries). No entry was edited in this stage; the `papargyribeskou2009` defect recorded in §1 remains a proposal, not applied.
+
+---
+
+## 7. Final revision: Crossref sweep of all 50 keys, and claim-level evidence
+
+The independent audit of the 2.5-page expansion required a revision of the Introduction. The text was rewritten (`Introduction_Changes.md` Part G). This section records the citation evidence for the final text.
+
+### 7.1 Metadata sweep
+
+49 of the 50 Introduction keys carry a DOI. All 49 were resolved through the Crossref `x-bibtex` transform or the `/works` endpoint: 39 in this revision and 10 in the evidence pass that preceded it (the five 1962–1973 theory papers, `IJESLazarAgiasofitou2026`, `IJESChanChen2023`, `IJESEremeyevNaumenko2025`, `IJESAyad…2020`, `IJESFuZhouQi2020`, `Madeo…2018`, `Gupta…2027`). `bfs1965` has no DOI. The sweep was read from the Crossref records, not from the bibliography file; **no entry of `references_IJES.bib` was edited**.
+
+| # | key | title as deposited at Crossref | journal | volume (issue) | pages / article | year | bib entry |
+|---|---|---|---|---|---|---|---|
+| 1 | `SigalasEconomou1992` | Elastic and acoustic wave band structure | Journal of Sound and Vibration | 158(2) | 377–382 | 1992 | matches |
+| 2 | `kushwaha1993` | Acoustic band structure of periodic elastic composites | Physical Review Letters | 71(13) | 2022–2025 | 1993 | matches |
+| 3 | `vasseur2001` | Experimental and Theoretical Evidence for the Existence of Absolute Acoustic Band Gaps in Two-Dimensional Solid Phononic Crystals | Physical Review Letters | 86(14) | 3012–3015 | 2001 | matches |
+| 4 | `MartinssonMovchan2003` | Vibrations of Lattice Structures and Phononic Band Gaps | The Quarterly Journal of Mechanics and Applied Mathematics | 56(1) | 45–64 | 2003 | matches; Crossref lists only the first author, the paper is by Martinsson and Movchan (F7) |
+| 5 | `SigmundJensen2003` | Systematic design of phononic band–gap materials and structures by topology optimization | Philosophical Transactions of the Royal Society of London. Series A | 361(1806) | 1001–1019 | 2003 | matches (journal name abbreviated in the bib) |
+| 6 | `Dalklint2022` | Tunable phononic bandgap materials designed via topology optimization | Journal of the Mechanics and Physics of Solids | 163 | 104849 | 2022 | matches |
+| 7 | `He2026` | Systematic Design of Phononic Band Gap Crystals for Elastic Waves at the Specified Target Frequency via Topology Optimization | Materials | 19(3) | 581 | 2026 | matches |
+| 8 | `Nakayama2025` | Multi-material topology optimization of phononic crystals based on bandgap generation and control | Structural and Multidisciplinary Optimization | 68(11) | article 241 | 2025 | matches |
+| 9 | `Vasileiadis2021` | Progress and perspectives on phononic crystals | Journal of Applied Physics | 129(16) | article 160901 | 2021 | matches |
+| 10 | `IJESBadinoBacigalupo2026` | Smart mechanical metamaterials for active Bloch wave control | International Journal of Engineering Science | 229 | 104627 | 2026 | matches |
+| 11 | `IJESZhaoZhangWuHu2026` | Metadamping enhancement mechanism of tuned viscous mass damper-embedded locally resonant metamaterial | International Journal of Engineering Science | 225 | 104561 | 2026 | title matches; no `volume` in the bib (F9) |
+| 12 | `LamYangChongWangTong2003` | Experiments and theory in strain gradient elasticity | Journal of the Mechanics and Physics of Solids | 51(8) | 1477–1508 | 2003 | matches |
+| 13 | `mindlin1964` | Micro-structure in linear elasticity | Archive for Rational Mechanics and Analysis | 16(1) | 51–78 | 1964 | matches |
+| 14 | `Germain1973` | The Method of Virtual Power in Continuum Mechanics. Part 2: Microstructure | SIAM Journal on Applied Mathematics | 25(3) | 556–575 | 1973 | matches |
+| 15 | `toupin1962` | Elastic materials with couple-stresses | Archive for Rational Mechanics and Analysis | 11(1) | 385–414 | 1962 | matches |
+| 16 | `MindlinTiersten1962` | Effects of couple-stresses in linear elasticity | Archive for Rational Mechanics and Analysis | 11 | 415–448 | 1962 | matches |
+| 17 | `Mindlin1965` | Second gradient of strain and surface-tension in linear elasticity | International Journal of Solids and Structures | 1(4) | 417–438 | 1965 | matches |
+| 18 | `mindlineshel1968` | On first strain-gradient theories in linear elasticity | International Journal of Solids and Structures | 4(1) | 109–124 | 1968 | matches |
+| 19 | `IJESChanChen2023` | Modeling material length-scale effect using the second-order peridynamic material correspondence model | International Journal of Engineering Science | 189 | 103877 | 2023 | matches; the bib title contains "correspondence" (F8) |
+| 20 | `IJESEremeyevNaumenko2025` | Wave dispersion relations in peridynamics: Influence of kernels and similarities to nonlocal elasticity theories | International Journal of Engineering Science | 211 | 104256 | 2025 | matches |
+| 21 | `IJESFuZhouQi2020` | On the strain gradient elasticity theory for isotropic materials | International Journal of Engineering Science | 154 | 103348 | 2020 | title matches; no `volume` in the bib (F9) |
+| 22 | `askesaifantis2011` | Gradient elasticity in statics and dynamics: An overview of formulations, length scale identification procedures, finite element implementations and new results | International Journal of Solids and Structures | 48(13) | 1962–1990 | 2011 | bib title shortened; bib pages 1968–1990 (F5) |
+| 23 | `polyzosfotiadis2012` | Derivation of Mindlin's first and second strain gradient elastic theory via simple lattice and continuum models | International Journal of Solids and Structures | 49(3–4) | 470–480 | 2012 | bib title omits "and continuum" (F6) |
+| 24 | `zhanwei2010` | Influences of anisotropy on band gaps of 2D phononic crystal | Acta Mechanica Solida Sinica | 23(2) | 181–188 | 2010 | matches |
+| 25 | `YaoWuHouXin2011` | Lamb waves in two-dimensional phononic crystal plate with anisotropic inclusions | Ultrasonics | 51(5) | 602–605 | 2011 | matches |
+| 26 | `Kim2023` | Tunable Hypersonic Bandgap Formation in Anisotropic Crystals of Dumbbell Nanoparticles | ACS Nano | 17(19) | 19224–19231 | 2023 | matches |
+| 27 | `Liu2024anisotropic` | Multi-material topology optimization of phononic crystal considering isotropic/anisotropic materials | Computers & Structures | 302 | 107479 | 2024 | matches |
+| 28 | `Danawe2023` | Broadband subwavelength imaging of flexural elastic waves in flat phononic crystal lenses | Scientific Reports | 13(1) | article 7310 | 2023 | matches |
+| 29 | `IJESLazarAgiasofitou2026` | On wave dispersion in nonlocal simplified strain gradient elasticity | International Journal of Engineering Science | 220 | 104431 | 2026 | matches |
+| 30 | `IJESAyadKarathanasopoulosGanghofferLakiss2020` | Higher-gradient and micro-inertia contributions on the mechanical response of composite beam structures | International Journal of Engineering Science | 154 | 103318 | 2020 | matches |
+| 31 | `MadeoColletMiniaciBillonOuisseNeff2018` | Modeling phononic crystals via the weighted relaxed micromorphic model with free and gradient micro-inertia | Journal of Elasticity | 130(1) | 59–83 | 2018 | matches |
+| 32 | `AmanatidouAravas2002` | Mixed finite element formulations of strain-gradient elasticity problems | Computer Methods in Applied Mechanics and Engineering | 191(15–16) | 1723–1751 | 2002 | matches |
+| 33 | `ChoiLeeSim2023` | Mixed finite elements based on superconvergent patch recovery for strain gradient theory | Computer Methods in Applied Mechanics and Engineering | 411 | 116053 | 2023 | matches |
+| 34 | `Papanicolopulos2024` | Efficient strain-gradient mixed elements using shared degrees of freedom for the discretised fields | International Journal for Numerical Methods in Engineering | 125(16) | e7536 | 2024 | matches |
+| 35 | `ZervosPapanicolopulosVardoulakis2009` | Two Finite-Element Discretizations for Gradient Elasticity | Journal of Engineering Mechanics | 135(3) | 203–213 | 2009 | matches |
+| 36 | `AndreausDellIsolaGiorgioPlacidiLekszyckiRizzi2016` | Numerical simulations of classical problems in two-dimensional (non) linear second gradient elasticity | International Journal of Engineering Science | 108 | 34–50 | 2016 | matches |
+| 37 | `Beheshti2017` | Finite element analysis of plane strain solids in strain-gradient elasticity | Acta Mechanica | 228(10) | 3543–3559 | 2017 | matches |
+| 38 | `BacciocchiFantuzzi2025` | Free vibrations and bending of laminated thin plates with distorted domains in gradient elasticity: an isoparametric finite element formulation based on Hermite mapping | Acta Mechanica | 237(11) | 7911–7931 | 2025 online; volume year 2026 | title matches; no `volume` and no `pages` in the bib (F9) |
+| 39 | `JinHuHu2022` | Investigation of size effect on band structure of 2D nano-scale phononic crystal based on nonlocal strain gradient theory | International Journal of Mechanical Sciences | 219 | 107100 | 2022 | matches |
+| 40 | `WangMaznevLaude2016` | Formation of Bragg Band Gaps in Anisotropic Phononic Crystals Analyzed With the Empty Lattice Model | Crystals | 6(5) | 52 | 2016 | matches |
+| 41 | `RosiAuffray2019` | Continuum modelling of frequency dependent acoustic beam focussing and steering in hexagonal lattices | European Journal of Mechanics - A/Solids | 77 | 103803 | 2019 | matches |
+| 42 | `GuptaKumawatYadavMaruyamaAlmohsen2027` | Finite element analysis of second-order strain-gradient elasticity with ellipsoidal nonlocal characteristic lengths | Finite Elements in Analysis and Design | 263 | 104681 | 2027 | matches (re-confirmed) |
+| 43 | `RezkKumawatLotfyYadavGupta2027` | A C1-continuous Bogner–Fox–Schmit finite element framework for Mindlin Form-II strain-gradient elasticity with anisotropic ellipsoidal microstructures: Boundary-layer mechanics and size-dependent responses | Finite Elements in Analysis and Design | 263 | 104685 | 2027 | matches |
+| 44 | `papargyribeskou2009` | (the DOI in the bib resolves to Li & Ren, "Stochastic damage model for concrete based on energy equivalent strain") | International Journal of Solids and Structures | 46(11–12) | 2407–2419 | 2009 | known defect, §1; unchanged |
+| 45 | `liweizhou2016` | Band gaps of elastic waves in 1-D phononic crystal with dipolar gradient elasticity | Acta Mechanica | 227(4) | 1005–1023 | 2015 online; volume year 2016 | matches (bib year = volume year) |
+| 46 | `zhengwei2009` | Band gaps of elastic waves in 1-D phononic crystals with imperfect interfaces | International Journal of Minerals, Metallurgy and Materials | 16(5) | 608–614 | 2009 | matches |
+| 47 | `li2023anchorA` | Band gaps of thermoelastic waves in 1D phononic crystal with fractional order generalized thermoelasticity and dipolar gradient elasticity | Waves in Random and Complex Media | 36(4) | 5715–5735 | 2026 | matches (bib year 2026, note "Published online 9 June 2023") |
+| 48 | `li2024anchorB` | Band gaps of elastic waves in 1-D dielectric phononic crystal with the flexoelectric and strain gradient effects consideration | Scientific Reports | 14(1) | article 24035 | 2024 | matches |
+| 49 | `JinHuHu2023` | Size effects on the mixed modes and defect modes for a nano-scale phononic crystal slab | Applied Mathematics and Mechanics | 44(1) | 21–34 | 2022 online; volume year 2023 | matches (bib year = volume year) |
+
+### 7.2 Findings (proposals only; the bibliography is outside Stage 1)
+
+- **F5 — `askesaifantis2011`, first page.** The bib gives pages 1968–1990. Crossref and the ScienceDirect article page give **1962–1990**. The bib title is also a shortened form of the published title ("…length scale identification and applications" against "…length scale identification procedures, finite element implementations and new results").
+- **F6 — `polyzosfotiadis2012`, title.** The bib title ends "via simple lattice models"; the published title is "…via simple lattice **and continuum** models". The record in §2.2 of this file ("via simple finite element formulations") was wrong and has been corrected in place.
+- **F7 — `MartinssonMovchan2003`, authors.** Crossref lists only P. G. Martinsson. The paper is by P. G. Martinsson **and A. B. Movchan** (author's preprint, *Q. Jl Mech. Appl. Math.* (2003) 56 (1), 45–64). The bib is correct; the Crossref record is incomplete.
+- **F8 — `IJESChanChen2023`, title.** The bib title contains "correspondence" and matches Crossref. The "source title" cell in §2.2 of this file omitted the word; it has been corrected in place. This closes the open question left by the preceding evidence pass.
+- **F9 — missing volume or pages.** `IJESZhaoZhangWuHu2026` (volume 225), `IJESFuZhouQi2020` (volume 154), `BacciocchiFantuzzi2025` (volume 237, pages 7911–7931). No entry is wrong; the fields are absent.
+- **F10 — abbreviated titles in §2 of this file.** The "source title" column of §2 paraphrases or truncates several titles (`He2026`, `Nakayama2025`, `IJESZhaoZhangWuHu2026`, `askesaifantis2011`, `IJESEremeyevNaumenko2025`, `ChoiLeeSim2023`, `Papanicolopulos2024`, `RosiAuffray2019`). The verified titles are in §7.1. No bib entry is affected.
+- **F11 — year conventions.** `liweizhou2016` (online 2015, volume year 2016), `JinHuHu2023` (online 2022, volume year 2023) and `BacciocchiFantuzzi2025` (online 2025, volume year 2026) carry the online year at Crossref; the bib uses the volume year for the first two and the online year for the third. `li2023anchorA` is dated 2026 in both, with the bib note "Published online 9 June 2023".
+- **F12 — `bfs1965`.** No DOI and no journal field (conference proceedings, pp. 397–443, Wright-Patterson AFB, 1965). Unchanged.
+- **F13 — `papargyribeskou2009`.** Unchanged; the defect recorded in §1 is still a proposal.
+
+### 7.3 Claim-level evidence for the final text
+
+"Abstract" means the published abstract was read; "introduction" means the first paragraphs of the article page were read; "title" means the title alone. No full text was read.
+
+| key | sentence in the final revision | evidence | level |
+|---|---|---|---|
+| `SigalasEconomou1992`, `kushwaha1993`, `vasseur2001` | "complete two-dimensional band gaps were established early on" | titles; `vasseur2001` names absolute band gaps in two-dimensional solid phononic crystals | title |
+| `MartinssonMovchan2003` | "studied by lattice dynamics" | preprint abstract: propagating modes and filtering properties of lattices; connection between microstructural geometry and phononic band gaps | abstract (preprint) |
+| `SigmundJensen2003`, `Dalklint2022`, `He2026`, `Nakayama2025` | "by topology optimisation …, including frequency-targeted and multi-material designs" | titles: topology optimization; target frequency; multi-material | title |
+| `Vasileiadis2021` | "reviews the field" | title | title |
+| `IJESBadinoBacigalupo2026` | "The spectrum of a periodic structure can also be modified by active feedback control" | abstract: a PID feedback control law is introduced "to reconfigure the spectral response"; propagation regimes and band gaps are modulated beyond the limits of passive configurations | abstract |
+| `IJESZhaoZhangWuHu2026` | "or by the damping of local resonators" | abstract and highlights: locally resonant metamaterial; inerter and tuned viscous mass damper shift and broaden band gaps; metadamping enhancement | abstract |
+| `LamYangChongWangTong2003` | "the size dependence seen when a structural dimension approaches the microstructural scale" | abstract: five length-scale parameters reduced to three; micron-beam bending tests; normalized bending rigidity varies as the inverse square of thickness | abstract |
+| `mindlin1964`, `Germain1973` | "The micromorphic theory introduces a micro-deformation field as an independent kinematic variable" | `Germain1973` abstract: micromorphic media of order one, equations of motion for the general micromorphic medium, special cases by constraint; `mindlin1964` title | title + abstract |
+| `toupin1962`, `MindlinTiersten1962` | "the couple-stress theory keeps the displacement as the only kinematic field and adds a couple stress work-conjugate to the gradient of the rotation, the skew part of the displacement gradient" | Crossref metadata for both papers; technical-report abstract of Mindlin (1964): the couple-stress theory follows by eliminating the difference between cell and medium deformation and then the symmetric part of the strain gradient; secondary literature (Lubarda 2003; Hadjesfandiari & Dargush 2016; Neuber 1966) | secondary; see `Introduction_Audit.md` §I.5 |
+| `Mindlin1965`, `mindlineshel1968` | "strain-gradient theory adds the gradient of the strain to the energy" | titles | title |
+| `IJESChanChen2023` | "a second-order peridynamic model has been connected to the three Mindlin first-gradient formulations" | abstract: "Connections of the second-order model with all three types of Mindlin first gradient theory are established" | abstract |
+| `IJESEremeyevNaumenko2025` | "dispersion curves of bond-based peridynamics have been derived for several choices of the kernel" | abstract: "linear bond-based peridynamics … we derive dispersion curves for several kernel choices" | abstract |
+| `IJESFuZhouQi2020` | "Isotropic formulations have been analysed in detail" | title | title |
+| `askesaifantis2011`, `polyzosfotiadis2012` | "simplified and lattice-derived versions form a hierarchy of gradient models" | `askesaifantis2011` abstract: various formats of gradient elasticity; the general Mindlin theory has 903 parameters, reduced to three length scales; the Aifantis form has one parameter in statics. `polyzosfotiadis2012` abstract: lattice and continuum models reproducing Mindlin's first and second strain-gradient theories, with internal lengths tied to the unit cell. A Discussion by De Domenico, Askes & Aifantis (IJSS 191–192:646–651, 2020) exists, so the attribution is kept neutral | abstract |
+| `zhanwei2010` | "orthotropic inclusions" | abstract: orthotropic cylindrical fillers in an isotropic host; rotating the fillers changes the pass and forbidden bands | abstract |
+| `YaoWuHouXin2011`, `Kim2023`, `Liu2024anisotropic` | "anisotropic plates and nanocrystal assemblies" | titles | title |
+| `Danawe2023` | "shape equal-frequency contours to steer flexural energy" | abstract: square-shaped equal-frequency contours make the group velocity perpendicular to the lens interface irrespective of frequency and incidence angle | abstract |
+| `IJESLazarAgiasofitou2026` | "obtained phase and group velocities analytically in a nonlocal simplified strain-gradient theory" | abstract (search snippet): unification of Eringen's Helmholtz-type nonlocal elasticity and simplified first strain-gradient elasticity; normal or anomalous dispersion according to the two lengths | abstract (snippet) |
+| `IJESAyadKarathanasopoulosGanghofferLakiss2020` | "In composite beams, micro-inertia has been found to counteract the second-gradient contribution to the eigenfrequencies" | abstract: micro-inertia counteracts the second-gradient effect on eigenfrequencies | abstract |
+| `MadeoColletMiniaciBillonOuisseNeff2018` | "the relaxed-micromorphic model combines free and gradient micro-inertia in the Bloch analysis of phononic crystals" | abstract: weighted free and gradient micro-inertia; Bloch analysis of a phononic crystal; parameters calibrated on dispersion curves | abstract |
+| `AmanatidouAravas2002`, `ZervosPapanicolopulosVardoulakis2009`, `Andreaus…2016`, `Beheshti2017`, `ChoiLeeSim2023`, `BacciocchiFantuzzi2025`, `Papanicolopulos2024` | "displacement-based, mixed and second-gradient elements exist" | titles; `BacciocchiFantuzzi2025` abstract: Hermite interpolation of higher-order derivatives of the displacements | title (+ abstract for one) |
+| `bfs1965` | "We use a $C^1$-conforming bicubic Bogner–Fox–Schmit rectangle on structured meshes" | title; no DOI | title |
+| `JinHuHu2022` | "gaps there are attributed to Bragg scattering or to local resonance" | introduction: "The band gaps arise mainly from two mechanisms, Bragg scattering and local resonance" | introduction |
+| `WangMaznevLaude2016` | "Bragg gaps generally, but not always, open at the zone boundaries, and … for anisotropic constituents the Bragg surfaces need not be the flat zone-boundary planes" | abstract: Bragg gaps "generally, but not always" open at Brillouin-zone boundaries; in anisotropic crystals avoided crossings generally do not lie on traditional zone boundaries and Bragg "planes" are curved surfaces | abstract |
+| `RosiAuffray2019` | "A strain-gradient continuum calibrated to the Bloch spectrum of a hexagonal lattice has been used to obtain beam focusing and steering by rotating the local material orientation" | abstract: SGE model calibrated by fitting dispersion relations from a Bloch–Floquet analysis; focusing and beam steering by acting on the local material orientation | abstract |
+| `GuptaKumawatYadavMaruyamaAlmohsen2027` | "has given an orientation-dependent static and frequency response"; "neither reports a two-dimensional Bloch spectrum" | abstract and introduction: length tensor from second moments of a 3D ellipsoidal averaging domain; $C^1$ Hermite elements; rotating the orientation gives a monotonic static and frequency response; no Bloch analysis in the outline | abstract + introduction |
+| `RezkKumawatLotfyYadavGupta2027` | "a conforming Bogner–Fox–Schmit formulation of Form-II elasticity with such a tensor has been analysed for simple shear and boundary layers"; "neither reports a two-dimensional Bloch spectrum" | abstract and introduction: $C^1$ BFS element with an orientation-dependent length tensor; simple shear, boundary layers and energy partition; plane strain; not calibrated; no Bloch analysis | abstract + introduction |
+| `papargyribeskou2009` | "gradient-elastic beams" | title (record defective, §1) | title |
+| `liweizhou2016` | "dipolar-gradient laminates" | abstract: periodically repeating two different gradient elastic solids; dipolar gradient elasticity | abstract |
+| `zhengwei2009`, `li2023anchorA`, `li2024anchorB` | "imperfect interfaces", "generalized thermoelasticity", "flexoelectric coupling" | titles | title |
+| `JinHuHu2023` | "size effects on the mixed and defect modes of a nano-scale phononic-crystal slab have been studied" | title | title |
+
+**Superseded.** §3 item 1 (`IJESChanChen2023` "partially supported" for the kernel sentence) no longer applies: the key now supports a different sentence, at abstract level. §3 item 2 (`IJESBadinoBacigalupo2026` / `IJESZhaoZhangWuHu2026`) is upgraded from title to abstract level.
+
+### 7.4 What is still not verified
+
+- **No publisher full text was read.** Every level above is title, abstract or introduction.
+- **`bfs1965`** has no DOI; its metadata is the standard citation form.
+- **`papargyribeskou2009`** remains wrong in the bibliography (§1); the correction belongs to a stage that may edit the bibliography.
+- **`IJESLazarAgiasofitou2026`** was read as a search snippet of the abstract, not from the article page.
+- **The couple-stress sentence** rests on secondary sources; see `Introduction_Audit.md` §I.5.
+- **The Crossref sweep used the `x-bibtex` transform**, which returns the deposited title, journal, volume, pages and year; it does not return abstracts for most Elsevier records.

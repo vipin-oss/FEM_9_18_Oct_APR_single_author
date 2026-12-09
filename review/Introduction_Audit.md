@@ -276,3 +276,84 @@ All six documents build with the same toolchain (TeX Live 2024, pdfTeX 1.40.26, 
 3. Is the 2.505-page length (target 2.5) acceptable, and does the expansion read as one narrative rather than as appended material?
 4. Are the physical explanations in ¶2 (why classical elasticity has no length), ¶4 (what the velocity-gradient inertia means) and ¶7 (what steering means for energy transport) accurate and appropriately restrained?
 5. Does the new `Appendix B` cross-reference (energy-flux identity) sit correctly in the Introduction, given that the round-3 audit left the identity unnamed?
+
+---
+
+## I. Final revision after the independent audit: evidence
+
+The audit of the 2.5-page expansion (commit `3f8a7a0`) returned "revision required". The Introduction was then rewritten as one integrated narrative; `Introduction_Changes.md` Part G lists what changed and why. This section is the evidence pack for the next audit.
+
+### I.1 Compiled length
+
+Method unchanged: `review/tools/measure_intro.py` on the rendered PDF, heading to the last line of the last paragraph, in units of the text-area height 697.89 pt.
+
+| document | heading | last line of the last paragraph | length |
+|---|---|---|---|
+| `Manuscript_OLD.pdf` (baseline `eed5c8a`) | page 1, 57.9 % down | page 2, 82.9 % down | 872.4 pt = **1.250 pages** |
+| round-3 `Manuscript_NEW_Stage1.pdf` (`9095a5b`) | page 1, 57.9 % down | page 2, 87.0 % down | 901.3 pt = **1.291 pages** |
+| expansion `Manuscript_NEW_Stage1.pdf` (`3f8a7a0`) | page 1, 57.9 % down | page 4, 8.3 % down | 1748.1 pt = 2.505 pages |
+| **`Manuscript_NEW_Stage1.pdf` (final revision)** | page 1, 57.9 % down | page 3, 89.1 % down | 1628.1 pt = **2.333 pages** |
+| `Introduction_NEW.pdf` (standalone, final revision) | page 1, 15.6 % down | page 3, 47.7 % down | 1633.7 pt = 2.341 pages |
+
+Prose words by `review/tools/wordcount.py`: baseline 678, round 3 710, expansion 1564, final revision **1501**. The target of about 2–2.5 pages is met in the full manuscript, which is the authoritative document.
+
+### I.2 Scientific statements in the final revision
+
+No statement of the final revision is new to the paper. Every sentence is either approved round-3 content, an addition of the expansion that survived verification, or a re-wording of one of those; `Introduction_Changes.md` Table G.1 lists each removed or restricted statement with its reason, and Table G.2 maps the twelve corrections C1–C12 as recorded in §C onto the final text.
+
+Statements that are supported by the manuscript rather than by a citation:
+
+| ¶ | statement | basis |
+|---|---|---|
+| 1 | The gaps and the shape of the dispersion surface follow from the Bloch–Floquet problem on a unit cell; a gap on one path need not survive a full-zone scan; energy is transported in the direction of the group velocity | §3 (`eq:group_velocity`, leg/path/complete hierarchy); §6 |
+| 2 | A homogeneous classical solid has no material length and its bulk plane waves are nondispersive; dispersion arises in classical elasticity from geometry and periodicity; the Form-II energy depends on the strain gradient, so the stiffness carries a length scale, the long-wave limit recovers the classical speeds and the short-wave behaviour is governed by the internal lengths | §2 (`eq:strain_energy_W`, reductions (i)–(ii)); §5 (`eq:acoustic_limits`); Appendix A |
+| 3 | The tensor is formed from the squared semi-axes of an ellipse of fixed area; the aspect ratio sets the two principal lengths, whose product is preserved; the classical response is isotropic and the anisotropy is in the strain-gradient constitutive tensor; the projection is positive, direction-dependent and has rotation-invariant eigenvalues | §2 (`eq:L0_mat`, `eq:volume_equivalent`, `eq:L_rotation`, `eq:eigenvalues_invariant`, `eq:double_stress`); §6 ("The direction changes are due to the projection of the rotated length tensor onto the propagation direction") |
+| 4 | With classical inertia the transverse phase speed is unbounded; the velocity-gradient term makes the inertia depend on how rapidly the acceleration varies in space; the micro-inertia length is independent of the gradient lengths, so the short-wave phase speed is set by their ratio; Appendix A's limit is analytical | §2 (`eq:kinetic_energy_T`, `eq:strong_form`, reduction (iii)); Appendix A (`eq:appA_vp`, `eq:appA_vp_zero`, `eq:appA_vp_bounded`) |
+| 5 | A conforming primal formulation requires $H^2$ regularity; mixed formulations introduce additional fields; the nodal unknowns per component are the displacement, its two first derivatives and its mixed derivative; the same phase factor multiplies displacement and derivative unknowns; the natural boundary terms on opposite faces cancel | §4 (`eq:nodal_dof_vector`, 32 dof per element, `eq:T_bloch`, boundary-work paragraph); §3 (`eq:bloch_derivatives`) |
+| 6 | Bloch analysis folds the medium's dispersion into the first zone; a homogeneous cell has no contrast, so reduced-zone intervals come from folding and carry no Bragg attenuation; a positive separation on one leg is a statement about that leg; no general 2D closed form is derived; the composite mesh study is a resolution test | §3 (gap hierarchy and the sentence "In homogeneous Case H it reflects reduced-zone folding and does not imply physical attenuation"); §6 (Case C, 2.5732 → 1.9179 across five meshes) |
+| 7 | Constant-frequency surfaces are not circles, so the group velocity is not parallel to the wave vector; in a lossless medium the cell-averaged flux over the cell-averaged total energy density equals the group velocity of a single propagating branch | §3 (`eq:steering_angle`); §6; Appendix B (`eq:appB_vg_identity`) |
+| 8 | The homogeneous solid isolates the effect of the length tensor from the effect of material contrast | §5–§6 |
+| 9 | The aspect ratio and orientation change the directional reduced-zone separation; the sampled separation is non-monotone in AR; no homogeneous configuration has a complete gap; for the isotropic reference the group velocity is parallel to the wave vector; at the sampled wavenumber and aspect ratios the peak deviation increases with AR; rotation turns the lobes without changing the peak deviation significantly; the eigenvalues are checked against the long-wavelength acoustic speeds and the implementation against the consistency tests | §6; Table `tab:consistency_suite`; §5 |
+
+**Limits observed.** No steering number and no gap width is quoted. No complete band gap is claimed for the homogeneous solid. The composite mesh study is still a resolution test with no converged width. The analytical limit of Appendix A is kept apart from the finite-element verification of §5; the Introduction does not say that the finite-element spectra reproduce the asymptote. The gap statement is restricted to the two verified 2027 papers. No universal negative about the literature is made.
+
+### I.3 Citation integrity
+
+- Distinct keys **50 → 50**; `\cite` instances **50 → 50**; `removed = []`, `added = []` against the baseline key set; every key resolves in `references_IJES.bib` (71 entries, file unmodified).
+- Labels: `sec:intro` preserved; cross-references `sec:continuum`, `sec:verification`, `app:asymptotics`, `app:energy_flux`, all resolved in the full build (0 undefined references).
+- The claim attached to each key was re-checked against the source's title or abstract; `Citation_Verification.md` §7 records the Crossref metadata for all 49 DOI-bearing keys and the findings.
+- Several keys now support a sentence different from the one they supported in round 3, and each was re-checked: `mindlin1964` and `Germain1973` (micromorphic sentence), `toupin1962` and `MindlinTiersten1962` (couple-stress sentence), `Mindlin1965` and `mindlineshel1968` (strain-gradient sentence), `IJESChanChen2023` ("connected to the three Mindlin first-gradient formulations", its abstract), `IJESAyadKarathanasopoulosGanghofferLakiss2020` ("micro-inertia counteracts the second-gradient contribution to the eigenfrequencies", its abstract), `JinHuHu2022` (Bragg scattering or local resonance, its introduction), `JinHuHu2023` (title-level statement), `zhengwei2009`, `li2023anchorA` and `li2024anchorB` (moved to ¶8, same claim). The wording for `Gupta…2027` and `Rezk…2027` was matched to their abstracts.
+
+### I.4 Build and verification
+
+`bash review/build_review.sh` → rc 0; PDF verification `overall: PASS`. Seven builds with 0 LaTeX errors, 0 undefined citations and 0 undefined references; deliverables 6 / 7 / 12 / 9 / 32 / 33 pages. The manuscript build reports the same 14 overfull/underfull boxes as the baseline build (2 overfull, 12 underfull, all in tables and captions of §5–§7); the Introduction produces none.
+
+| file | sha256 |
+|---|---|
+| `Introduction_OLD.pdf` | `2cf1586baf23908445686fc968e70b19234f83be9ea058d61814fad4570a2c1a` |
+| `Introduction_NEW.pdf` | `a213da9215766b6b9b1458895449d0fb412ab5ac512aa08380f5ae75c655fa35` |
+| `Introduction_COMPARE.pdf` | `97c6641ecb4149ff6e97480d474da923752ed2cf29d17549bf1451c0375dd9af` |
+| `Introduction_R3_vs_Final.pdf` | `8e360b93600e0c8035db68ba7eb7df0478793ee4fd37b22ec2c15a214fbaa603` |
+| `Manuscript_OLD.pdf` | `986eec8e2757558b4f5185f3ab4c17accba9672b0eff9b0c6b23f07d0297f5d9` |
+| `Manuscript_NEW_Stage1.pdf` | `b148950ed0b5799a4a39fb6eb9bb95bc8ba9cfcba8ceee0b535dac0704967b5d` |
+
+### I.5 Open concerns
+
+**I5.1 — the audit's C1–C12 text is not in the repository.** The twelve corrections were given in the session that requested this revision. The mapping in `Introduction_Changes.md` Table G.2 is the agent's reconstruction from the corrections recorded in §C and from the evidence in `Citation_Verification.md` §7. The auditor should check the mapping against the audit text; if an item was meant differently, the sentence it governs is identified in the table.
+
+**I5.2 — couple-stress kinematics rest on secondary sources.** The statement that the couple-stress theory keeps the displacement as the only kinematic field and adds a couple stress work-conjugate to the gradient of the rotation is textbook knowledge for the Toupin–Mindlin–Tiersten theory, but the 1962 papers are paywalled. The support is: Crossref metadata for both papers (titles, journal, volume, pages); a technical-report abstract of Mindlin (1964) stating that the couple-stress theory follows by eliminating the difference between cell and medium deformation and then the symmetric part of the strain gradient; and secondary literature (Lubarda 2003; Hadjesfandiari & Dargush 2016; Neuber 1966). It is not used anywhere else in the paper.
+
+**I5.3 — `JinHuHu2023` is cited at title level only.** Its theory is not named in the Introduction because the title does not name it and no abstract was available.
+
+**I5.4 — bibliography findings are proposals only.** `askesaifantis2011` (first page), `polyzosfotiadis2012` (title), `BacciocchiFantuzzi2025`, `IJESZhaoZhangWuHu2026` and `IJESFuZhouQi2020` (missing volume or pages) and `papargyribeskou2009` (wrong record) are recorded in `Citation_Verification.md` §7.1; none was edited, because the bibliography is outside Stage 1.
+
+**I5.5 — audit independence.** Written by the agent that made the revision. It is an evidence pack for the next audit, not the audit.
+
+### I.6 What the auditor is asked to decide about the final revision
+
+1. Is each row of Table G.1 justified: is the removed or restricted statement of the expansion indeed unsupported, and is the replacement supported by the manuscript or the cited source?
+2. Does the final revision read as one narrative, with each paragraph on one topic, rather than as round-3 text plus appended sentences?
+3. Is the couple-stress sentence (¶2) accurate and sufficiently supported, or should it be removed?
+4. Is the qualified energy-flux sentence (¶7) correctly stated: lossless medium, cell-averaged flux and energy density, single propagating branch?
+5. Is the 2.333-page length (1501 words) within the requested 2–2.5 pages, and is the length used for substance rather than for repetition?
+6. Is the citation evidence sufficient — in particular the abstract-level support for `IJESChanChen2023`, `IJESAyad…2020`, `IJESBadinoBacigalupo2026`, `IJESZhaoZhangWuHu2026` and `RosiAuffray2019`, and the title-level support for the remaining keys?
