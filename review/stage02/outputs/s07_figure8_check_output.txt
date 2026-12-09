@@ -1,0 +1,58 @@
+/tmp/pdftools/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+==============================================================================
+S07  Figure 8 against the exact relation of Section 2
+==============================================================================
+  python 3.11.2, numpy 2.4.6, PyMuPDF PyMuPDF 2.2: Python bindings for the MuPDF 1.28.6 library.
+
+1. Exact spectrum at X and M for AR = 5
+    theta   X: branch 1 (T)   branch 3        L(X) = sqrt(3) T(X)    M: branch 1     branch 3
+      0     2.91081         4.51587          5.04168              3.64616       3.64616
+     15     2.89534         4.22854          5.01488              3.49992       3.78677
+     30     2.85265         4.15994          4.94094              3.38886       3.88647
+     45     2.79328         4.33831          4.83810              3.34729       3.92233
+     60     2.73261         4.69273          4.73302              3.38886       3.88647
+     75     2.68734         4.65460          4.65460              3.49992       3.78677
+     90     2.67057         4.57116          4.62556              3.64616       3.64616
+
+2. Marker centres read from the PDF
+  [PASS] panel (a) has 7 vertical and 9 horizontal grid lines; panel (b) has 7 and 6   panel (a) x [57.39, 88.48, 119.56, 150.65, 181.73, 212.82, 243.9] y [24.77, 45.11, 65.46, 85.8, 106.14, 126.48, 146.82, 167.17, 187.51]; panel (b) x [309.16, 340.25, 371.34, 402.42, 433.51, 464.59, 495.68] y [35.82, 64.43, 93.05, 121.66, 150.28, 178.89]
+  [PASS] the grid lines are equally spaced in both panels
+  [PASS] seven data markers per series (the legend handles are excluded)   {'blue': 7, 'red': 7, 'green': 7, 'magenta': 7}
+  [PASS] markers sit on theta = 0, 15, ..., 90 deg
+  [FINDING] data markers lie underneath the legend box of panel (b): green marker at PDF (309.16, 108.45); magenta marker at PDF (309.16, 108.45) -- the theta = 0 deg point of both M-point series is covered by the legend
+    theta   blue (T(X))   red (legend: L(X))   green (branch 1 at M)   magenta (branch 3 at M)
+      0     2.91081       4.51587              3.64617                  3.64617
+     15     2.89534       4.22855              3.49992                  3.78677
+     30     2.85265       4.15996              3.38887                  3.88648
+     45     2.79327       4.33833              3.34730                  3.92234
+     60     2.73261       4.69277              3.38887                  3.88648
+     75     2.68733       4.65460              3.49992                  3.78677
+     90     2.67057       4.57119              3.64617                  3.64617
+
+3. Comparison with the exact spectrum
+  [PASS] panel (a), blue series = branch 1 at X (transverse mode at k = (pi/L, 0)), which is degenerate with branch 2   max |figure - exact| = 3.68e-06
+  [PASS] panel (a), red series = branch 3 at X (third eigenvalue, multiplicity counted)   max |figure - exact| = 3.77e-05
+  [PASS] panel (b), green series = branch 1 at M (transverse mode at k = (pi/L, pi/L))   max |figure - exact| = 7.82e-06
+  [PASS] panel (b), magenta series = branch 3 at M (transverse mode at k = (pi/L, -pi/L), degenerate with branch 4)   max |figure - exact| = 6.33e-06
+  [PASS] panel (b) is symmetric about theta = 45 deg   max asymmetry 2.7e-08
+  [PASS] panel (a), blue series decreases monotonically with theta
+
+4. Downstream consistency (Section 6 text and Figure 8 legend)
+  [FINDING] the red series of panel (a) is not the longitudinal branch at X: it equals branch 3 (max deviation from L(X) = 0.786); at theta = 0 deg the figure shows 4.516 while L(X) = 5.0417, and the y-axis of panel (a) ends at 4.79
+       theta   red series   branch 3 at X   L(X) = sqrt(3) T(X)
+         0     4.51587      4.51587        5.04168
+        15     4.22855      4.22854        5.01488
+        30     4.15996      4.15994        4.94094
+        45     4.33833      4.33831        4.83810
+        60     4.69277      4.69273        4.73302
+        75     4.65460      4.65460        4.65460
+        90     4.57119      4.57116        4.62556
+  [FINDING] Section 6 quotes T(X) = 2.915 -> 2.672 and L(X) = 5.050 -> 4.628 at AR = 5, theta = 0 -> 90 deg; the exact relation gives 2.9108 -> 2.6706 and 5.0417 -> 4.6256 (relative deviations 0.14 %, 0.05 %, 0.17 %, 0.05 %; the figure's own T(X) markers read 2.911 -> 2.671)
+
+==============================================================================
+S07 verdict: FIGURE DATA REPRODUCED BY THE SECTION 2 RELATION; 3 DOWNSTREAM FINDING(S)
+  - data markers lie underneath the legend box of panel (b): green marker at PDF (309.16, 108.45); magenta marker at PDF (309.16, 108.45) -- the theta = 0 deg point of both M-point series is covered by the legend
+  - the red series of panel (a) is not the longitudinal branch at X: it equals branch 3 (max deviation from L(X) = 0.786); at theta = 0 deg the figure shows 4.516 while L(X) = 5.0417, and the y-axis of panel (a) ends at 4.79
+  - Section 6 quotes T(X) = 2.915 -> 2.672 and L(X) = 5.050 -> 4.628 at AR = 5, theta = 0 -> 90 deg; the exact relation gives 2.9108 -> 2.6706 and 5.0417 -> 4.6256 (relative deviations 0.14 %, 0.05 %, 0.17 %, 0.05 %; the figure's own T(X) markers read 2.911 -> 2.671)
+==============================================================================

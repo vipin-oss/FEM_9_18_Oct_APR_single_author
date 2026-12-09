@@ -1,0 +1,80 @@
+==============================================================================
+S02  Kinematics, plane-strain reduction, constitutive law and energy prefactor
+==============================================================================
+  python 3.11.2, sympy 1.14.0, numpy 2.4.6
+
+1. Kinematics (symbolic)
+  [PASS] eps_ij = 1/2 (u_i,j + u_j,i) is symmetric
+  [PASS] eta_ijk = eps_ij,k = 1/2 (u_i,jk + u_j,ik)
+  [PASS] eta_ijk = eta_jik (minor symmetry)
+  [PASS] eta is not symmetric in the last two indices in general (eta_112 != eta_121)
+  [PASS] plane strain: 3 strain components (eps11, eps22, 2 eps12) and 6 gradient components (eta111, eta112, eta221, eta222, 2 eta121, 2 eta122)
+  [PASS] the 6 gradient components are an invertible linear map of the 6 second derivatives (no compatibility constraint)   det = -1
+  [PASS] rigid motions (translation + rotation) give eps = 0
+  [PASS] rigid motions give eta = 0
+
+2. Voigt mapping and the plane-strain elasticity matrix (symbolic)
+  [PASS] sigma_ij eps_ij = {sigma}^T {eps} with {eps} = [eps11, eps22, 2 eps12]^T and {sigma} = [s11, s22, s12]^T
+  [PASS] tau_ijk eta_ijk = {tau}^T {eta} with {eta} = [eta111, eta112, eta221, eta222, 2 eta121, 2 eta122]^T and {tau} = [t111, t112, t221, t222, t121, t122]^T
+  plane-strain C (engineering shear) = [[lambda + 2*mu, lambda, 0], [lambda, lambda + 2*mu, 0], [0, 0, mu]]
+  [PASS] plane-strain C = [[lambda+2mu, lambda, 0], [lambda, lambda+2mu, 0], [0, 0, mu]]
+  [PASS] W_c = 1/2 lambda (eps11+eps22)^2 + mu (eps11^2 + eps22^2 + 2 eps12^2)
+  [PASS] the plane-strain matrix is the in-plane block of the 3-D isotropic C with eps33 = 0 (no plane-stress reduction is used)
+  eigenvalues of the plane-strain C: {2*lambda + 2*mu: 1, 2*mu: 1, mu: 1}
+  [PASS] plane-strain C is positive definite iff mu > 0 and lambda + mu > 0
+  eigenvalues of the 3-D isotropic C (Voigt): {3*lambda + 2*mu: 1, 2*mu: 5}
+  [PASS] 3-D isotropic C is positive definite iff mu > 0 and 3 lambda + 2 mu > 0
+  [PASS] the printed condition mu > 0, 3 lambda + 2 mu > 0 implies the plane-strain condition lambda + mu > 0 (lambda + mu = (3 lambda + 2 mu)/3 + mu/3)
+  NOTE: in plane strain the sharp restriction is mu > 0 and lambda + mu > 0; the printed 3-D condition
+        is sufficient but not necessary.  No plane-stress matrix appears anywhere in Section 2.
+
+3. Energy, stresses and the factor 1/10 (symbolic)
+  [PASS] sigma_11 = dW/deps_11
+  [PASS] sigma_22 = dW/deps_22
+  [PASS] 2 sigma_12 = dW/deps_12 (symmetric-strain convention: delta W = sigma_ij delta eps_ij summed over i,j)
+  [PASS] tau_ijk = dW/deta_ijk (and 2 tau_12k = dW/deta_12k) equals the printed law (1/10) L_kl C_ijmn eta_mnl when c_E = 1/20
+  [PASS] W = 1/2 sigma_ij eps_ij + 1/2 tau_ijk eta_ijk is the same quadratic form (Eq. eq:strain_energy_W)
+  [PASS] gradient energy = (1/20) L_kl C_ijmn eta_ijl eta_mnk
+  The energy coefficient is 1/20 and the double stress carries 1/10: tau = dW/deta with W_g = (1/20) L C eta eta.
+  This matches the stiffness of Section 4, K^g = (1/10) sum_kl L_kl int B_k^T C B_l, because the element
+  energy is 1/2 d^T K^g d = (1/20) int L_kl g_k^T C g_l.
+  [PASS] W_g = (1/20) sum_kl L_kl g_k^T C g_l in Voigt form (g_k = d{eps}/dx_k)
+  [PASS] tau_ijk = (1/10) L_kl sigma_ij,l (double stress is the length-weighted gradient of the classical stress)
+  [PASS] tau_ijk = tau_jik (minor symmetry inherited from C)
+  [PASS] tau is not symmetric in the last two indices in general (tau_112 != tau_121)
+  [PASS] isotropic reduction L = l^2 I: tau_ijk = (l^2/10) sigma_ij,k
+  The separable law D_ijklmn = C_ijkl L_mn / 10 is a restricted subclass of Mindlin's Form II:
+  for L = l^2 I it reduces to the two-modulus 'simplified Form II' (Papargyri-Beskou et al. 2009) with
+  g^2 = l^2/10; the general isotropic Form II has five gradient moduli.
+
+4. Positivity of the energy (symbolic)
+  gradient-energy matrix (6x6), trace = l1sq*lambda/10 + 2*l1sq*mu/5 + l2sq*lambda/10 + 2*l2sq*mu/5
+  [PASS] gradient energy is positive definite for lam, mu > 0 and L positive definite (6 parameter sets)   smallest eigenvalue 8.000e-05
+  [PASS] classical plane-strain energy is positive definite under the printed condition mu > 0, 3 lambda + 2 mu > 0
+
+5. Units (dimensional check)
+    [sigma] = Pa
+    [eps] = 1
+    [eta] = 1/m
+    [tau] = Pa m
+    [L] = m^2
+    [W] = Pa = J/m^3
+    [T] = kg/m^3 * (m/s)^2 = J/m^3
+    [rho ell_i^2 udot_i,j^2] = kg/m^3 * m^2 * 1/s^2 = J/m^3
+    [tau_ijk,jk] = Pa m / m^2 = Pa/m
+    [sigma_ij,j] = Pa/m
+    [rho uddot_i] = kg/m^3 * m/s^2 = Pa/m
+    [rho ell_i^2 uddot_i,jj] = kg/m^3 * m^2 * 1/(m s^2) = Pa/m
+    [k^T L k] = 1/m^2 * m^2 = 1
+    [ell_i^2 k^2] = 1
+  [PASS] all terms of Eqs. (eq:strain_energy_W)-(eq:strong_form) have consistent units   checked by inspection of the table above
+
+6. Kinetic energy and the micro-inertia mass of Section 4 (symbolic)
+  [PASS] T = 1/2 rho udot_i udot_i + 1/2 rho ell_i^2 udot_i,j udot_i,j (explicit component form)
+  [PASS] T is positive definite in (udot, grad udot): T = 0 only for udot = 0
+  The element mass M^e = M_0 + ell_i^2 M^g with M^g = rho sum_k int N_,k^T N_,k dOmega is the direct
+  discretisation of this T.  No factor 1/10 and no length tensor enter the micro-inertia term.
+
+==============================================================================
+S02 verdict: ALL CHECKS PASS
+==============================================================================
