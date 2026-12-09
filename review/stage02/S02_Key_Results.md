@@ -4,8 +4,9 @@
 
 ## Section 2 revision
 
-- `sections/sec02_continuum.tex`: 635 -> 844 prose words; 139 -> 164 lines; 3 new citation keys (`mindlineshel1968`, `GuptaKumawatYadavMaruyamaAlmohsen2027`, `RezkKumawatLotfyYadavGupta2027`).
+- `sections/sec02_continuum.tex`: 635 -> 1492 prose words; 139 -> ~250 lines; 3 new citation keys (`mindlineshel1968`, `GuptaKumawatYadavMaruyamaAlmohsen2027`, `RezkKumawatLotfyYadavGupta2027`).
 - No label renamed; no cross-reference outside Section 2 affected.
+- New subsection 2.4 "Homogeneous plane-wave dispersion and energy-flow direction" added with exact analytical dispersion relation, limits, cancellation, and group-velocity/steering derivation.
 
 ## Scripts S01–S03 (Section 2 verification)
 

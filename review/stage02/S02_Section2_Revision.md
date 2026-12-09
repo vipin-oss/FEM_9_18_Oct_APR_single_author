@@ -8,10 +8,10 @@
 
 | Measure | Before | After |
 |---|---|---|
-| Prose words (review/tools/wordcount.py) | 635 | 844 |
-| Lines | 139 | 164 |
+| Prose words (review/tools/wordcount.py) | 635 | 1492 |
+| Lines | 139 | ~250 |
 | Citation keys | 0 | 3 |
-| New equation labels | — | `eq:l_eff_projection`, `eq:corner_force`, `eq:weak_form`, `eq:strong_form_general` |
+| New equation labels | — | `eq:l_eff_projection`, `eq:corner_force`, `eq:weak_form`, `eq:strong_form_general`, `eq:effective_stress`, `eq:action`, `eq:strong_form_general`, `eq:elastic_boundary_work_term`, `eq:plane_wave_ansatz`, `eq:acoustic_tensor`, `eq:multipliers`, `eq:plane_wave_eigenproblem`, `eq:dispersion_T`, `eq:dispersion_L`, `eq:ab_def`, `eq:a_prime`, `eq:group_velocity_polar`, `eq:group_velocity_components`, `eq:steering_angle` |
 
 No existing label is renamed or removed, so nothing outside Section 2 needs a cross-reference update.
 
