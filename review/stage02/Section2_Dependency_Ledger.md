@@ -1,7 +1,7 @@
 # Section 2 Dependency Ledger — Stage 2
 
 **Purpose:** Track cross-section dependencies created or affected by the Section 2 revision, with exact file locations and proposed wording for changes that require author approval.
-**File:** `sections/sec02_continuum.tex` (working tree, commit `6e8b13a`)
+**File:** `sections/sec02_continuum.tex` (working tree, commit `ba8a681`)
 **Rule:** No changes applied outside Section 2 without explicit author permission.
 
 ---
@@ -24,12 +24,10 @@ No existing label renamed or removed. Cross-references outside Section 2 are una
 **Location:** `sections/sec01_intro.tex`, paragraph 9 (last paragraph), sentence:
 > "No general closed-form dispersion relation for the rotated tensor in two dimensions is derived here, so the homogeneous spectra come from the discretisation."
 
-**Status:** This statement is now outdated. Section 2 derives the exact homogeneous plane-wave dispersion relation (eq:dispersion_T, eq:dispersion_L) for the rotated length tensor in 2D.
+**Status:** Introduction consistency correction already applied (commit `8b9d78c57391479126d4c2a2eca6a5c4fe70cd00`). The outdated closed-form statement was replaced with the approved sentence referencing Section~\ref{sec:continuum}. Not modified again per P5.
 
-**Proposed replacement sentence (for author approval):**
+**Applied replacement sentence:**
 > "The homogeneous plane-wave dispersion relation for the rotated length tensor is derived analytically in Section~\ref{sec:continuum}; the finite-element homogeneous spectra are shown to reproduce it."
-
-**Scope note:** Only this one sentence is proposed for revision. The surrounding paragraph and all other Introduction text remain unchanged. The 50 citation keys and 50 citation instances are unchanged. No change applied without author permission.
 
 ---
 
@@ -73,7 +71,7 @@ No existing label renamed or removed. Cross-references outside Section 2 are una
 
 | Dependency | File | Section | Action required | Approval needed? |
 |---|---|---|---|---|
-| Introduction sentence | `sections/sec01_intro.tex` | ¶9 last sentence | Replace outdated closed-form statement | Yes |
+| Introduction sentence | `sections/sec01_intro.tex` | ¶9 last sentence | Replaced (commit `8b9d78c57391479126d4c2a2eca6a5c4fe70cd00`) — completed | No |
 | Appendix A factor 1/10 | `sections/appA_asymptotics.tex` | Throughout | Reword to "adopted constitutive normalisation" | Yes |
 | Appendix A FEM attribution | `sections/appA_asymptotics.tex` | $\bar{k}=200$ | Clarify provenance | Yes |
 | Appendix B homogeneous/heterogeneous | `sections/appB_energy_flux.tex` | Eq. references | Clarify distinction | Yes |

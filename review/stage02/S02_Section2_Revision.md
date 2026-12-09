@@ -1,7 +1,7 @@
 # Stage 2 record — Section 2 revision
 
 File changed: `sections/sec02_continuum.tex` only.
-Branch: `arena/7c507f8d-fem-9-18-oct-apr-single-author`, from `main` at `eed5c8a`; working tree at `94a8a76`.
+Branch: `arena/7c507f8d-fem-9-18-oct-apr-single-author`, from `main` at `eed5c8a`; working tree at `ba8a681`.
 Status: Targeted corrections C1–C7 complete; 10-PDF review build passes.
 
 ## Size
@@ -23,7 +23,7 @@ C2 — Notation collision: Branch index `b` → $\alpha\in\{T,L\}$ in $\omega_\a
 
 C3 — Admissibility conditions: $\rho>0$ and $\ell_{\mathrm{i}}\ge0$ explicitly stated. Positive definiteness clarified; rigid-body modes acknowledged. "Four useful physical limits" → "the following limiting cases and symmetry relation" (five entries).
 
-C4 — Constitutive normalisation and literature attribution: 1/10 described as adopted constitutive normalisation; Gupta/Rezk retained as background only (not equation-verified). Geometric second moment $l_i^2/5$ and constitutive normalisation 1/10 stated as distinct, not equated. No complete averaging derivation claimed. $\mathbf{L}_0$ = in-plane principal tensor, $\mathbf{L}(\theta)$ = rotated representation. Defensive reviewer-response-style wording removed.
+C4 — Constitutive normalisation (P2): Ellipsoidal models considered in Gupta 2027 and Rezk 2027; geometric second moment $\langle(x_i')^2\rangle=l_i^2/5$ distinguished from adopted constitutive normalisation $1/10$; plane-strain uses $\mathbf{L}_0$ and rotated $\mathbf{L}(\theta)$ (Eq.~\eqref{eq:L_rotation}); full tensor retained at every aspect ratio; scalar-length form at $l_1=l_2$. Both citations preserved; no claim that cited papers use exactly 1/10.
 
 C5 — Phase-velocity monotonicity: Added $v_p = c_\alpha\sqrt{(1+ak^2)/(1+bk^2)}$ (eq:phase_velocity) and derivative (eq:phase_velocity_derivative). For $k>0$: $a>b$ increasing, $a=b$ constant, $a<b$ decreasing. Limiting cases checked.
 
@@ -65,7 +65,9 @@ C7 — Final concise academic editing: Redundant phrase removed. No general rewr
 - No `\\cite` beyond the three added; `references_IJES.bib` (71 entries) is not modified.
 - Downstream items (S07/S08 findings: sec06 l.21, Figure 8, Table 5, Table 8) recorded in `S02_Downstream_Items.md`, not patched.
 - Critical Numerical Issues (Issue A–D) preserved in `Critical_Numerical_Issues.md`; not marked resolved.
-- Introduction replacement sentence prepared but NOT applied (awaiting author approval).
-- Appendix A/B/Section 6 corrections prepared but NOT applied (awaiting author approval).
+- Introduction consistency correction already applied (commit `8b9d78c57391479126d4c2a2eca6a5c4fe70cd00`); not modified again.
+- Appendix A/B/Section 6 corrections NOT applied (awaiting author approval).
 
-STAGE 2 — FINAL TARGETED CORRECTIONS COMPLETE. AWAITING INDEPENDENT CHATGPT APPROVAL.
+P1–P4 micro-patches applied: P1 appendix reference `app:asymptotics`→`app:energy_flux`; P2 concise normalisation wording distinguishing geometric second moment from adopted $1/10$; P3 sign-regression test script `review/stage02/sign_regression_test.py` (A=B=-2/875 exact, wrong sign rejected); P4 precision corrections (positive gradient stiffness qualification, angular sampling wording, restricted Form-II clarification).
+
+STAGE 2 — FINAL MICRO-PATCH COMPLETE. AWAITING INDEPENDENT APPROVAL.

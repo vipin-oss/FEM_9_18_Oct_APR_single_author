@@ -9,9 +9,9 @@
 | # | PDF | Source |
 |---|---|---|
 | 1 | `Manuscript_OLD_Stage2.pdf` | Full manuscript at approved Stage 1 commit `ba08d1e` (sections/ from git archive) |
-| 2 | `Manuscript_NEW_Stage2.pdf` | Full manuscript, ONLY `sections/sec02_continuum.tex` changed (working tree at `94a8a76`) |
+| 2 | `Manuscript_NEW_Stage2.pdf` | Full manuscript, ONLY `sections/sec02_continuum.tex` changed (working tree at `ba8a681`) |
 | 3 | `Section2_OLD.pdf` | Standalone Section 2 from `ba08d1e` |
-| 4 | `Section2_NEW.pdf` | Standalone Section 2 from working tree at `94a8a76` (C1–C7 corrections applied) |
+| 4 | `Section2_NEW.pdf` | Standalone Section 2 from working tree at `ba8a681` (C1–C7 corrections applied) |
 | 5 | `Section2_COMPARE.pdf` | Old vs new Section 2 side-by-side comparison |
 | 6 | `S02_Section2_Revision.pdf` | `review/stage02/S02_Section2_Revision.md` |
 | 7 | `S02_Dependency_Map.pdf` | `review/stage02/S02_Dependency_Map.md` |
@@ -33,7 +33,7 @@ PDFs 6–10 are rendered from the five markdown records through a minimal markdo
 
 ## Status
 
-Overall PASS (script `build_stage02.sh` rc=0). All ten PDFs compile with zero LaTeX errors, zero undefined citations and zero undefined references, built with TinyTeX at fixed `SOURCE_DATE_EPOCH=1796749520`.
+Overall PASS (script `build_stage02.sh` rc=0). All ten PDFs compile with zero LaTeX errors, zero undefined citations and zero undefined references, built with TinyTeX at fixed `SOURCE_DATE_EPOCH=1796749520`. P1–P4 micro-patches applied to `sections/sec02_continuum.tex`; all 10 PDFs regenerated from corrected source.
 
 **Section 2 standalone builds:**
 - `Section2_OLD.pdf`: 3 pages, rc=0, 0 errors, 0 undefined citations, 0 undefined references

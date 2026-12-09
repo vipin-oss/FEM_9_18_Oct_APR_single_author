@@ -1,6 +1,6 @@
 # Section 2 Literature Verification — Stage 2
 
-**File:** `sections/sec02_continuum.tex` (working tree, commit `94a8a76`)
+**File:** `sections/sec02_continuum.tex` (working tree, commit `ba8a681`)
 **Bibliography:** `references_IJES.bib` — 71 entries, NOT modified.
 **Purpose:** Verify the literature basis for each constitutive claim in Section 2, stating the actual access level for each source. No claim of full-text verification based on titles or abstracts.
 
@@ -40,7 +40,7 @@ All three Section 2 citations are at "abstract only" access level. No equation c
 
 ## 4. Constitutive normalisation statement (C4)
 
-The manuscript adopts $1/10$ as the constitutive normalisation of the gradient energy used with the ellipsoidal length-tensor convention. References to Gupta et al. 2027 and Rezk et al. 2027 are retained as relevant background to ellipsoidal characteristic-length models, where their abstracts support that attribution.
+P2: The manuscript adopts $1/10$ as the constitutive normalisation of the gradient energy used with the ellipsoidal length-tensor convention. References to Gupta et al. 2027 and Rezk et al. 2027 are retained as relevant background (abstract-only access; equations not inspected).
 
 **The manuscript does NOT assert that these papers use exactly the 1/10 coefficient**, since their primary-source equations were not inspected.
 

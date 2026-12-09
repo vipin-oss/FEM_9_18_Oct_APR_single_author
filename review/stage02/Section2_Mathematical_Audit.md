@@ -1,6 +1,6 @@
 # Section 2 Mathematical Audit — Stage 2
 
-**File audited:** `sections/sec02_continuum.tex` (working tree, commit `94a8a76`)
+**File audited:** `sections/sec02_continuum.tex` (working tree, commit `ba8a681`)
 **Approved baseline:** `sections/sec02_continuum.tex` at commit `ba08d1e` (`main` = `eed5c8a`)
 **Branch:** `arena/7c507f8d-fem-9-18-oct-apr-single-author`
 **Scope:** Complete mathematical audit of the revised Section 2, including targeted corrections C1–C7.
@@ -64,7 +64,7 @@ $l_1 = l_{\mathrm{iso}}\sqrt{\mathrm{AR}}$, $l_2 = l_{\mathrm{iso}}/\sqrt{\mathr
 
 ### Factor 1/10 (constitutive normalisation)
 
-**Audit finding:** The text states: "The factor 1/10 is the adopted constitutive normalisation of the gradient energy used with this ellipsoidal length-tensor convention, as used in [Gupta 2027, Rezk 2027]." The normalised geometric second moment $l_i^2/5$ and the constitutive normalisation $1/10$ are stated as distinct quantities. No complete averaging derivation fixing 1/10 is reproduced; 1/10 is retained as the adopted normalisation.
+**Audit finding:** P2 replaced this paragraph with concise wording: geometric second moment $\langle(x_i\')^2\rangle=l_i^2/5$ distinguished from adopted constitutive normalisation $1/10$; both citations preserved; no claim that cited papers use exactly 1/10. The normalised geometric second moment $l_i^2/5$ and the constitutive normalisation $1/10$ are stated as distinct quantities. No complete averaging derivation fixing 1/10 is reproduced; 1/10 is retained as the adopted normalisation.
 
 **Verification limitation:** Full-text access to Gupta et al. 2027 and Rezk et al. 2027 was not available (ScienceDirect abstract pages only; paywalled). The claim that these sources use the same convention rests on bibliographic metadata and abstracts, not on inspected equations. The audit records this limitation explicitly. The coefficient 1/10 is unchanged from the baseline model and all numerical results are unchanged.
 
@@ -192,6 +192,8 @@ Stated for the lossless homogeneous plane-wave problem with reference to Appendi
 
 ## 8. Conclusion of audit
 
-The revised Section 2 (commit `94a8a76`) is mathematically self-consistent, dimensionally verified, and consistent with scripts S01–S04 (all rc=0). All targeted corrections C1–C7 applied. No equation label renamed or removed; no cross-reference outside Section 2 affected. New labels `eq:phase_velocity` and `eq:phase_velocity_derivative` added for C5, referenced only within Section 2.
+The revised Section 2 (commit `ba8a681`) is mathematically self-consistent, dimensionally verified, and consistent with scripts S01–S04 (all rc=0). All targeted corrections C1–C7 applied. No equation label renamed or removed; no cross-reference outside Section 2 affected. New labels `eq:phase_velocity` and `eq:phase_velocity_derivative` added for C5, referenced only within Section 2.
 
-**STAGE 2 — FINAL TARGETED CORRECTIONS COMPLETE. AWAITING INDEPENDENT CHATGPT APPROVAL.**
+**P1–P4 micro-patches applied: P1 `app:asymptotics`→`app:energy_flux` in final sentence; P2 concise normalisation wording; P3 sign-regression test (A=B=-2/875 exact); P4 precision corrections.
+
+STAGE 2 — FINAL MICRO-PATCH COMPLETE. AWAITING INDEPENDENT APPROVAL.**

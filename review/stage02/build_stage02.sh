@@ -126,7 +126,7 @@ PREP
 cat > "$B/sec2_old/postamble.tex" <<'POST'
 \bibliographystyle{elsarticle-num}
 \bibliography{references_IJES}
-\label{app:asymptotics}
+\label{app:energy_flux}\label{app:asymptotics}
 \end{document}
 POST
 cat "$B/sec2_old/preamble.tex" "$B/sec2_old/sec2.tex" "$B/sec2_old/postamble.tex" > "$B/sec2_old/sec2_old.tex"
@@ -172,7 +172,7 @@ PREP
 cat > "$B/sec2_new/postamble.tex" <<'POST'
 \bibliographystyle{elsarticle-num}
 \bibliography{references_IJES}
-\label{app:asymptotics}
+\label{app:energy_flux}\label{app:asymptotics}
 \end{document}
 POST
 cat "$B/sec2_new/preamble.tex" "$B/sec2_new/sec2.tex" "$B/sec2_new/postamble.tex" > "$B/sec2_new/sec2_new.tex"

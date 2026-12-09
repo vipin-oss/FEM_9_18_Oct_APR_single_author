@@ -1,6 +1,6 @@
 # Section 2 Equation-by-Equation Verification — Stage 2
 
-**File:** `sections/sec02_continuum.tex` (working tree, commit `94a8a76`)
+**File:** `sections/sec02_continuum.tex` (working tree, commit `ba8a681`)
 **Method:** Each equation label is listed with its content, mathematical meaning, verification method, and status. Labels referenced outside Section 2 are flagged.
 
 ---
@@ -129,4 +129,4 @@ $\tan\delta = k^2 a'(\phi)(1+bk^2) / [2(1+2ak^2+abk^4)]$.
 
 ## Conclusion
 
-All 27 equation labels verified (25 existing + 2 new for C5). 0 labels renamed or removed. 0 cross-references outside Section 2 affected. All equations dimensionally consistent. Scripts S01–S04 (rc=0) independently confirm the constitutive law, positivity, boundary operators, and plane-wave dispersion. C1 sign error corrected with independent regression test. C2 notation collision resolved. C5 phase-velocity monotonicity added with analytical verification.
+All 27 equation labels verified (25 existing + 2 new for C5). P1–P4 micro-patches applied: P1 appendix reference updated in final sentence; P2 normalisation wording clarified; P3 regression test added; P4 precision corrections (no equation changes). 0 labels renamed or removed. 0 cross-references outside Section 2 affected. All equations dimensionally consistent. Scripts S01–S04 (rc=0) independently confirm the constitutive law, positivity, boundary operators, and plane-wave dispersion. C1 sign error corrected with independent regression test. C2 notation collision resolved. C5 phase-velocity monotonicity added with analytical verification.

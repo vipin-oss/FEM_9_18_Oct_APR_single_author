@@ -34,8 +34,8 @@ Branch index `b` in $\omega_b$ colliding with scalar inertia coefficient $b=\ell
 ### C3 — Admissibility conditions
 Explicitly stated $\rho>0$ and $\ell_{\mathrm{i}}\ge0$. Positive definiteness of the strain-energy quadratic form clarified; rigid-body modes acknowledged. "Four useful physical limits" corrected to "the following limiting cases and symmetry relation" (five entries: classical elasticity, isotropic gradient elasticity, gradient without micro-inertia, micro-inertia without gradient stiffness, quarter-turn covariance).
 
-### C4 — Constitutive normalisation and literature attribution
-The manuscript does NOT assert that Gupta et al. or Rezk et al. use exactly the 1/10 coefficient (primary-source equations not inspected). References retained as background to ellipsoidal characteristic-length models. States the model adopts 1/10 as the constitutive normalisation. States the normalised geometric second moment of a uniformly filled 3D ellipsoid is $l_i^2/5$; the two quantities are distinct and not equated. No complete averaging derivation claimed. Numerical coefficient unchanged. Clarified $\mathbf{L}_0$ is the in-plane principal tensor and $\mathbf{L}(\theta)$ is its rotated representation; removed incorrect description of rotated tensor as "the in-plane block of Eq. eq:L0_mat". Removed defensive reviewer-response-style wording.
+### C4 — Constitutive normalisation (P2)
+Replaced repetitive normalisation paragraph with concise wording: Ellipsoidal models considered in Gupta 2027 and Rezk 2027; geometric second moment $\langle(x_i')^2\rangle=l_i^2/5$ distinguished from adopted constitutive normalisation $1/10$; plane-strain uses $\mathbf{L}_0$ and rotated $\mathbf{L}(\theta)$ (Eq.~\eqref{eq:L_rotation}); full tensor retained at every aspect ratio; scalar-length form at $l_1=l_2$. Both citations preserved; no claim that cited papers use exactly 1/10.
 
 ### C5 — Phase-velocity monotonicity
 Added $v_p = c_\alpha\sqrt{(1+ak^2)/(1+bk^2)}$ (eq:phase_velocity) and
@@ -105,7 +105,7 @@ Removed redundant phrases. No unnecessary repetition. No general rewriting pass.
 
 ## Cross-section impact
 
-Adding eq:dispersion_T/L (exact 2D homogeneous plane-wave dispersion) makes the approved Introduction statement "No general closed-form dispersion relation for the rotated tensor in two dimensions is derived here" outdated. A minimal replacement sentence is prepared in Section2_Dependency_Ledger.md for author approval. No Introduction change applied without permission.
+Adding eq:dispersion_T/L (exact 2D homogeneous plane-wave dispersion) makes the approved Introduction statement outdated. Introduction consistency correction already applied (commit `8b9d78c57391479126d4c2a2eca6a5c4fe70cd00`); not modified again.
 
 ---
 
