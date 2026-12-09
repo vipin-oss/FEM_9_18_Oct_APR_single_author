@@ -1,3 +1,6 @@
 # Build scratch: .aux/.log/.out/.bbl/.pdf intermediates for the five targets.
 # Regenerate with ./review/build_review.sh — nothing here is a deliverable.
 build/
+
+# Python bytecode caches from the review scripts.
+__pycache__/

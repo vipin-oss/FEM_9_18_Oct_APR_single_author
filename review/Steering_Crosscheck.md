@@ -1,122 +1,180 @@
 # Steering cross-check: analytical derivation vs reported finite element values
 
-**Purpose.** Correction 5 of the second audit round asked for the cause of a small mismatch between an analytical steering calculation and the manuscript's reported values, and demanded that the derivation and the comparison be reported **separately**, with no cause asserted without evidence.
+**Round 3. This file supersedes the round-2 version, whose central conclusion is withdrawn.** The round-2 report stated that a closed-form reconstruction gave 0.138° / 0.284° against the manuscript's 1.4146° / 2.7846°, a "factor-of-ten discrepancy", and that the manuscript's values were "reported, not verified". **That was wrong, and the error was in the cross-check, not in the manuscript.** Section 3 gives the cause and the arithmetic.
 
-**Scope note.** Nothing in this file is inserted into the Introduction. It is evidence for the audit only. The values discussed here are the manuscript's, in `sections/sec06_results.tex` §7.
+**Purpose.** The second audit round asked for the cause of a mismatch between an analytical steering calculation and the manuscript's reported values, and demanded that derivation and comparison be reported **separately**, with no cause asserted without evidence. That demand stands; only the round-2 finding is withdrawn.
+
+**Scope note.** Nothing in this file is inserted into the Introduction. It is evidence for the audit. The values discussed are the manuscript's, in `sections/sec06_results.tex`, subsection "Group-velocity steering".
+
+**Reproduce.** `python3 review/steering_crosscheck.py` (pure Python standard library, no third-party packages). The captured output is `review/steering_crosscheck_output.txt` and is reproduced as an appendix of `review/Introduction_COMPARE.pdf`. Every number in this file is taken from that output.
 
 ---
 
-## 1. The manuscript's reported values
+## 1. What the manuscript reports
 
-From `sections/sec06_results.tex`, § "Group-velocity steering":
+From `sections/sec06_results.tex` (subsection `sec:steering`, Figure `fig:ifc_wave_steering`, Table `tab:steering_sweep`):
 
-- Constant-wavenumber ring |**k**| = k̄ = 0.5, orientation θ = 45°.
-- Peak angular deviation δ(φ) = ∠**v**_g − ∠**k**: **0°** at AR = 1, **1.4146°** at AR = 5, **2.7846°** at AR = 10.
-- Directions sampled every 5° along the ring, with a local parabola fit; "the fitted peaks stay within 10⁻⁵ deg" of those two values, and the manuscript explicitly notes "this tolerance is for the interpolation and not the actual angular accuracy".
+- "On the constant-wavenumber ring $|\bmk|=\bar{k}=0.5$ anisotropy causes the group velocity to be non-collinear with the wave vector."
+- "The peak deviation rises from $0^\circ$ at $\mathrm{AR}=1$ to $1.4146^\circ$ at $\mathrm{AR}=5$ and $2.7846^\circ$ at $\mathrm{AR}=10$" (θ = 45°).
+- "Directions are sampled every $5^\circ$ along the wavenumber ring and a local parabola is used to improve the estimated peak. The fitted peaks stay within $10^{-5}\,$deg of $1.4146^\circ$ and $2.7846^\circ$ … This tolerance is for the interpolation and not the actual angular accuracy."
+- "The main direction is approximately $\phi^*(\theta)\simeq(45^\circ-\theta)\bmod90^\circ$. At $\mathrm{AR}=10$, its excursions are at most $5^\circ$."
+- "The sampled maximum deviation is not significantly affected by a change in the orientation of the tensor."
+- Table `tab:steering_sweep` (`tables/tab07_steering_sweep.tex`): δ_max = **1.4146°** (AR = 5) and **2.7846°** (AR = 10) at every sampled θ = 0°, 15°, …, 90°; φ* = 45, 30, 15, 0, 75, 60, 45 (AR = 5) and 40, 35, 20, 5, 70, 55, 50 (AR = 10).
 - Case-H parameters (Table `tab:case_params`): l_iso = 0.20 m, ℓ_i = 0.20 m, λ = μ = 1 Pa, ρ = 1 kg/m³, L = 1 m.
-- Length tensor: L₀ = diag(l₁², l₂²) with l₁ = l_iso√AR, l₂ = l_iso/√AR, so det L₀ = l_iso⁴ is constant. Components after rotation by θ are given in Eqs. `eq:L11`–`eq:L12`.
+- Length tensor: **L**₀ = diag(l₁², l₂²) with l₁ = l_iso√AR, l₂ = l_iso/√AR (`sections/sec02_continuum.tex`, line 19), so det **L**₀ = l_iso⁴ is independent of AR. Rotated components: Eqs. `eq:L11`–`eq:L12` (same file, lines 38–40).
 
-## 2. The analytical derivation
+## 2. What the cross-check computes
 
-For the homogeneous Case-H cell the plane-wave ansatz in the Form-II model with gradient micro-inertia gives the secular equation
+**Relation used.** Appendix A, Eq. `eq:appA_dispersion`, is the one-dimensional transverse relation
 
-  **A**(**k**) = (1 + ⅒ **k**·**L**·**k**)(−k² **Γ**(φ)) − ω² ρ (1 + ℓ_i² k²) **I** = **0**,
+  ω²(k) = (μ/ρ) · k² (1 + ⅒ l_eff² k²) / (1 + ℓ_i² k²),
 
-where **Γ**(φ) is the classical plane-strain Christoffel matrix and the ⅒ is the second-moment factor of the 3D ellipsoidal averaging domain (Appendix A, Eq. `eq:appA_dispersion`). Solving,
+with l_eff² = k̂·**L**·k̂ (Appendix A, line 14). Since l_eff² k² = **k**·**L**·**k**, the cross-check evaluates the directional form
 
-  ω²_{T,L}(k, φ, θ) = [(1 + ⅒ **k**·**L**(θ)·**k**) / (1 + ℓ_i²k²)] · k² · {μ/ρ, (λ+2μ)/ρ}.
+  ω²(**k**) = (μ/ρ) · k² (1 + ⅒ **k**·**L**(θ)·**k**) / (1 + ℓ_i² k²),          (1)
 
-The group velocity is **v**_g = ∇_**k**ω, evaluated here by central differences on ω(**k**). The deviation is δ = ∠**v**_g − ∠**k**, reported as a signed angle wrapped to (−90°, 90°]. The peak is the maximum of |δ| over the ring.
+with the ⅒ kept exactly as in Appendix A. The manuscript does **not** publish a two-dimensional closed-form dispersion relation, and the Introduction now says so. Equation (1) is the natural directional extension of its one-dimensional result and is used here only to cross-check the reported steering angles; it is not offered as a manuscript result.
 
-**Derivation script:** `/tmp/sciv/steer3.py` (reproduced in §4). It is a direct transcription of the formula above; no fitting was performed.
+**Secular equation and sign.** Appendix A, Eq. `eq:appA_char`, reads −μk² − ⅒μ l_eff²k⁴ = −ρω² − ρℓ_i²ω²k². Multiplying by −1 gives the stiffness-minus-inertia form used here,
 
-## 3. The comparison, reported separately
+  μ k² (1 + ⅒ **k**·**L**·**k**) − ρ ω² (1 + ℓ_i² k²) = 0,
 
-### 3.1 What the reconstruction gives
+so ω² > 0 on every sample (Check 4). The round-2 report wrote the inertia term with the wrong sign; that is corrected.
 
-| AR | peak \|δ\|, 0.05° sampling | peak \|δ\|, 5° sampling (as in the manuscript) | manuscript |
+**Group velocity.** **v**_g = ∇_**k**ω is computed two ways: (a) analytically, from the closed-form gradient of (1) in polar coordinates, and (b) by central differences on ω(**k**) as an independent check (Check 1). The deviation is δ(φ) = ∠**v**_g − ∠**k**, wrapped to (−180°, 180°]. The angular domain is the **full** range φ ∈ [0°, 360°).
+
+## 3. The round-2 error, and its correction
+
+**What round 2 did.** It substituted the nondimensional ring radius k̄ = 0.5 directly as a dimensional wavenumber, k = 0.5.
+
+**What the manuscript defines.** `sections/sec03_bloch.tex`, Eq. `eq:nondim_defs` (line 45):
+
+  k̄ = kL/π,   ω̄ = ω/ω₀,   ω₀ = √(μ/(ρL²)),   l̄_m = l_m/L,   ℓ̄_i = ℓ_i/L.
+
+Therefore, for k̄ = 0.5 and L = 1 m,
+
+  **k = π k̄ / L = π/2 = 1.5707963268 m⁻¹.**
+
+**Why it mattered by a factor of ten.** In (1) the gradient term is ⅒ **k**·**L**·**k**, which scales as k². Using k = 0.5 instead of k = π/2 under-states it by (π/2)²/0.5² = π² = 9.87. The deviation angle is a ratio of gradient to classical terms, so it is under-stated by the same factor: 0.2836° × 9.87 ≈ 2.80°, the manuscript's value. The entire "discrepancy" is this substitution.
+
+| | AR = 1 | AR = 5 | AR = 10 |
 |---|---|---|---|
-| 1 | 0.0000° | 0.0000° | 0.0° |
-| 5 | **0.1382°** | 0.1380° | **1.4146°** |
-| 10 | **0.2836°** | 0.2832° | **2.7846°** |
+| round-2 cross-check (k = 0.5, wrong) | 0.0000000° | 0.1381641° | 0.2835832° |
+| corrected cross-check (k = π/2) | 0.0000000° | **1.4162018°** | **2.7940453°** |
+| manuscript (FEM, Table 7 / Fig. 12) | 0° | **1.4146°** | **2.7846°** |
 
-The reconstruction reproduces the **qualitative** facts: zero at AR = 1, monotone increase with AR, and a peak located near φ* ≈ 76° (consistent with the manuscript's φ*(θ) ≈ 45° − θ mod 90° at θ = 45°).
+**Consequence.** The manuscript's values are reproduced to 0.11 % (AR = 5) and 0.34 % (AR = 10). No parameter was changed to obtain this: the same l_iso, ℓ_i, AR convention, second-moment factor ⅒ and θ were used as in round 2.
 
-It does **not** reproduce the **magnitudes**. It is low by a factor of **10.2** at AR = 5 and **9.8** at AR = 10.
+**A notational trap worth one line in the body.** The manuscript writes "the constant-wavenumber ring $|\bmk|=\bar{k}=0.5$", equating the dimensional **k** with the nondimensional k̄. The finite-element values show that the computation used the nondimensional radius 0.5, i.e. dimensional k = π/2. A clarifying phrase in §6 (for example "on the ring $\bar{k}=0.5$ in the units of Eq. `eq:nondim_defs`") would remove the ambiguity that produced the round-2 error. **Not applied:** §6 is outside Stage 1.
 
-### 3.2 Candidate causes, tested one at a time
+## 4. Results of the six checks
 
-Each candidate was varied while holding the others fixed at their manuscript values.
+### 4.1 Check 1 — analytic vs finite-difference gradient
 
-| candidate | how tested | result | conclusion |
-|---|---|---|---|
-| **Angular sampling** | step 5° → 0.25° → 0.05° → 0.01° | 0.283570 → 0.283583 → 0.283583 → 0.283583 (AR = 10) | **ruled out.** Variation is 1.3×10⁻⁵°, i.e. exactly the 10⁻⁵° the manuscript attributes to its parabola fit. Sampling cannot produce a factor of 10. |
-| **Finite-difference step** for ∇_**k**ω | h = 10⁻³ → 10⁻⁹ | 0.283584 at every h | **ruled out.** |
-| **Acoustic-branch scaling** | √(μ/ρ) vs √((λ+2μ)/ρ) | identical to 6 decimal places | **ruled out.** The deviation angle is scale-invariant because the prefactor is a pure k-dependent scalar. |
-| **Second-moment factor** | ⅒ → 1 in the k·L·k term | 0.2836 → 2.6094 (AR = 10) | **factor 9.2** — the right order of magnitude. |
-| **Length-scaling convention** | l₁ = l_iso·AR, l₂ = l_iso/AR (instead of √AR) | 2.6381, with the **sign** reversed | **order-one**, but changes the sign, so it cannot be the explanation for a same-signed peak. |
-| **FEM discretisation error** | not testable without running the code | — | **not excluded.** A 16×16 BFS mesh resolving k̄ = 0.5 is not obviously incapable of a few-percent error, but a factor of 10 would be a gross error, and the manuscript's §5 reports p = 4.17 convergence at a different k-point. |
+| AR | φ | \|v_g\| analytic | \|v_g\| finite difference | max \|Δv\| |
+|---|---|---|---|---|
+| 1 | 45° | 0.8819719680 | 0.8819719679 | 8.94e-11 |
+| 5 | 45° | 0.8710656098 | 0.8710656096 | 7.44e-11 |
+| 10 | 45° | 0.8696972275 | 0.8696972273 | 1.41e-10 |
 
-### 3.3 What this establishes, and what it does not
+Worst \|analytic − finite difference\| over all 18 samples: **2.19e-10**. The closed-form gradient is verified against an independent numerical differentiation.
 
-**Established:** the discrepancy is *not* angular sampling, *not* the derivative step, *not* the branch scaling — the three causes the audit listed. Those are all ruled out by direct test, at the 10⁻⁵ level.
+### 4.2 Check 2 — peak deviation on the ring
 
-**Not established:** which of the remaining candidates is responsible. The second-moment factor has the right magnitude (9.2 vs the required ~10) and is the most likely single cause, but a factor of 9.2 is not a factor of 10.2, so it does not fully close the gap either. **I am not asserting that it is the cause.** Doing so would require reading the FEM assembly routine to see whether the ⅒ is applied once or twice, or whether l_eff is formed as √(k̂·L·k̂) before or after the factor — and that code is not in this repository.
+| AR | k = k̄ = 0.5 (round-2 error) | k = π/2, 3600 samples | k = π/2, 36000 samples | manuscript | \|corrected − manuscript\| |
+|---|---|---|---|---|---|
+| 1 | 0.0000000 | 0.0000000 | 0.0000000 | 0.0000 | 0.0000000 |
+| 5 | 0.1381641 | 1.4162018 | 1.4162038 | 1.4146 | 0.0016038 |
+| 10 | 0.2835832 | 2.7940453 | 2.7940476 | 2.7846 | 0.0094476 |
 
-**Consequence for the manuscript:** the reported 1.4146° / 2.7846° are **not independently reproduced by this reconstruction**. They may be correct — the FEM code may use a convention that differs from the closed-form expression as I read it — but on the evidence available here they should be treated as **reported, not verified**.
+### 4.3 Check 3 — sampling sensitivity
 
-## 4. Reproduction
+| samples over 360° | 360 | 720 | 3600 | 36000 |
+|---|---|---|---|---|
+| peak, AR = 5 | 1.41609686 | 1.41618484 | 1.41620181 | 1.41620381 |
+| peak, AR = 10 | 2.79385271 | 2.79400214 | 2.79404530 | 2.79404763 |
 
-```python
-# /tmp/sciv/steer3.py  (numpy required)
-import numpy as np
-from numpy import sin,cos,pi,sqrt
-l_iso=0.20; li=0.20; kbar=0.5
+The peak is converged to about 2×10⁻⁶° at 36000 samples. Angular sampling is not a source of the residual difference from the manuscript (which is 1.6×10⁻³° and 9.4×10⁻³°).
 
-def mk(th,AR,fac):
-    l1=l_iso*sqrt(AR); l2=l_iso/sqrt(AR); c,s=cos(th),sin(th)
-    return np.array([[l1*l1*c*c+l2*l2*s*s,(l2*l2-l1*l1)*s*c],
-                     [(l2*l2-l1*l1)*s*c,l1*l1*s*s+l2*l2*c*c]])*fac
+### 4.4 Check 4 — sign structure
 
-def peak(AR,fac=0.1,step=0.05,h=1e-7,th=pi/4):
-    L=mk(th,AR,fac)
-    def w(kx,ky):
-        k=np.array([kx,ky]); k2=k@k
-        return sqrt((1+k@L@k)/(1+li*li*k2)*k2)
-    best=0
-    for pd in np.arange(0,90+1e-9,step):
-        ph=pd*pi/180; k0=np.array([kbar*cos(ph),kbar*sin(ph)]); g=np.zeros(2)
-        for i in range(2):
-            e=np.zeros(2); e[i]=h
-            g[i]=(w(*(k0+e))-w(*(k0-e)))/(2*h)
-        a=np.degrees(np.arctan2(g[1],g[0]))-pd
-        while a>90: a-=180
-        while a<-90: a+=180
-        if abs(a)>abs(best): best=a
-    return best
-```
+ω² ∈ [2.247971, 2.467401] > 0 on every sample (AR ∈ {1, 5, 10}, θ ∈ {0°, 45°, 90°}, 200 directions each). Minimum stiffness term 2.469836 > 0; minimum inertia term 2.469836 > 0; max \|stiffness − inertia\|/stiffness = 1.80e-16.
 
-## 5. Consequences applied to the Introduction
-
-The Introduction therefore contains **no steering numbers at all**. It says:
-
-> The group velocity departs from the wave-vector direction, and the sampled peak deviation is not significantly affected by rotating the tensor.
-
-That sentence is the manuscript's own wording in §7 ("The sampled maximum deviation is not significantly affected by a change in the orientation of the tensor"). It is a claim about **insensitivity to rotation**, and the reconstruction confirms it in the precise form that actually holds:
+### 4.5 Check 5 — rotation invariance of the peak magnitude
 
 | θ | 0° | 15° | 30° | 45° | 60° | 75° | 90° |
 |---|---|---|---|---|---|---|---|
-| signed peak, AR = 5 | −0.1382 | −0.1382 | −0.1382 | −0.1382 | +0.1382 | +0.1382 | +0.1382 |
-| signed peak, AR = 10 | −0.2836 | −0.2836 | −0.2836 | −0.2836 | +0.2836 | +0.2836 | +0.2836 |
+| \|peak\|, AR = 5 | 1.4162018 | 1.4162018 | 1.4162018 | 1.4162018 | 1.4162018 | 1.4162018 | 1.4162018 |
+| \|peak\|, AR = 10 | 2.7940453 | 2.7940453 | 2.7940453 | 2.7940453 | 2.7940453 | 2.7940453 | 2.7940453 |
 
-The **magnitude** is invariant to four decimal places across the sweep; only the **sign** flips, at θ = 45°, which is the expected consequence of the reflection symmetry of the rotated tensor. So "not significantly affected" is correct as a statement about magnitude, and would be wrong as a statement about the signed value — which is why the Introduction does not quote signed deviations. The unreproduced factor of 10 does not propagate into the Introduction, because no magnitude is quoted there.
+Spread over θ: 3.819e-14° (AR = 5) and 2.132e-14° (AR = 10). This is the precise form of the manuscript's "The sampled maximum deviation is not significantly affected by a change in the orientation of the tensor."
 
-## 6. Recommended action (body section, deferred)
+**On the sign.** The deviation field is antisymmetric about the mirror axes of the rotated tensor, so +peak and −peak occur in pairs of equal magnitude; which one a search returns depends on tie-breaking. The manuscript reports magnitudes ("The peak deviation rises from 0° … to 1.4146° … and 2.7846°"), and so does this cross-check.
 
-If the 1.42° / 2.79° values are to stand, confirm in the FEM assembly:
+### 4.6 Check 6 — lobe directions against Table 7
 
-1. whether the second-moment factor ⅒ is applied to **k·L·k** or absorbed into **L** (applying it twice would give ≈0.028°, applying it zero times ≈2.61° — the reported values sit near the latter);
-2. how l_eff is computed in the steering routine relative to Appendix A's √(k̂·L·k̂);
-3. the mesh used for Figure `fig:ifc_wave_steering`, and whether the 16×16 result is mesh-converged at k̄ = 0.5.
+| θ | AR = 5: + lobe φ | − lobe φ | Table 7 φ* | distance | AR = 10: + lobe φ | − lobe φ | Table 7 φ* | distance |
+|---|---|---|---|---|---|---|---|---|
+| 0° | 43.6° | 46.4° | 45° | 1.4° | 42.3° | 47.7° | 40° | 2.3° |
+| 15° | 28.6° | 31.4° | 30° | 1.4° | 27.3° | 32.7° | 35° | 2.3° |
+| 30° | 13.6° | 16.4° | 15° | 1.4° | 12.3° | 17.7° | 20° | 2.3° |
+| 45° | 88.6° | 1.4° | 0° | 1.4° | 87.3° | 2.7° | 5° | 2.3° |
+| 60° | 73.6° | 76.4° | 75° | 1.4° | 72.3° | 77.7° | 70° | 2.3° |
+| 75° | 58.6° | 61.4° | 60° | 1.4° | 57.3° | 62.7° | 55° | 2.3° |
+| 90° | 43.6° | 46.4° | 45° | 1.4° | 42.3° | 47.7° | 50° | 2.3° |
 
-This is a Section 6/7 question. It is **not** in scope for Stage 1 and has not been changed.
+(Directions reduced to the first quadrant; both lobes carry the same magnitude, ±1.4162018° and ±2.7940453°.) Every Table 7 φ* lies 1.4° (AR = 5) or 2.3° (AR = 10) from the nearest analytic lobe. The manuscript samples the ring every 5°, so its directions are resolved to 5°; the analytic directions are consistent with it at that resolution.
+
+## 5. The comparison, reported separately
+
+### 5.1 What the corrected reconstruction gives
+
+| AR | corrected analytical peak (3600 samples) | manuscript (FEM) | difference |
+|---|---|---|---|
+| 1 | 0.0000000° | 0° | 0 |
+| 5 | 1.4162018° | 1.4146° | 0.0016038° (0.11 %) |
+| 10 | 2.7940453° | 2.7846° | 0.0094453° (0.34 %) |
+
+At 36000 samples the analytical peaks are 1.4162038° and 2.7940476°, and the differences 0.0016038° and 0.0094476°; the sampling step changes the comparison by 2×10⁻⁶°.
+
+### 5.2 What this establishes
+
+- The manuscript's 1.4146° / 2.7846° are **independently reproduced to within 0.11 % and 0.34 %** by a closed-form calculation that uses only the manuscript's own definitions (Eq. `eq:nondim_defs`, Eqs. `eq:L11`–`eq:L12`, the ⅒ factor and parameters of Appendix A and Table `tab:case_params`). No fitting was performed.
+- The qualitative facts are reproduced exactly: zero at AR = 1, increase with AR, peak magnitude independent of θ, and lobe directions φ*(θ) ≈ (45° − θ) mod 90° to within the 5° sampling step.
+- The round-2 claim of a factor-of-ten discrepancy is **withdrawn**. Its sole cause was the substitution k = 0.5 for k = π/2.
+
+### 5.3 What this does not establish
+
+- **The residual differences of 0.0016° and 0.0094° are not explained here, and no cause is asserted.** They are small (0.11 % and 0.34 %) but they are not zero, and "exact agreement" is not claimed. Candidate explanations exist (finite-element discretisation error on the 16×16 mesh at this k-point, the parabola fit, the difference between the two-dimensional finite-element spectrum and the one-dimensional Appendix-A relation extended directionally), but none was tested, so none is endorsed.
+- The cross-check does **not** verify that the finite-element implementation is correct in general; it verifies that one reported number pair is consistent with the closed-form relation to within a third of a percent.
+- The cross-check does not extend to the periodic Case P/C cell, where the homogeneous relation (1) does not apply.
+
+## 6. Consequences for the Introduction
+
+The Introduction quotes **no steering number**. It says:
+
+> The group velocity computed from the spectra departs from the wave-vector direction, with a peak deviation that does not vary significantly with $\theta$.
+
+This is the manuscript's own §6 statement about rotation, restricted to what the spectra show. The cross-check supports the rotation part exactly (Check 5) and the magnitude part to within 0.34 % (Check 2); since no magnitude is quoted in the Introduction, the residual difference does not propagate into this stage.
+
+## 7. Round-2 statements withdrawn
+
+For the avoidance of doubt, the following round-2 statements are void and must not be reused:
+
+1. "The reconstruction is low by a factor of 10.2 at AR = 5 and 9.8 at AR = 10."
+2. "The reported 1.4146° / 2.7846° are not independently reproduced … they should be treated as reported, not verified."
+3. The candidate-cause table in round-2 §3.2 (angular sampling, finite-difference step, branch scaling, second-moment factor, length-scaling convention). Every entry was computed at the wrong wavenumber, so none of its conclusions carries over. In particular "the second-moment factor has the right order of magnitude and is the most likely single cause" was an artefact of that error.
+4. "The peak is located near φ* ≈ 76°."
+5. The round-2 §6 recommendation to confirm the ⅒ factor and l_eff convention in the FEM assembly **as the explanation of a factor of ten**. There is no factor of ten to explain. Confirming the implementation remains reasonable practice, but it is not a response to a discrepancy.
+6. The signed-peak table in round-2 §5 (−0.1382 … +0.1382 and −0.2836 … +0.2836), for the same reason as 1.
+
+## 8. Files
+
+| file | content |
+|---|---|
+| `review/steering_crosscheck.py` | the cross-check, pure standard library; constants L_CELL = 1.0, L_ISO = ELL_I = 0.20, K_BAR = 0.5, SECOND_MOMENT = 0.1; six checks |
+| `review/steering_crosscheck_output.txt` | captured output of the run quoted above |
+| `review/Introduction_COMPARE.pdf`, appendix | the same output, typeset verbatim |
+| `sections/sec03_bloch.tex`, Eq. `eq:nondim_defs` | k̄ = kL/π |
+| `sections/sec02_continuum.tex`, Eqs. `eq:L11`–`eq:L12`, `eq:eigenvalues_invariant` | rotated tensor components; rotation invariance of the eigenvalues |
+| `sections/appA_asymptotics.tex`, Eqs. `eq:appA_char`, `eq:appA_dispersion` | secular equation and one-dimensional relation |
