@@ -7,7 +7,7 @@
 % The verbatim appendix reads the captured cross-check output from review/,
 % which is two levels above the comparison build directory (review/build/cmp).
 \begin{frontmatter}
-\title{Introduction: baseline \texttt{eed5c8a} and Stage-1 revision (round 3), with the corrections applied}
+\title{Introduction: baseline \texttt{eed5c8a} and the final Stage-1 revision, with the corrections applied}
 \end{frontmatter}
 \let\cite\citep
 \XREFSTUB
@@ -16,11 +16,11 @@
 \setcounter{section}{0}
 \OLDINTRO
 
-\section*{Revised Introduction (Stage 1, round 3)}
+\section*{Revised Introduction (Stage 1, final)}
 \setcounter{section}{0}
 \NEWINTRO
 
-\section*{Round-3 corrections and where each is evidenced}
+\section*{Corrections applied to the baseline, and where each is evidenced}
 \begin{enumerate}\setlength{\itemsep}{0.4ex}
 \item \textbf{Steering cross-check corrected.} The round-2 cross-check substituted the
       nondimensional wavenumber $\bar{k}=0.5$ as a dimensional one. The manuscript's
@@ -57,8 +57,8 @@
 \item \textbf{Language.} The round-2 phrases ``The contributions demonstrated are these'',
       ``Conversely \ldots\ each treat their own combination'' and ``that regularity is decisive
       here, not merely convenient'' are removed; no contribution is repeated in two paragraphs.
-      The section is 710 prose words (baseline 678, round 2 800) by the same counter.
-\item \textbf{Review package rebuilt.} All five PDFs are rebuilt from the committed sources with
+      The word count by the same counter was 710 at round 3 (baseline 678, round 2 800).
+\item \textbf{Review package rebuilt.} All PDFs are rebuilt from the committed sources with
       the same toolchain for baseline and revision; the build verification is printed by
       \path{review/build_review.sh} and recorded in \path{review/Introduction_Audit.md}.
 \item \textbf{Scope.} Only \texttt{sections/sec01\_intro.tex} and review artefacts changed.
@@ -69,6 +69,22 @@
       Engineering and Mechanics} 15(6):705--716, 2003. The key is needed by Section 5 and
       Appendix C, so it is retained; the corrected entry is proposed in
       \path{review/Citation_Verification.md}, and no bibliography edit was made in this stage.
+\item \textbf{Final expansion requested by the author.} The scientifically approved round-3
+      text (commit \texttt{9095a5b}, 710 prose words, 1.30 pages) is retained sentence for sentence
+      and expanded to about 2.5 printed pages: 1564 prose words by the same counter, 2.51 pages
+      measured from the heading to the end of the last paragraph in
+      \path{review/Manuscript_NEW_Stage1.pdf}. The expansion adds the physical motivation for a
+      constitutive length (paragraph 2), the construction of the length tensor and what a wave
+      samples along and across its principal directions (paragraph 3), the physical meaning of the
+      velocity-gradient inertia (paragraph 4), what mixed and $C^1$ treatments do and why the
+      bicubic rectangle is used here (paragraph 5), the relation between zone folding, Bragg
+      scattering and a complete gap (paragraph 6), and the physical meaning of energy-flow steering
+      (paragraph 7, new). The last sentence states the three contributions. No reference, equation,
+      figure, table, numerical result or other section was added or changed; the 50 citation keys
+      and their 50 instances are the same, and every instance remains in its round-3 sentence. The
+      only change to round-3 wording is one word, ``These'' $\rightarrow$ ``Strain-gradient
+      theories'', which keeps the referent unambiguous after the inserted sentences; it is marked,
+      with all additions, in \path{review/Introduction_R3_vs_Final.pdf}.
 \end{enumerate}
 
 \clearpage

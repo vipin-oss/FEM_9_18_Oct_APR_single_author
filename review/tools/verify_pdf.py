@@ -112,7 +112,8 @@ def present(chunk, hay, hay_collapsed):
 # documents (in the full manuscript they come from the real labels)
 STUB = {"sec:continuum": "section 2",
         "sec:verification": "section 5",
-        "app:asymptotics": "appendix a"}
+        "app:asymptotics": "appendix a",
+        "app:energy_flux": "appendix b"}
 
 
 def xref_check(tex, hay):
@@ -145,7 +146,7 @@ def check(name, pages, chunks, expect_banner=False, extra=()):
             missing += 1
             if len(miss_examples) < 3:
                 miss_examples.append(c[:70])
-    unresolved = "??" in hay
+    unresolved = any("??" in clean_page(p) for p in pages)   # raw text: '?' is stripped by normalize()
     line = f"  {name}: pages={len(pages)}"
     if expect_banner:
         banner = next((i + 1 for i, p in enumerate(pages)
@@ -169,14 +170,18 @@ def main():
     repo = sys.argv[1] if len(sys.argv) > 1 else "."
     out = os.path.join(repo, "review")
     old_tex = open(os.path.join(out, "build", "intro_old.tex"), encoding="utf-8").read()
+    r3_tex = open(os.path.join(out, "build", "intro_r3.tex"), encoding="utf-8").read()
     new_tex = open(os.path.join(out, "build", "intro_new.tex"), encoding="utf-8").read()
     old_chunks, new_chunks = source_chunks(old_tex), source_chunks(new_tex)
+    r3_chunks = source_chunks(r3_tex)
 
     # passages that exist in one source only (witnesses that the PDFs differ)
     old_only = sorted(set(old_chunks) - set(new_chunks), key=len, reverse=True)
     new_only = sorted(set(new_chunks) - set(old_chunks), key=len, reverse=True)
     w_old = old_only[0] if old_only else None
     w_new = new_only[0] if new_only else None
+    r3_only = sorted(set(r3_chunks) - set(new_chunks), key=len, reverse=True)
+    w_r3 = r3_only[0] if r3_only else None
 
     print("---- PDF verification ----")
     results = {}
@@ -202,6 +207,15 @@ def main():
     pages = page_texts(os.path.join(out, "Introduction_COMPARE.pdf"))
     results["Introduction_COMPARE.pdf"] = check("Introduction_COMPARE.pdf", pages,
                                                 old_chunks + new_chunks)
+
+    pages = page_texts(os.path.join(out, "Introduction_R3_vs_Final.pdf"))
+    hay = " ".join(normalize(clean_page(p)) for p in pages)
+    hay_c = " ".join(normalize_collapsed(clean_page(p)) for p in pages)
+    extra = [("round-3-only passage present", present(w_r3, hay, hay_c)),
+             ("revision-only passage present", present(w_new, hay, hay_c)),
+             xref_check(new_tex, hay)]
+    results["Introduction_R3_vs_Final.pdf"] = check("Introduction_R3_vs_Final.pdf", pages,
+                                                    r3_chunks + new_chunks, extra=extra)
 
     pages = page_texts(os.path.join(out, "Manuscript_OLD.pdf"))
     results["Manuscript_OLD.pdf"] = check("Manuscript_OLD.pdf", pages, old_chunks)

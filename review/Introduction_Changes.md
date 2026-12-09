@@ -1,21 +1,24 @@
 # Stage 1 — Section 1 (Introduction): marked changes
 
-**Round 3.** This file supersedes the round-2 version. Corrections demanded by the independent audit of round 2 are marked **[R3-n]** and set out in Part A. Round-2 corrections that remain in force are listed in Part B; round-2 items that round 3 supersedes or withdraws are listed in Part C.
+**Final revision (author-requested expansion).** Round 3 was approved; the author then asked for the Introduction to be expanded to about 2.5 printed pages, excluding the bibliography, in the existing journal format, with the round-3 content preserved. Parts A–E are the round-3 record and remain in force. **Part F** records the expansion: what was added paragraph by paragraph, what was not changed, and where the complete word-level diff is.
+
+**Round 3.** Corrections demanded by the independent audit of round 2 are marked **[R3-n]** and set out in Part A. Round-2 corrections that remain in force are listed in Part B; round-2 items that round 3 supersedes or withdraws are listed in Part C.
 
 **Manuscript:** IJES, *FEM_9_18_Oct_APR_single_author*
 **Baseline commit:** `eed5c8a6ddb3a26d36bbf17a49592c59a9f06231` (`main`)
 **Branch:** `arena/7c507f8d-fem-9-18-oct-apr-single-author`
 **File changed in this stage:** `sections/sec01_intro.tex` — and nothing else in the manuscript. (`references_IJES.bib` is untouched; review artefacts are listed in Part D.)
 
-| metric | baseline `eed5c8a` | round 1 | round 2 | **round 3 (this)** |
-|---|---|---|---|---|
-| prose words | 678 | 1048 | 800 | **710** |
-| change vs baseline | — | +55 % | +18 % | **+4.7 %** |
-| paragraphs | 7 | 8 | 8 | **8** |
-| distinct `\cite` keys | 50 | 50 | 50 | **50** |
-| keys removed / added | — | 0 / 0 | 0 / 0 | **0 / 0** |
-| `\cite` instances | 50 | 51 | 51 | **50** |
-| `.bib` entries | 71 | 71 | 71 | **71 (untouched)** |
+| metric | baseline `eed5c8a` | round 1 | round 2 | round 3 (approved) | **final (this)** |
+|---|---|---|---|---|---|
+| prose words | 678 | 1048 | 800 | 710 | **1564** |
+| change vs baseline | — | +55 % | +18 % | +4.7 % | **+131 %** |
+| paragraphs | 7 | 8 | 8 | 8 | **9** |
+| distinct `\cite` keys | 50 | 50 | 50 | 50 | **50** |
+| keys removed / added | — | 0 / 0 | 0 / 0 | 0 / 0 | **0 / 0** |
+| `\cite` instances | 50 | 51 | 51 | 50 | **50** |
+| `.bib` entries | 71 | 71 | 71 | 71 (untouched) | **71 (untouched)** |
+| compiled length, heading to end of last paragraph (text-area pages, full manuscript) | 1.250 | — | — | 1.291 | **2.505** |
 
 Word counts are produced by `review/tools/wordcount.py`, which strips `%` comments, `$…$`, `\[…\]` and display environments, drops the `\section{…}` heading argument, strips command names but keeps brace-group content, and counts tokens containing a letter or digit. The **same script** produced every column, each from the corresponding revision of the file extracted with `git show`. A raw `wc -w` gives different figures (807 for round 2, because it counts mathematics, command names and the heading); those figures are not used anywhere.
 
@@ -172,8 +175,61 @@ Expected output tail (round 3):
     build/intro_new.tex is byte-identical to sections/sec01_intro.tex
 ```
 
+Expected output tail (final revision):
+
+```
+---- builds ----
+  Introduction_OLD           rc=0 errors=0 undefined_citations=0 undefined_references=0 pages=6
+  Introduction_R3_reference  rc=0 errors=0 undefined_citations=0 undefined_references=0 pages=6
+  Introduction_NEW           rc=0 errors=0 undefined_citations=0 undefined_references=0 pages=7
+  Introduction_COMPARE       rc=0 errors=0 undefined_citations=0 undefined_references=0 pages=12
+  Introduction_R3_vs_Final   rc=0 errors=0 undefined_citations=0 undefined_references=0 pages=8
+  Manuscript_OLD             rc=0 errors=0 undefined_citations=0 undefined_references=0 pages=32
+  Manuscript_NEW_Stage1      rc=0 errors=0 undefined_citations=0 undefined_references=0 pages=34
+  ...
+  overall: PASS
+  word count: 678 (baseline) / 710 (round 3) / 1564 (final); 50 keys and 50 instances in each
+  compiled length: 1.250 (baseline) / 1.299 (round 3, standalone) / 2.505 (final, manuscript) text-area pages
+```
+
+`Introduction_R3_reference` is the round-3 Introduction rebuilt from `git show 9095a5b:sections/sec01_intro.tex` as a length reference; it is not a deliverable. Two tools were added for the final revision: `review/tools/diff_intro.py` (word-level diff, standard library only) and `review/tools/measure_intro.py` (compiled length, PyMuPDF).
+
 ## Part E — Proposed changes **outside** this stage (none applied)
 
 1. **`papargyribeskou2009` is a defective bibliography entry.** The title and the first and last authors are right; the journal, volume, issue, pages, year and DOI are not, and the second author is missing. Crossref gives the record as Papargyri-Beskou, Polyzos & Beskos, *Structural Engineering and Mechanics* **15**(6):705–716, 2003, DOI `10.12989/sem.2003.15.6.705`; the DOI in the bib resolves to an unrelated paper on concrete damage. The key is used by Section 5 and Appendix C for a closed-form micro-beam benchmark, so the entry cannot simply be deleted. A corrected entry is proposed in `Citation_Verification.md` §1. **Not applied**, because the bibliography is outside Stage 1 and the correction changes the reference list.
 2. **§6 wavenumber notation.** The sentence "On the constant-wavenumber ring $|\bmk|=\bar{k}=0.5$" equates the dimensional **k** with the nondimensional k̄. A clarifying phrase would remove an ambiguity that produced the round-2 error. Section 6 is outside Stage 1.
 3. **`Case H` / `Case P`.** The Introduction describes the homogeneous and periodic cases in words because the labels are not defined until §3.
+
+---
+
+## Part F — Final expansion requested by the author (after round 3)
+
+**Request.** About 2.5 printed pages excluding the bibliography, in the existing journal format, measured from the heading to the end of the last paragraph; the approved round-3 content preserved and expanded meaningfully as a coherent narrative; no change to font size, margins, line spacing or paragraph spacing; no new references and no new scientific results.
+
+**Result.** 1564 prose words (round 3: 710; baseline: 678), 9 paragraphs (8), **2.505 text-area pages** in `review/Manuscript_NEW_Stage1.pdf`: the heading sits 57.9 % down page 1 and the last line ends 8.3 % down page 4. The preamble of every document is copied verbatim from `02_Blinded_Manuscript_IJES.tex` up to `\begin{document}`; no formatting parameter was touched. The manuscript grows from 32 to 34 pages.
+
+**What was added, by paragraph** (final numbering; round-3 paragraph in brackets). None of the added sentences carries a citation.
+
+| ¶ | round 3 | added in the final revision |
+|---|---|---|
+| 1 | 1 | "Both the gaps and the shape of the dispersion surface follow from the Bloch–Floquet problem on a unit cell." "Within a pass band, energy is transported at the group velocity, which is parallel to the wave vector when the dispersion depends on its magnitude alone and departs from it otherwise." |
+| 2 | 2 | Classical elasticity has no internal length (speeds fixed by moduli and density; size dependence not representable). How the generalised theories differ: couple-stress and micromorphic enlarge the kinematics, strain-gradient enlarges the energy, nonlocal replaces the differential law by an integral one. In strain-gradient elasticity the energy depends on the strain gradient, so the stiffness acquires a length scale; the phase speed then depends on wavelength even in a homogeneous solid, the long-wave limit recovering the classical speeds. |
+| 3 | 3 | An oriented microstructure has different lengths along and across its orientation. The tensor is formed from the squared semi-axes of an ellipse of fixed area; the product of the two lengths is preserved, so the aspect ratio redistributes the gradient stiffness between the two directions. A wave along a principal direction samples one length, at an angle a mixture. |
+| 4 | 4 | The velocity-gradient term makes the inertia depend on how rapidly the acceleration varies in space; physically it is the inertia of the microstructure's own deformation, negligible in long waves. The gradient length multiplies the fourth-order stiffness term and the micro-inertia length the velocity-gradient term; the micro-inertia length is specified independently and need not coincide with either gradient length. |
+| 5 | 5 | Mixed formulations relax the continuity requirement. Two integrations by parts give an effective traction and a double traction, which cancel on the paired faces of a periodic cell. C¹ elements keep the displacement as the only unknown and carry first and mixed derivatives as nodal degrees of freedom. The rectangle suits the square cell and serves both displacement components. In a homogeneous cell the stiffness and mass integrands have degree at most six in each coordinate, so a four-point Gauss rule is exact. |
+| 6 | 7 | "Bloch analysis of a periodic cell folds the dispersion of the underlying medium into the first Brillouin zone, so a branch of the medium reappears at every reciprocal-lattice translation of the wave vector." "In a periodic composite, by contrast, branch separation is produced by Bragg scattering from the material contrast. A positive separation on one leg of the path is therefore a statement about that leg, and only a positive separation over the whole zone is a complete gap." |
+| 7 | — (new) | Energy-flow steering and its physical significance: constant-frequency surfaces are not circles, so the group velocity, normal to them, is not parallel to the wave vector and energy is transported at an angle to the phase fronts; for a time-harmonic wave the cycle-averaged energy flux divided by the mean stored energy is the group velocity (Appendix B); for the homogeneous solid the contour shape is set by the aspect ratio and its orientation by θ; a circular contour gives no deviation, so the effect is absent in the isotropic reference and grows with elongation; rotating the tensor turns the direction of energy flow while the constituent is unchanged. |
+| 8 | 6 | "The homogeneous solid is used because it isolates the effect of the length tensor from the effect of material contrast." |
+| 9 | 8 | Final sentence stating the three contributions. |
+
+**What was not changed.** No reference, equation, figure, table, numerical result, appendix or other section was added or changed. The 50 citation keys and their 50 instances are the same, and every instance remains inside its round-3 sentence. No steering number and no gap width is quoted. The analytical-result versus finite-element-verification distinction, the composite-mesh limitation and all round-1 to round-3 corrections (Parts A–C) are intact.
+
+**One word of round-3 wording changed.** "These reproduce small-scale stiffening" → "Strain-gradient theories reproduce small-scale stiffening", because the referent of "These" would be ambiguous after the inserted sentences. This is the only deletion in the diff.
+
+**Paragraph order.** The round-3 paragraph on the homogeneous cell and zone folding is now ¶6, before the research-gap paragraph; the new steering paragraph is ¶7; the gap paragraph is ¶8.
+
+**Cross-reference added.** `Appendix~\ref{app:energy_flux}` (Appendix B). The label is defined at `sections/appB_energy_flux.tex` line 2; the full build resolves it (0 undefined references).
+
+**Diff.** `review/Introduction_R3_vs_Final.pdf` (8 pages): paragraph-by-paragraph word-level diff with deletions struck through in red and additions in bold blue, then the round-3 text and the final text unedited. Token counts: 717 unchanged, 856 added, 1 removed.
+
+**Evidence for the added statements.** `Introduction_Audit.md` §H lists every added scientific statement with the section, equation or table of the manuscript that supports it.

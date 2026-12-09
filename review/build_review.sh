@@ -1,14 +1,19 @@
 #!/bin/bash
 # ============================================================================
-# Stage-1 review build (round 3).  Produces, inside review/:
-#   Introduction_OLD.pdf      exact Introduction at the baseline commit
-#   Introduction_NEW.pdf      revised Introduction, identical styling
-#   Introduction_COMPARE.pdf  baseline text, revised text, round-3 corrections
-#   Manuscript_OLD.pdf        full baseline manuscript
-#   Manuscript_NEW_Stage1.pdf full manuscript, ONLY sec01_intro.tex changed
-# Baseline and revision are built with the same TeX distribution, class file,
-# fonts, margins and bibliography tool, and with a fixed SOURCE_DATE_EPOCH so
-# that the running footer date and the PDF timestamps are deterministic.
+# Stage-1 review build (final author-requested expansion).  Produces, inside
+# review/:
+#   Introduction_OLD.pdf         exact Introduction at the baseline commit
+#   Introduction_NEW.pdf         final revised Introduction, identical styling
+#   Introduction_COMPARE.pdf     baseline text, final text, corrections applied
+#   Introduction_R3_vs_Final.pdf word-level diff of round 3 (approved) and final
+#   Manuscript_OLD.pdf           full baseline manuscript
+#   Manuscript_NEW_Stage1.pdf    full manuscript, ONLY sec01_intro.tex changed
+# Baseline, round 3 and the final revision are built with the same TeX
+# distribution, class file, fonts, margins and bibliography tool, and with a
+# fixed SOURCE_DATE_EPOCH so that the running footer date and the PDF
+# timestamps are deterministic.  No font size, margin, line spacing or
+# paragraph spacing is changed anywhere: the preamble is copied verbatim from
+# 02_Blinded_Manuscript_IJES.tex up to \begin{document}.
 #
 # Toolchain: TinyTeX (TeX Live) at $TINYTEX_ROOT.  Three local additions live
 # in $TINYTEX_ROOT/texmf-local and are documented in review/Introduction_Audit.md:
@@ -20,6 +25,7 @@
 set -u
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BASE_SHA="eed5c8a6ddb3a26d36bbf17a49592c59a9f06231"
+R3_SHA="9095a5b071e5fcdc161e930ab16ef8998640638e"
 OUT="$REPO/review"
 B="$REPO/review/build"
 T="$REPO/review/tools"
@@ -28,7 +34,7 @@ PDFTOOLS="${PDFTOOLS:-/tmp/pdftools}"
 export PATH="$TINYTEX_ROOT/bin/x86_64-linux:$PATH"
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1796749520}"   # 2026-12-08T17:05:20Z
 export FORCE_SOURCE_DATE=1
-mkdir -p "$B/old" "$B/new" "$B/cmp"
+mkdir -p "$B/old" "$B/r3" "$B/new" "$B/cmp" "$B/r3cmp"
 
 echo "---- toolchain ----"
 echo "  $(pdflatex --version | head -1)"
@@ -39,14 +45,19 @@ echo "  newtxmath.sty   = $(kpsewhich newtxmath.sty)"
 echo "  t1xtt.tfm       = $(kpsewhich t1xtt.tfm)"
 echo "  SOURCE_DATE_EPOCH = $SOURCE_DATE_EPOCH ($(date -u -d "@$SOURCE_DATE_EPOCH" '+%Y-%m-%dT%H:%M:%SZ'))"
 
-# ---- extract the baseline Introduction straight out of git -----------------
+# ---- extract the baseline and round-3 Introductions straight out of git ----
 cd "$REPO"
 git show "$BASE_SHA:sections/sec01_intro.tex" > "$B/intro_old.tex"
-cp sections/sec01_intro.tex                      "$B/intro_new.tex"
+git show "$R3_SHA:sections/sec01_intro.tex"   > "$B/intro_r3.tex"
+cp sections/sec01_intro.tex                   "$B/intro_new.tex"
 if ! diff -q "$B/intro_old.tex" "$B/intro_new.tex" >/dev/null; then
   echo "OK: Introduction differs from baseline"
 else
   echo "WARNING: Introduction identical to baseline"; fi
+if ! diff -q "$B/intro_r3.tex" "$B/intro_new.tex" >/dev/null; then
+  echo "OK: Introduction differs from the approved round 3"
+else
+  echo "WARNING: Introduction identical to round 3"; fi
 
 # ---- preamble is copied from 02_Blinded_Manuscript_IJES.tex up to \begin{document}
 sed -n '1,/^\\begin{document}/p' 02_Blinded_Manuscript_IJES.tex | sed '$d' > "$B/preamble.tex"
@@ -55,7 +66,7 @@ compile () {   # $1 = directory, $2 = jobname, $3 = display name
   local d="$1" j="$2" name="$3" rc=0
   ( cd "$d" \
     && pdflatex -interaction=nonstopmode "$j.tex" > p1.log 2>&1 \
-    && bibtex "$j" > bib.log 2>&1 \
+    && { if grep -q '\\bibdata' "$j.aux"; then bibtex "$j" > bib.log 2>&1; fi; } \
     && pdflatex -interaction=nonstopmode "$j.tex" > p2.log 2>&1 \
     && pdflatex -interaction=nonstopmode "$j.tex" > p3.log 2>&1 ) || rc=$?
   local log="$d/p3.log" err uc ur pages
@@ -87,14 +98,16 @@ PYASM
 }
 
 echo "---- builds ----"
-for tag in old new; do
+for tag in old r3 new; do
   mkdir -p "$B/$tag"; cd "$B/$tag"
   cp "$REPO/references_IJES.bib" .
   ln -sfn "$REPO/figures" figures; ln -sfn "$REPO/tables" tables
 done
 assemble_standalone old "Introduction, baseline commit eed5c8a"
-assemble_standalone new "Introduction, Stage 1 revision"
+assemble_standalone r3  "Introduction, round 3 (approved), commit 9095a5b"
+assemble_standalone new "Introduction, Stage 1 final revision"
 compile "$B/old" intro Introduction_OLD
+compile "$B/r3"  intro Introduction_R3_reference
 compile "$B/new" intro Introduction_NEW
 
 # ---- the comparison document ----------------------------------------------
@@ -131,6 +144,31 @@ open(os.path.join(B, 'cmp', 'cmp.tex'), 'w', encoding='utf-8').write(
 PYCMP
 compile "$B/cmp" cmp Introduction_COMPARE
 
+# ---- round 3 versus final, word-level diff ---------------------------------
+cd "$B/r3cmp"
+ln -sfn "$REPO/figures" figures; ln -sfn "$REPO/tables" tables
+python3 "$T/diff_intro.py" "$B/intro_r3.tex" "$B/intro_new.tex" "$B/r3cmp/diff_body.tex"
+python3 - "$B" "$T" <<'PYDIF'
+import os, sys
+B, T = sys.argv[1:3]
+pre  = open(os.path.join(B, 'preamble.tex'), encoding='utf-8').read()
+stub = open(os.path.join(T, 'xref_stub.tex'), encoding='utf-8').read()
+body = open(os.path.join(B, 'r3cmp', 'diff_body.tex'), encoding='utf-8').read()
+lines = pre.split('\n')
+for i, line in enumerate(lines):
+    if line.startswith('\\documentclass'):
+        lines.insert(i + 1, '\\usepackage[normalem]{ulem}')   # \sout for deletions
+        break
+pre = '\n'.join(lines)
+# No reference list in this document: citation keys are printed in brackets.
+doc = (pre + "\\begin{document}\n\\begin{frontmatter}\n"
+       "\\title{Introduction: round 3 (approved) versus the final revision}\n"
+       "\\end{frontmatter}\n\\let\\cite\\citep\n"
+       "\\renewcommand{\\cite}[1]{\\texttt{\\small[#1]}}\n" + stub + body + "\\end{document}\n")
+open(os.path.join(B, 'r3cmp', 'diff.tex'), 'w', encoding='utf-8').write(doc)
+PYDIF
+compile "$B/r3cmp" diff Introduction_R3_vs_Final
+
 # ---- full manuscripts ------------------------------------------------------
 build_manuscript () {   # $1 = tag, $2 = source tree, $3 = display name
   mkdir -p "$B/$1"; cd "$B/$1"
@@ -148,6 +186,7 @@ build_manuscript new_ms "$REPO"      Manuscript_NEW_Stage1
 cp "$B/old/intro.pdf"   "$OUT/Introduction_OLD.pdf"
 cp "$B/new/intro.pdf"   "$OUT/Introduction_NEW.pdf"
 cp "$B/cmp/cmp.pdf"     "$OUT/Introduction_COMPARE.pdf"
+cp "$B/r3cmp/diff.pdf"  "$OUT/Introduction_R3_vs_Final.pdf"
 cp "$B/old_ms/02_Blinded_Manuscript_IJES.pdf" "$OUT/Manuscript_OLD.pdf"
 cp "$B/new_ms/02_Blinded_Manuscript_IJES.pdf" "$OUT/Manuscript_NEW_Stage1.pdf"
 
@@ -165,11 +204,18 @@ else
   echo "    MISMATCH between committed source and built source"; vrc=1
 fi
 
-echo "  word count (same counter for baseline and revision):"
-python3 "$T/wordcount.py" review/build/intro_old.tex sections/sec01_intro.tex | sed 's/^/    /'
+echo "  word count (same counter for baseline, round 3 and revision):"
+python3 "$T/wordcount.py" review/build/intro_old.tex review/build/intro_r3.tex \
+    sections/sec01_intro.tex | sed 's/^/    /'
+
+echo "  compiled Introduction length, heading to end of the last paragraph:"
+PYTHONPATH="$PDFTOOLS" python3 "$T/measure_intro.py" \
+    review/Manuscript_OLD.pdf review/build/r3/intro.pdf \
+    review/Manuscript_NEW_Stage1.pdf review/Introduction_NEW.pdf | sed 's/^/    /'
 
 echo "---- deliverables ----"
 ( cd "$OUT" && sha256sum Introduction_OLD.pdf Introduction_NEW.pdf \
-    Introduction_COMPARE.pdf Manuscript_OLD.pdf Manuscript_NEW_Stage1.pdf \
+    Introduction_COMPARE.pdf Introduction_R3_vs_Final.pdf \
+    Manuscript_OLD.pdf Manuscript_NEW_Stage1.pdf \
     | sed 's/^/  /' )
 exit $vrc

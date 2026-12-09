@@ -1,5 +1,7 @@
 # Stage 1 — Section 1 (Introduction): audit record
 
+**Final revision (author-requested expansion).** Round 3 was approved; the author then asked for an Introduction of about 2.5 printed pages excluding the bibliography. Sections A–G are the round-3 record. **Section H** is the evidence for the final expansion: compiled length, the added scientific statements with their basis in the manuscript, the build and verification results, and the items the auditor should check.
+
 **Round 3.** Supersedes the round-2 file. This is the evidence pack for **Gate A**. It is written by the agent that performed the revision and is therefore **not** an independent assessment.
 
 **Baseline:** `eed5c8a6ddb3a26d36bbf17a49592c59a9f06231`
@@ -13,45 +15,53 @@
 | target | pages | Introduction pages | LaTeX errors | undefined citations | undefined references |
 |---|---|---|---|---|---|
 | `Introduction_OLD.pdf` | 6 | **1–2** | 0 | 0 | 0 |
-| `Introduction_NEW.pdf` | 6 | **1–2** | 0 | 0 | 0 |
-| `Introduction_COMPARE.pdf` | 10 | complete old + new text, corrections, bibliography, cross-check output | 0 | 0 | 0 |
+| `Introduction_NEW.pdf` | 7 | **1–3** | 0 | 0 | 0 |
+| `Introduction_COMPARE.pdf` | 12 | complete old + new text, corrections, bibliography, cross-check output | 0 | 0 | 0 |
+| `Introduction_R3_vs_Final.pdf` | 8 | word-level diff, round-3 text, final text | 0 | 0 | 0 |
 | `Manuscript_OLD.pdf` | 32 | — | 0 | 0 | 0 |
-| `Manuscript_NEW_Stage1.pdf` | 32 | — | 0 | 0 | 0 |
+| `Manuscript_NEW_Stage1.pdf` | 34 | — | 0 | 0 | 0 |
 
-`./review/build_review.sh` exits 0. The verification block it prints:
+`./review/build_review.sh` exits 0. The verification block it prints (final revision):
 
 ```
 ---- PDF verification ----
-  Introduction_OLD.pdf: pages=6 introduction=1-2 bibliography=3-6 source chunks: found=32 split=0 missing=0; unresolved '??'=False; baseline-only passage present=True; revision-only passage absent=True; cross-refs: section 2 not rendered (unused), section 5 not rendered (unused), appendix a rendered=True; PASS
-  Introduction_NEW.pdf: pages=6 introduction=1-2 bibliography=3-6 source chunks: found=34 split=0 missing=0; unresolved '??'=False; revision-only passage present=True; baseline-only passage absent=True; cross-refs: section 2 rendered, section 5 rendered, appendix a rendered=True; PASS
-  Introduction_COMPARE.pdf: pages=10 source chunks: found=66 split=0 missing=0; unresolved '??'=False; PASS
+  Introduction_OLD.pdf: pages=6 introduction=1-2 bibliography=3-6 source chunks: found=32 split=0 missing=0; unresolved '??'=False; baseline-only passage present=True; revision-only passage absent=True; cross-refs: section 2 not rendered (unused), section 5 not rendered (unused), appendix a rendered, appendix b not rendered (unused)=True; PASS
+  Introduction_NEW.pdf: pages=7 introduction=1-3 bibliography=4-7 source chunks: found=40 split=0 missing=0; unresolved '??'=False; revision-only passage present=True; baseline-only passage absent=True; cross-refs: section 2 rendered, section 5 rendered, appendix a rendered, appendix b rendered=True; PASS
+  Introduction_COMPARE.pdf: pages=12 source chunks: found=72 split=0 missing=0; unresolved '??'=False; PASS
+  Introduction_R3_vs_Final.pdf: pages=8 source chunks: found=74 split=0 missing=0; unresolved '??'=False; round-3-only passage present=True; revision-only passage present=True; cross-refs: section 2 rendered, section 5 rendered, appendix a rendered, appendix b rendered=True; PASS
   Manuscript_OLD.pdf: pages=32 source chunks: found=32 split=0 missing=0; unresolved '??'=False; PASS
-  Manuscript_NEW_Stage1.pdf: pages=32 source chunks: found=34 split=0 missing=0; unresolved '??'=False; PASS
+  Manuscript_NEW_Stage1.pdf: pages=34 source chunks: found=40 split=0 missing=0; unresolved '??'=False; PASS
   overall: PASS
   source identity:
     build/intro_new.tex is byte-identical to sections/sec01_intro.tex
-    sha256 84053379b9dd7ffdc39b426c8800e34d
+    sha256 b1a32e6234faf5f83b5f4627e95264e4
 ```
 
-Deliverables (sha256):
+Deliverables (sha256, final revision):
 
 ```
 2cf1586baf23908445686fc968e70b19234f83be9ea058d61814fad4570a2c1a  Introduction_OLD.pdf
-55f4de9b3a668194abd3099100272d0e6ba04e727f6d1ab653267461089097a4  Introduction_NEW.pdf
-fe8925b3745f75025fa7202c4e2ab76cd24c70b3d5fb8ab336853da46cec0e8e  Introduction_COMPARE.pdf
+1e645e36b5aaefd2e30f263ba33e1e586bd2b817e6874266d14661ccaf34018f  Introduction_NEW.pdf
+8bcfa070f1ab5cd2a2133c427234fa51fd696610c9981140b1dfaccd9abab221  Introduction_COMPARE.pdf
+751a2191b88c6ec6bb0c60afecfed538d6dbe810ac00e44f23fb48f51442325d  Introduction_R3_vs_Final.pdf
 986eec8e2757558b4f5185f3ab4c17accba9672b0eff9b0c6b23f07d0297f5d9  Manuscript_OLD.pdf
-c6e99a24fc9368310ca3f775a1f717c634c4316645526907037c04b46659063c  Manuscript_NEW_Stage1.pdf
+5881dbe628aed193686e118e5a10d0a2ea6fb57f3b833e9eaf33c121c6fc5e1f  Manuscript_NEW_Stage1.pdf
 ```
+
+`Introduction_OLD.pdf` and `Manuscript_OLD.pdf` are byte-identical to the round-3 builds (the same baseline source and the same toolchain and `SOURCE_DATE_EPOCH`).
 
 ### A.1 What the verification actually does
 
 Five checks, all performed on the rendered PDFs by `review/tools/verify_pdf.py`:
 
 1. **Page separation.** The bibliography in the standalone PDFs is preceded by a rule and the banner *BIBLIOGRAPHY ONLY (not part of the Introduction)* on a new page. The verifier locates the banner page and reports the Introduction as everything before it. "Introduction = pages 1–2" is measured, not assumed.
-2. **Source presence.** The source is split into prose chunks (mathematics, citations, labels, command names and the section heading removed; chunks of six or more tokens). Every chunk must be located in the rendered text, with hyphenated line and page breaks normalised. 32/32 (baseline) and 34/34 (revision) chunks found in each of the standalone and full-manuscript PDFs; 66/66 in the comparison document, which contains both.
+2. **Source presence.** The source is split into prose chunks (mathematics, citations, labels, command names and the section heading removed; chunks of six or more tokens). Every chunk must be located in the rendered text, with hyphenated line and page breaks normalised. 32/32 (baseline) and 40/40 (revision) chunks found in each of the standalone and full-manuscript PDFs; 72/72 in the comparison document, which contains both; 74/74 in the round-3-versus-final document.
 3. **Difference witnesses.** The longest baseline-only and revision-only chunks must be present in the corresponding PDF and absent from the other. This shows that the two renderings differ where the two sources differ, and that neither PDF is a copy of the other.
-4. **Cross-references.** Every label used by the source must render with its stub number, and a label the source does not use must not appear. Baseline: "Appendix A" only. Revision: "Section 2", "Section 5", "Appendix A". No `??` is rendered anywhere.
+4. **Cross-references.** Every label used by the source must render with its stub number, and a label the source does not use must not appear. Baseline: "Appendix A" only. Revision: "Section 2", "Section 5", "Appendix A", "Appendix B".
 5. **Source identity.** `review/build/intro_new.tex` is byte-identical to the committed `sections/sec01_intro.tex` (`cmp`, sha256 printed). The PDF is a rendering of the committed source, not of a stale copy.
+6. **Compiled length.** `review/tools/measure_intro.py` (new in the final revision) measures, from the rendered PDF, the distance from the bottom of the Introduction heading to the bottom of the last line of the last paragraph, in units of the text-area height (697.89 pt). Section H.1 reports the figures.
+
+**Correction to the round-3 record (check 4).** In the round-3 build the `unresolved '??'` test was ineffective: it searched the *normalised* text, from which every non-alphanumeric character, `?` included, had been stripped, so it could never fire. The test now searches the raw page text. It was exercised during the final revision: an intermediate build of `Introduction_R3_vs_Final.pdf` in which `app:energy_flux` failed to resolve was caught by the cross-reference check and by the corrected `??` test, and the cause (an escaping error in the diff generator) was fixed. All six documents pass both tests in the final build.
 
 ### A.2 Toolchain, and what is local to the sandbox
 
@@ -74,9 +84,11 @@ No tracked file is modified by the build. On a standard TeX Live installation wi
 
 ### A.4 Cross-references and the manuscript effect
 
-**Cross-references.** The revision references `Section 2`, `Section 5` and `Appendix A`; the baseline references `Appendix A` only. In the standalone PDFs those numbers come from `review/tools/xref_stub.tex`, which supplies the same numbers the labels carry in the full manuscript. This is scaffolding inside the review artefact.
+**Cross-references.** The revision references `Section 2`, `Section 5`, `Appendix A` and `Appendix B`; the baseline references `Appendix A` only. `Appendix B` is the new reference of the final revision; its label is `app:energy_flux` in `sections/appB_energy_flux.tex` (line 2). In the standalone PDFs those numbers come from `review/tools/xref_stub.tex`, which supplies the same numbers the labels carry in the full manuscript. This is scaffolding inside the review artefact.
 
-**Manuscript effect:** 32 → 32 pages. Comparing the two rendered manuscripts page by page, the pages that differ beyond citation-number changes are **1–2** (the Introduction) and **29–32** (the bibliography, whose order follows first citation). Every other page is identical once digits are masked. Section 2 begins on page 2 in both.
+**Manuscript effect (round 3):** 32 → 32 pages. Comparing the two rendered manuscripts page by page, the pages that differ beyond citation-number changes are **1–2** (the Introduction) and **29–32** (the bibliography, whose order follows first citation). Every other page is identical once digits are masked. Section 2 begins on page 2 in both.
+
+**Manuscript effect (final revision):** 32 → 34 pages. The Introduction occupies the lower part of page 1, pages 2 and 3, and the first lines of page 4; Section 2 begins on page 4. The three overfull boxes reported by the baseline build (front matter, §5, `tab11_caseC_resolution.tex`) are unchanged, and the expanded Introduction adds none. No other section, equation, figure, table or reference was touched.
 
 ## B. Word count, with the method stated
 
@@ -93,9 +105,10 @@ Correction 1 of the first audit round asked for old and new counts **by the same
 | baseline (`git show eed5c8a:sections/sec01_intro.tex`) | **678** | — |
 | round 1 | 1048 | +55 % |
 | round 2 | 800 | +18 % |
-| **round 3 (final)** | **710** | **+4.7 %** |
+| round 3 (approved) | 710 | +4.7 % |
+| **final revision** | **1564** | **+131 %** |
 
-The same script produced all four figures from the corresponding revisions of the file. A raw `wc -w` gives 807 for round 2 because it counts mathematics, command names and the heading; that figure is not used. The 700–800 target is met with margin.
+The same script produced all five figures from the corresponding revisions of the file. A raw `wc -w` gives 807 for round 2 because it counts mathematics, command names and the heading; that figure is not used. The 700–800-word target of rounds 1–3 was superseded by the author's request for about 2.5 printed pages; the length is reported in Section H.1.
 
 ## C. Scientific corrections
 
@@ -123,7 +136,7 @@ The same script produced all four figures from the corresponding revisions of th
 
 ## D. Claim-by-claim sourcing
 
-Every substantive statement of the revised Introduction, and where it comes from. "Manuscript" = established in a section this stage did not modify. Key-level evidence is in `Citation_Verification.md`. Paragraph numbers are the eight content paragraphs of `sections/sec01_intro.tex`.
+Every substantive statement of the round-3 Introduction, and where it comes from. "Manuscript" = established in a section this stage did not modify. Key-level evidence is in `Citation_Verification.md`. Paragraph numbers are the eight content paragraphs of the **round-3** text. In the final revision the numbering is: ¶1–¶5 unchanged, round-3 ¶7 → ¶6, new steering paragraph = ¶7, round-3 ¶6 → ¶8, round-3 ¶8 → ¶9. The statements added in the final revision are listed separately in Section H.2.
 
 | # | ¶ | claim | basis | status |
 |---|---|---|---|---|
@@ -180,7 +193,7 @@ Every substantive statement of the revised Introduction, and where it comes from
 
 **F5 — `Case H` / `Case P` deferred.** The Introduction describes the cases in words because the labels are first defined in §3.
 
-**F6 — length.** 710 words is inside the 700–800 target and 4.7 % above baseline. If a referee asks for more compression, ¶2 and ¶5 are the candidates; ¶3, ¶6 and ¶7 carry the paper's defensible novelty claims and should not be cut.
+**F6 — length (superseded).** At round 3 the section was 710 words, inside the 700–800 target. The author then replaced that target with about 2.5 printed pages; the final revision is 1564 words and 2.505 pages (Section H.1).
 
 **F7 — two round-1 bibliographic "corrections" remain withdrawn.** The `IJESLazarAgiasofitou2026` title mismatch **does not exist** (the bib already carries the published title verbatim). The "in press" relabelling of the two 2027 references was **wrong**: both are published articles with assigned volume 263, article number and 2027-01 print issue. Details and Crossref records in `Citation_Verification.md` §1 and §4.
 
@@ -197,3 +210,69 @@ Every substantive statement of the revised Introduction, and where it comes from
 5. Is the homogeneous model correctly presented as an analytical reference and verification problem, with the analytical limit (Appendix A) kept distinct from the finite-element verification (§5)?
 6. Is the directional reduced-zone separation kept distinct from a complete band gap, and is the composite correctly framed as a contrast study with no converged width claimed?
 7. Is the citation evidence sufficient — specifically the title-only marking of `IJESChanChen2023`, `IJESBadinoBacigalupo2026` and `IJESZhaoZhangWuHu2026` — and should the `papargyribeskou2009` bibliography correction (F3) be applied now or in a later stage?
+
+---
+
+## H. Final expansion: evidence
+
+The author's request after the approval of round 3: an Introduction of about 2.5 printed pages, excluding the bibliography, in the existing journal format, measured from the heading to the end of the last paragraph; the approved round-3 content preserved and expanded meaningfully; no change to font size, margins, line spacing or paragraph spacing; no new references and no new scientific results. `Introduction_Changes.md` Part F lists the additions paragraph by paragraph; this section is the evidence.
+
+### H.1 Compiled length
+
+Method: `review/tools/measure_intro.py`, run on the rendered PDF. It locates the heading `1. Introduction` and the last text line before the next heading (or before the `BIBLIOGRAPHY ONLY` banner in the standalone documents) and reports the distance between their lower edges in units of the text-area height, 697.89 pt (A4, 1 in margins; unchanged). The preamble of every document is copied verbatim from `02_Blinded_Manuscript_IJES.tex` up to `\begin{document}`.
+
+| document | heading | last line of the last paragraph | length |
+|---|---|---|---|
+| `Manuscript_OLD.pdf` (baseline `eed5c8a`) | page 1, 57.9 % down | page 2, 82.9 % down | 872.4 pt = **1.250 pages** |
+| round-3 `Manuscript_NEW_Stage1.pdf` (commit `9095a5b`) | page 1, 57.9 % down | page 2, 87.0 % down | 901.3 pt = **1.291 pages** |
+| **`Manuscript_NEW_Stage1.pdf` (final revision)** | page 1, 57.9 % down | page 4, 8.3 % down | 1748.1 pt = **2.505 pages** |
+| `Introduction_NEW.pdf` (standalone, final revision) | page 1, 15.6 % down | page 3, 66.3 % down | 1749.2 pt = 2.506 pages |
+
+The target is 2.5 pages; the final revision measures 2.505 pages in the full manuscript, which is the authoritative document. The standalone figure is a cross-check on the same text with the same preamble.
+
+Length was adjusted by adding and removing content only: the word count was measured after each build and the text was revised until the compiled length reached the target (1197 words → 2.030 pages; 1407 → 2.299; 1539 → 2.465; 1574 → 2.506; 1566 → 2.527; 1564 → 2.505).
+
+### H.2 Scientific statements added in the final revision
+
+Each row is a statement that is not in the round-3 text. "Manuscript" means it is established in a section, equation, table or appendix that this stage did not modify. None of these statements carries a citation, and none is a new result of the paper.
+
+| # | ¶ | statement | basis | status |
+|---|---|---|---|---|
+| N1 | 1 | Both the gaps and the shape of the dispersion surface follow from the Bloch–Floquet problem on a unit cell | manuscript §3 | manuscript |
+| N2 | 1 | Within a pass band, energy is transported at the group velocity, which is parallel to the wave vector when the dispersion depends on its magnitude alone and departs from it otherwise | manuscript §3, Eq. `eq:group_velocity`; Appendix B | manuscript |
+| N3 | 2 | Classical elasticity has no internal length: its acoustic speeds are fixed by the moduli and the density, so every wavelength propagates at the same speed, and size dependence at the microstructural scale cannot be represented | standard; manuscript §2 | manuscript |
+| N4 | 2 | Couple-stress and micromorphic theories enlarge the kinematics, strain-gradient theories enlarge the energy, and nonlocal theories replace the differential law by an integral one | textbook characterisation of the four families; §2 uses the local differential (Form-II) law | background, no citation attached |
+| N5 | 2 | In strain-gradient elasticity the strain energy depends on the strain gradient as well as on the strain, so the stiffness acquires a length scale; the phase speed then depends on wavelength even in a homogeneous solid, the long-wave limit recovering the classical acoustic speeds, the short-wave behaviour being governed by the internal lengths | manuscript §2, Eq. `eq:strain_energy_W`; §5 (acoustic limits 1 and √3); Appendix A | manuscript |
+| N6 | 3 | An oriented microstructure has a different characteristic length along and across its orientation. The tensor is formed from the squared semi-axes of an ellipse of fixed area; the product of the two lengths is preserved, so the aspect ratio redistributes the gradient stiffness between the two directions. A wave along a principal direction samples one length, at an angle a mixture | manuscript §2, Eqs. (2)–(3), `eq:L0_mat`, `eq:L_rotation`, `eq:L_components` | manuscript |
+| N7 | 4 | The velocity-gradient term in the kinetic energy makes the inertia depend on how rapidly the acceleration varies in space; physically it is the inertia associated with the deformation of the microstructure itself, negligible in long waves | manuscript §2, Eq. `eq:kinetic_energy_T` and the strong form | manuscript |
+| N8 | 4 | The gradient length multiplies the fourth-order stiffness term and the micro-inertia length the velocity-gradient term; the micro-inertia length is specified independently of the gradient lengths and need not coincide with either | manuscript §2 (line 105: "independent micro-inertia length parameter"); §4, Eqs. `eq:Kg_int`, `eq:Mg_int` | manuscript |
+| N9 | 5 | Mixed formulations introduce additional fields so that the second derivatives are not taken of the displacement interpolant. Integrating the double-stress term by parts twice produces an effective traction and a double traction as natural boundary terms; on the paired faces of a periodic cell the two sides cancel | manuscript §2 (lines 131, 139: "work-conjugate double traction and the effective elastic traction"; "paired cell faces carry Bloch phase conditions") | manuscript |
+| N10 | 5 | C¹ elements keep the displacement as the only unknown and carry its first derivatives and its mixed derivative as nodal degrees of freedom. The rectangle suits the square cell and the same basis serves both displacement components | manuscript §4 (4 dof per component per node, 32 per element) | manuscript |
+| N11 | 5 | In a homogeneous cell the stiffness and mass integrands are polynomials of degree at most six in each coordinate, so a four-point Gauss rule integrates the element matrices exactly | manuscript §4, line 51 (verbatim: "degree at most six in each coordinate. Four Gauss–Legendre points integrate polynomials up to degree seven exactly") | manuscript |
+| N12 | 6 | Bloch analysis folds the dispersion of the underlying medium into the first Brillouin zone, so a branch of the medium reappears at every reciprocal-lattice translation of the wave vector. In a periodic composite, branch separation is produced by Bragg scattering from the material contrast; a positive separation on one leg is a statement about that leg, and only a positive separation over the whole zone is a complete gap | manuscript §3 (leg/path/complete gap definitions and hierarchy) | manuscript |
+| N13 | 7 | In an anisotropic medium the surfaces of constant frequency are not circles and the group velocity, being normal to them, is not parallel to the wave vector: energy is transported at an angle to the phase fronts. For a time-harmonic wave the cycle-averaged energy flux divided by the mean stored energy is the group velocity | manuscript §3, Eqs. `eq:group_velocity`, `eq:steering_angle`; §6 ("Anisotropic dispersion thus affects the direction of energy transport"); Appendix B, Eq. `eq:appB_vg_identity` (residual 6.91×10⁻¹⁰) | manuscript |
+| N14 | 7 | For the homogeneous solid the anisotropy comes from the length tensor alone, so the contour shape is set by the aspect ratio and its orientation by θ. A circular contour gives no deviation, so the effect is absent in the isotropic reference solid and grows as the tensor becomes more elongated | manuscript §6, line 81: "The peak deviation rises from 0° at AR = 1 to 1.4146° at AR = 5 and 2.7846° at AR = 10"; abstract: "tilted by up to 2.78°" | manuscript (qualitative; no number quoted in the Introduction) |
+| N15 | 7 | Rotating the tensor turns the direction of energy flow while the constituent material is unchanged: the steering is a property of the oriented microstructure, present without periodic contrast | manuscript §6–§7 | manuscript |
+| N16 | 8 | The homogeneous solid is used because it isolates the effect of the length tensor from the effect of material contrast | manuscript §5–§6 | manuscript |
+| N17 | 9 | The three contributions, in one sentence | summary of §2–§7 | manuscript |
+
+**Limits observed.** No steering number and no gap width is quoted. No complete band gap is claimed for the homogeneous solid. The composite mesh study is still described as a resolution test with no converged width. The analytical limit of Appendix A is still kept apart from the finite-element verification of §5. The gap statement is still restricted to the two verified 2027 papers. No universal negative about the literature was added.
+
+### H.3 What the expansion did not change
+
+- **References:** none added, removed or moved. 50 distinct keys and 50 `\cite` instances, each in its round-3 sentence. `references_IJES.bib` untouched (71 entries). The only new cross-reference is `app:energy_flux` (Appendix B), a label inside the manuscript.
+- **Results:** no equation, figure, table, numerical value, appendix or other section was added or changed. `git status` on manuscript files shows `sections/sec01_intro.tex` only.
+- **Formatting:** no change to font size, margins, line spacing, paragraph spacing or the preamble. The only new document is `Introduction_R3_vs_Final.pdf`, a review artefact.
+- **Round-3 wording:** one word changed ("These" → "Strain-gradient theories", to keep the referent unambiguous after the inserted sentences). Everything else is addition.
+
+### H.4 Build and verification
+
+All six documents build with the same toolchain (TeX Live 2024, pdfTeX 1.40.26, BibTeX 0.99d, `elsarticle-num.bst`, fixed `SOURCE_DATE_EPOCH`): 0 LaTeX errors, 0 undefined citations, 0 undefined references. The PDF verification (Section A) reports `overall: PASS`. The word counts and the compiled lengths are printed by `review/build_review.sh` at the end of every run.
+
+### H.5 What the auditor is asked to decide about the expansion
+
+1. Is each of N1–N17 correct, and is its basis in the manuscript (or, for N3–N4, in the standard literature) sufficient? N4 is the only one that is a general characterisation of the literature and is not cited; is that acceptable, or should it be hedged or cited?
+2. Is "grows as the tensor becomes more elongated" (N14) supported by the three sampled aspect ratios in §6, or should it be restricted to the sampled cases?
+3. Is the 2.505-page length (target 2.5) acceptable, and does the expansion read as one narrative rather than as appended material?
+4. Are the physical explanations in ¶2 (why classical elasticity has no length), ¶4 (what the velocity-gradient inertia means) and ¶7 (what steering means for energy transport) accurate and appropriately restrained?
+5. Does the new `Appendix B` cross-reference (energy-flux identity) sit correctly in the Introduction, given that the round-3 audit left the identity unnamed?

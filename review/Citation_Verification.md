@@ -4,6 +4,8 @@
 
 **Round 3 update.** The claim column follows the round-3 text of `sections/sec01_intro.tex`. Three statuses changed: `IJESFuZhouQi2020` is re-attributed to the strain-gradient clause and is no longer "loosely grouped"; `Danawe2023` is now supported by its abstract; `papargyribeskou2009` has a **verified bibliographic defect**, set out in §1. `GuptaKumawatYadavMaruyamaAlmohsen2027` was re-queried and confirmed. The claim attached to `IJESBadinoBacigalupo2026` and `IJESZhaoZhangWuHu2026` was reduced to what their titles support.
 
+**Final expansion update.** The author-requested expansion to about 2.5 pages added no citation. The final revision has the same 50 distinct keys and the same 50 `\cite` instances as round 3, and every instance is still inside the round-3 sentence it was in; none of the sentences added in the expansion carries a citation. The only new pointer is the cross-reference `Appendix~\ref{app:energy_flux}` (Appendix B), which is a label inside the manuscript (`sections/appB_energy_flux.tex`, line 2), not a bibliographic reference. The claim column below therefore still describes the final text. Details in §6.
+
 **Two different questions are separated throughout, because they have different answers:**
 
 - **Claim–source support** — does the cited work actually support the sentence it is attached to? This is assessed *from the title and, where available, the abstract / Crossref metadata*. It is a genuine assessment but it is **not** full-text verification.
@@ -253,3 +255,18 @@ Recorded explicitly because the second audit round found round-1 errors and beca
 - **Ten distinct DOIs have been queried against Crossref** across the three rounds: `10.1016/j.finel.2026.104681` (twice), `10.1016/j.finel.2026.104685`, `10.1016/j.ijengsci.2025.104431`, `10.1080/17455030.2023.2222189`, `10.1038/s41598-024-75049-1`, `10.1016/S1674-4799(09)60105-9`, `10.1016/j.ijmecsci.2022.107100`, `10.1007/s10483-023-2945-6`, `10.1016/j.ijsolstr.2009.01.024` and `10.12989/sem.2003.15.6.705`. Round 3 also ran three ISSN-restricted title searches (ISSN 0020-7683) for the `papargyribeskou2009` title. The remaining entries are recorded from `references_IJES.bib` and are marked accordingly. A complete DOI resolution sweep is a mechanical check that should be run with network access to `api.crossref.org`; it was not possible to complete it here.
 - **`bfs1965` has no DOI.** Its metadata (Proc. Conf. Matrix Methods in Structural Mechanics, Wright-Patterson AFB, 1965, pp. 397–443, AFFDL-TR-66-80) is the standard citation form but was not verified against a publisher record.
 - **`papargyribeskou2009` is known to be wrong** (§1). The correct record has been verified; what remains is the decision to apply the correction, which belongs to a stage that may edit the bibliography and the body text.
+
+## 6. Final expansion: citation integrity
+
+Checked by `review/tools/wordcount.py` on the round-3 source (`git show 9095a5b:sections/sec01_intro.tex`) and on the final `sections/sec01_intro.tex`, and by `review/tools/diff_intro.py`, which produces the word-level diff:
+
+| | round 3 | final revision |
+|---|---|---|
+| distinct keys | 50 | 50 |
+| `\cite` instances | 50 | 50 |
+| keys removed | — | 0 |
+| keys added | — | 0 |
+| instances moved to a different sentence | — | 0 |
+| `\cite` tokens among the 856 added tokens | — | 0 |
+
+`references_IJES.bib` is unchanged (71 entries). No entry was edited in this stage; the `papargyribeskou2009` defect recorded in §1 remains a proposal, not applied.
