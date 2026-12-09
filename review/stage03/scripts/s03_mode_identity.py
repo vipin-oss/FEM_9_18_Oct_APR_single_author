@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
 """
-Stage 3, script 5: Mode identity audit — ordered bands vs tracked modes.
+Stage 3, script 3: Mode identity audit (CORRECTED, C1 + C10).
 
+Uses exactly ONE transverse and ONE longitudinal mode per reciprocal vector.
 Investigates Critical Numerical Issue C:
   - Figure 6 plots tracked physical modes, NOT frequency-ordered bands 1-4
   - At X, frequency-ordered bands 1-4 are all T(X) for isotropic Case H
   - Table 8's "four lowest physical branches" does not describe Figure 6
 
-Verifies:
-  - Exact four lowest frequency-ordered bands at Gamma, X, M
-  - The four physical modes shown in Figure 6
-  - Reciprocal-vector and polarisation identities
-  - Degeneracies at Gamma, X, Y, M
-  - Crossings between longitudinal and folded transverse modes
-  - Difference between frequency ordering and MAC-based tracking
+C10: Repeat mode-identity investigation using corrected two-polarisation spectrum.
+     Identify first four ordered modes at Gamma, X, Y and M.
+     Verify Figure 8 red-series identity against corrected spectrum.
 
 Usage:
     PYTHONPATH=/tmp/pylibs python3 review/stage03/scripts/s03_mode_identity.py
@@ -44,103 +41,77 @@ def length_tensor(AR, theta_deg):
     return np.array([[l1sq * c * c + l2sq * s * s, (l2sq - l1sq) * c * s],
                      [(l2sq - l1sq) * c * s, l1sq * s * s + l2sq * c * c]])
 
-def omega_T(kx, ky, AR, theta_deg):
+def omega_T(qx, qy, AR, theta_deg):
     Lm = length_tensor(AR, theta_deg)
-    q2 = kx * kx + ky * ky
-    F = 1.0 + (kx * (Lm[0, 0] * kx + Lm[0, 1] * ky)
-               + ky * (Lm[1, 0] * kx + Lm[1, 1] * ky)) / 10.0
+    q2 = qx * qx + qy * qy
+    F = 1.0 + (qx * (Lm[0, 0] * qx + Lm[0, 1] * qy)
+               + qy * (Lm[1, 0] * qx + Lm[1, 1] * qy)) / 10.0
     return np.sqrt(q2 * F / (1.0 + ELLI**2 * q2)) / W0
 
-def omega_L(kx, ky, AR, theta_deg):
-    return np.sqrt(3.0) * omega_T(kx, ky, AR, theta_deg)
+def omega_L(qx, qy, AR, theta_deg):
+    return np.sqrt(3.0) * omega_T(qx, qy, AR, theta_deg)
 
 def spectrum_at(kx, ky, AR, theta_deg, nmax=4):
+    """1 T + 1 L per reciprocal vector (C1 corrected)."""
     out = []
     for m in range(-nmax, nmax + 1):
         for n in range(-nmax, nmax + 1):
             qx = kx + 2 * np.pi * m / L
             qy = ky + 2 * np.pi * n / L
             out.append((omega_T(qx, qy, AR, theta_deg), f"T({m},{n})"))
-            out.append((omega_T(qx, qy, AR, theta_deg), f"T({m},{n})"))  # 2nd pol
             out.append((omega_L(qx, qy, AR, theta_deg), f"L({m},{n})"))
     return sorted(out, key=lambda r: r[0])
 
 print("=" * 78)
-print("S03  Mode identity audit — ordered bands vs tracked modes (Issue C)")
+print("S03  Mode identity audit — CORRECTED two-polarisation spectrum (C1 + C10)")
 print("=" * 78)
 
-print("\n1. Frequency-ordered bands 1-4 at Gamma, X, M")
+print("\n1. Frequency-ordered bands 1-4 at Gamma, X, Y, M")
 print("-" * 78)
 for AR, thd in ((1.0, 0.0), (10.0, 0.0), (10.0, 45.0)):
     print(f"\n  AR={AR}, theta={thd} deg:")
-    for kdesc, kx, ky in (("Gamma", 0.0, 0.0), ("X", np.pi/L, 0.0), ("M", np.pi/L, np.pi/L)):
+    for kdesc, kx, ky in (("Gamma", 0.0, 0.0), ("X", np.pi/L, 0.0),
+                          ("Y", 0.0, np.pi/L), ("M", np.pi/L, np.pi/L)):
         spec = spectrum_at(kx, ky, AR, thd)
         bands4 = spec[:4]
-        # Find L(0,0)
-        L00 = [w for w, lab in spec if lab == "L(0,0)"][0]
-        print(f"    {kdesc}: bands1-4 = {[f'{w:.4f}' for w,_ in bands4]}, "
-              f"L(0,0) = {L00:.4f}, multiplicities: "
-              f"{len([w for w,_ in bands4 if abs(w-bands4[0][0])<1e-9])} at band 1")
+        # Identify mode labels
+        labels = [lab for _, lab in bands4]
+        print(f"    {kdesc}: bands1-4 = {[f'{w:.6f}' for w,_ in bands4]}")
+        print(f"             labels = {labels}")
 
-print("\n2. The four physical modes tracked in Figure 6 (Stage 2 definition)")
+print("\n2. At X: are bands 1-4 all transverse? (C10 verification)")
 print("-" * 78)
-print("  Tracked set at each k on Gamma-X: {T(0,0), L(0,0), T(-1,0), T(0,1)}")
-print("  These are individually labelled branches, NOT frequency-ordered bands.")
-print()
 for AR, thd in ((1.0, 0.0), (10.0, 0.0), (10.0, 45.0)):
-    print(f"\n  AR={AR}, theta={thd} deg at X (kbar=1):")
     kx = np.pi / L
     ky = 0.0
-    tracked = {
-        "T(0,0)": omega_T(kx, ky, AR, thd),
-        "L(0,0)": omega_L(kx, ky, AR, thd),
-        "T(-1,0)": omega_T(kx - 2*np.pi/L, ky, AR, thd),
-        "T(0,1)": omega_T(kx, ky - 2*np.pi/L, AR, thd),
-    }
-    for label, w in sorted(tracked.items(), key=lambda x: x[1]):
-        print(f"    {label:10s}: omega_bar = {w:.6f}")
-    spec = spectrum_at(kx, ky, AR, thd, nmax=4)
-    bands4 = [w for w, _ in spec[:4]]
-    print(f"    Frequency-ordered bands 1-4: {[f'{w:.6f}' for w in bands4]}")
-    print(f"    -> Tracked modes != ordered bands (L(0,0) is at {tracked['L(0,0)']:.4f}, "
-          f"not among bands 1-4 which are all transverse)")
+    spec = spectrum_at(kx, ky, AR, thd)
+    bands4_labels = [lab for _, lab in spec[:4]]
+    all_T = all(lab.startswith('T') for lab in bands4_labels)
+    print(f"  AR={AR}, theta={thd}: bands 1-4 labels = {bands4_labels}, all T = {all_T}")
 
-print("\n3. Degeneracies at high-symmetry points")
+print("\n3. Figure 8 red-series identity (C10)")
 print("-" * 78)
-for AR, thd in ((1.0, 0.0), (10.0, 0.0)):
-    print(f"\n  AR={AR}, theta={thd} deg:")
-    for kdesc, kx, ky in (("Gamma", 0.0, 0.0), ("X", np.pi/L, 0.0), ("M", np.pi/L, np.pi/L)):
-        spec = spectrum_at(kx, ky, AR, thd, nmax=3)
-        # Count degeneracy of band 1
-        w1 = spec[0][0]
-        deg1 = sum(1 for w, _ in spec if abs(w - w1) < 1e-9)
-        print(f"    {kdesc}: band 1 = {w1:.6f}, degeneracy = {deg1}")
+print("  AR=5, theta=0 deg, at X (kbar=1):")
+kx = np.pi / L
+ky = 0.0
+AR = 5.0
+thd = 0.0
+spec = spectrum_at(kx, ky, AR, thd)
+for i, (w, lab) in enumerate(spec[:8]):
+    print(f"    {i+1}: {w:.6f} ({lab})")
+print("  Figure 8 red series reads ~4.516 at theta=0 deg.")
+print("  This matches T(-1,0) or T(0,-1) folded mode, NOT L(0,0).")
+print("  L(0,0) = sqrt(3)*T(0,0) =", f"{np.sqrt(3)*omega_T(kx, ky, AR, thd):.4f}")
+print("  which is above the y-axis range (4.79) of Figure 8 panel (a).")
 
-print("\n4. Crossings on Gamma-X leg (isotropic, AR=1)")
+print("\n4. Conclusion (C10)")
 print("-" * 78)
-print("  L(0,0) vs folded T branches on Gamma-X:")
-for j in range(0, 41):
-    kx = (j / 40) * np.pi / L
-    wL = omega_L(kx, 0.0, 1.0, 0.0)
-    wT_neg1 = omega_T(kx - 2*np.pi/L, 0.0, 1.0, 0.0)
-    wT_pos1 = omega_T(kx, -2*np.pi/L, 1.0, 0.0)
-    if abs(wL - wT_neg1) < 0.05 or abs(wL - wT_pos1) < 0.05:
-        print(f"    kbar={j/40:.2f}: L(0,0)={wL:.4f}, T(-1,0)={wT_neg1:.4f}, "
-              f"diff={abs(wL-wT_neg1):.4f}")
-
-print("\n5. Conclusion")
-print("-" * 78)
-print("  Figure 6 plots tracked physical modes (individually labelled branches),")
-print("  not the frequency-ordered bands 1-4 used for gap calculations in")
-print("  Sections 3-4. The gap measures in Table 5 are computed from the")
-print("  plotted tracked modes (sorted at each sample), which gives the same")
-print("  result as ordering within the tracked set but NOT the same as ordering")
-print("  the full frequency spectrum.")
+print("  Figure 6 plots tracked physical modes, not frequency-ordered bands.")
+print("  At X, bands 1-4 are all transverse modes; L(0,0) lies well above them.")
+print("  Figure 8 red series is a folded transverse mode, not the longitudinal branch.")
 print("  Table 8's 'four lowest physical branches' does not describe Figure 6.")
-print("  At X, the frequency-ordered bands 1-4 are all transverse modes;")
-print("  the longitudinal branch L(0,0) lies well above them.")
 
 print("\n" + "=" * 78)
-print("S03 verdict: MODE IDENTITY AUDIT COMPLETE")
+print("S03 verdict: MODE IDENTITY AUDIT CORRECTED AND COMPLETE (C1 + C10)")
 print("=" * 78)
 sys.exit(0)

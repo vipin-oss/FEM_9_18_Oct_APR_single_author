@@ -16,8 +16,17 @@
 | Bloch derivatives | Mixed derivative phase from C¹ continuity | First derivative phase only; mixed derivative is BFS DOF |
 | Steering angle label | `eq:steering_angle` (duplicates Section 2) | `eq:steering_angle_sec3` + reference to Section 2 eq:steering_angle |
 | S_θ definition | No qualification on max Δ | Defined only when max_θ Δ > 0 |
-| Folded spectrum | Not in Section 3 | New Eq. (eq:folded_spectrum) added |
+| Folded spectrum | Not in Section 3 | New Eq. (eq:folded_spectrum) + Eq. (eq:folded_spectrum_dimless) + Eq. (eq:group_velocity_dimless) |
 | Gap ordering | "order the eigenfrequencies" | "from the full folded spectrum" |
+| Gap hierarchy | Eq. (eq:gap_hierarchy) only | Eq. (eq:gap_hierarchy) + sampled-gap inequality Δ_S ≥ Δ_D |
+| Complete-gap proof | Not stated | Analytical proof: no complete gap in homogeneous Case H (C8) |
+| Case H/C restriction | Folded spectrum applied to all cases | Restricted to homogeneous Case H only; Case C from Bloch eigenproblem |
+| Periodic Bloch amplitude | Not explicitly defined | Explicitly defined: μ̃(x+a_α) = μ̃(x) |
+| Corner translation phase | Not stated | e^{iu k·(a_1+a_2)} stated explicitly |
+| Cartesian derivatives | "first derivatives" | "first Cartesian derivatives wherever those derivatives exist" |
+| Wave speeds | "c_T=1 and c_L=√3" | Normalised vs dimensional speeds distinguished (c_T/c_ref, c_L/c_ref) |
+| Γ–X–M–Γ contour | "not the irreducible Brillouin zone" | Even C₄ᵥ: path alone doesn't establish full-zone extrema |
+| Case C symmetry | Not addressed | Verified separately: circular inclusion preserves C₄ᵥ |
 | Prose | Audit-style language in places | Concise journal-quality English |
 
 --
@@ -77,6 +86,57 @@ distinction between frequency-ordered bands and tracked physical modes.
 **After:** "At each wave vector, we order the eigenfrequencies as ω̄₁(k) ≤ ω̄₂(k) ≤ ⋯ from
 the full folded spectrum."
 
+### 7. Dimensionless folded spectrum (C6g)
+
+**Added:** Eq. (eq:folded_spectrum_dimless): dimensionless form with K = kL/π,
+Q_mn = K + 2(m,n), Q̄L = L/L², ℓ̄_i = ℓ_i/L. Plus Eq. (eq:group_velocity_dimless):
+v_g/c_ref = (1/π)∇_K ω̄.
+
+### 8. Sampled-gap inequality (C7)
+
+**Added:** For finite sample S ⊂ continuous domain D: Δ_S ≥ Δ_D; for nested samples
+S₁ ⊂ S₂ ⊂ D: Δ_S₁ ≥ Δ_S₂ ≥ Δ_D. Coarse sampling can create apparent positive gap near
+unresolved crossing. Positive gap / zero touching / negative overlap are distinct.
+
+### 9. Analytical proof of no complete gaps (C8)
+
+**Added:** For positive directional gradient stiffness and nonnegative micro-inertia,
+transverse spectrum covers all nonnegative frequencies along any direction. Folding
+preserves this union. Homogeneous Case H has no complete spectral band gap. Does not
+generalise to heterogeneous Case C or degenerate constitutive limits.
+
+### 10. Case H/C restriction (C6a)
+
+**Modified:** Folded spectrum restricted to homogeneous Case H only. Case C ordered bands
+from corresponding Bloch eigenproblem, not homogeneous folded formula.
+
+### 11. Periodic Bloch amplitude (C6c)
+
+**Added:** Explicit definition: μ̃(x+a_α) = μ̃(x).
+
+### 12. Corner translation phase (C6d)
+
+**Added:** Combined corner translation by a₁+a₂ carries phase e^{iu k·(a₁+a₂)}.
+
+### 13. Cartesian derivatives (C6e)
+
+**Clarified:** First Cartesian derivatives wherever those derivatives exist.
+
+### 14. Wave speeds distinguished (C6f)
+
+**Clarified:** Normalised (c_T/c_ref=1, c_L/c_ref=√3) vs dimensional speeds
+(c_T=√(μ/ρ), c_L=√((λ+2μ)/ρ)).
+
+### 15. Γ–X–M–Γ contour clarification (C6i)
+
+**Clarified:** Even when C₄ᵥ symmetry applies, sampling only this path does not establish
+full-zone extrema. Complete-gap extrema require scanning the full Brillouin zone.
+
+### 16. Case C symmetry (C6j)
+
+**Added:** Case C symmetry verified separately: circular inclusion with isotropic phase
+tensors preserves C₄ᵥ symmetry of cell geometry.
+
 --
 
 
@@ -93,10 +153,13 @@ the full folded spectrum."
 
 ## Decisions
 
-- No changes to locked sections.
+- No changes to locked sections (Sections 1–2).
 - No changes to bibliography, figures, tables, or numerical datasets.
-- Critical Numerical Issues (A–D) recorded but not resolved by manuscript changes alone.
-- Design-map maximum 0.0677 classified as sampling-dependent; recommendation recorded in
-  Section3_Critical_Claim_Impact.md.
+- Critical Numerical Issues (A–C) recorded; Issue A resolved as sampling-dependent.
+- Design-map maximum 0.0677 classified as sampling-dependent; not a converged directional gap.
+- No complete band gap exists in any homogeneous Case-H configuration (Δ_complete < 0).
+- Figure 8 red series = folded transverse mode, not L(X) (C10).
+- Claim correction plan prepared (C11) — downstream corrections require author approval.
+- All C1–C12 corrections implemented in Section 3 and Stage 3 scripts.
 
 **STAGE 3 — CHANGES DOCUMENTED.**
