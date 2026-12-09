@@ -7,7 +7,7 @@ Isotropic gradient elasticity commonly uses one characteristic length $l$. For a
 \mathcal{E}_0 = \left\{ (x_1', x_2') \in \mathbb{R}^2 \; \middle| \; \frac{(x_1')^2}{l_1^2} + \frac{(x_2')^2}{l_2^2} \le 1 \right\},
 \label{eq:ellipse_def}
 \end{equation}
-where $(x_1',x_2')$ are coordinates of arbitrary points of the ellipse in its principal-coordinate frame, not points constrained to lie on the principal directions. The length tensor in these coordinates is defined by the squared semi-axes:
+where $(x_1',x_2')$ are coordinates of arbitrary points of the ellipse in its principal-coordinate frame. The length tensor in these coordinates is defined by the squared semi-axes:
 \begin{equation}
 \mathbf{L}_0 = \begin{bmatrix} l_1^2 & 0 \\ 0 & l_2^2 \end{bmatrix}.
 \label{eq:L0_mat}
@@ -24,7 +24,7 @@ l_1 &= l_{\mathrm{iso}}\sqrt{\mathrm{AR}}, \quad l_2 = \frac{l_{\mathrm{iso}}}{\
 \end{equation}
 Here $\mathrm{AR}=l_1/l_2\ge1$. The fixed-area condition preserves the product $l_1l_2$ and hence $\det(\mathbf{L}_0)$, but not the trace $\mathrm{tr}(\mathbf{L}_0)=l_1^2+l_2^2=l_{\mathrm{iso}}^2(\mathrm{AR}+1/\mathrm{AR})$, which grows with the aspect ratio. The adopted gradient stiffness is therefore anisotropic through a separable direction-dependent length tensor; this is a restricted separable Mindlin Form-II model, not the most general anisotropic constitutive law. The two-dimensional ellipse is the in-plane geometric representation, while the constitutive normalisation is inherited from the adopted three-dimensional convention.
 
-For a uniformly filled three-dimensional ellipsoid the second moment along a principal axis is $\langle (x_i')^2\rangle=l_i^2/5$. The factor $1/10$ is the adopted constitutive normalisation of the gradient energy used with this ellipsoidal length-tensor convention; it is consistent with the convention used with an ellipsoidal length tensor in \cite{GuptaKumawatYadavMaruyamaAlmohsen2027,RezkKumawatLotfyYadavGupta2027}. It should not be identified with the normalised geometric second moment itself, and no complete averaging derivation fixing this constitutive coefficient is reproduced here; it is retained as the adopted normalisation of the earlier model. The plane-strain reduction keeps this three-dimensional factor, with $\mathbf{L}$ the in-plane block of Eq.~\eqref{eq:L0_mat}. The constitutive law and the element stiffness use the full tensor $\mathbf{L}(\theta)$ at every aspect ratio; the scalar-length form is its special case $l_1=l_2$.
+For a uniformly filled three-dimensional ellipsoid the second moment along a principal axis is $\langle (x_i')^2\rangle=l_i^2/5$. The factor $1/10$ is the adopted constitutive normalisation of the gradient energy used with this ellipsoidal length-tensor convention, as used in \cite{GuptaKumawatYadavMaruyamaAlmohsen2027,RezkKumawatLotfyYadavGupta2027}. The normalised geometric second moment $l_i^2/5$ and the constitutive normalisation $1/10$ are distinct quantities. No complete averaging derivation fixing the constitutive coefficient is reproduced here; $1/10$ is retained as the adopted normalisation of the earlier model. The plane-strain reduction keeps this three-dimensional factor, with $\mathbf{L}_0$ the in-plane principal tensor and $\mathbf{L}(\theta)$ its rotated representation (Eq.~\eqref{eq:L_rotation}). The constitutive law and the element stiffness use the full tensor $\mathbf{L}(\theta)$ at every aspect ratio; the scalar-length form is its special case $l_1=l_2$.
 
 \subsubsection{Orientation convention and passive rotation}
 We take positive $\theta$ to denote a clockwise orientation of the principal axes relative to the global frame $(x_1,x_2)$. The passive map from global coordinates $\bmx$ to local principal coordinates $\bmx'$ is:
@@ -114,7 +114,7 @@ We include gradient micro-inertia in the kinetic-energy density $T$:
 T = \frac{1}{2}\rho\dot u_i\dot u_i + \frac{1}{2}\rho\ell_{\mathrm{i}}^2\dot u_{i,j}\dot u_{i,j},
 \label{eq:kinetic_energy_T}
 \end{equation}
-where $\rho$ is the macroscopic mass density and $\ell_{\mathrm{i}}\ge0$ is the independent micro-inertia length parameter; the case $\ell_{\mathrm{i}}=0$ is the admissible no-gradient-inertia limit. The action integral over the spacetime domain $\Omega\times[t_1,t_2]$ is
+where $\rho>0$ is the macroscopic mass density and $\ell_{\mathrm{i}}\ge0$ is the independent micro-inertia length parameter; the case $\ell_{\mathrm{i}}=0$ is the admissible no-gradient-inertia limit. The action integral over the spacetime domain $\Omega\times[t_1,t_2]$ is
 \begin{equation}
 \mathcal{A} = \int_{t_1}^{t_2}\int_\Omega \left(T - W\right)\,\dif\Omega\,\dif t,
 \label{eq:action}
@@ -134,7 +134,7 @@ Written with the effective stress $s_{ij}=\sigma_{ij}-\tau_{ijk,k}$, this is $s_
 Equation~\eqref{eq:strong_form_general} reduces to Eq.~\eqref{eq:strong_form} for constant $\rho$ and $\ell_{\mathrm{i}}$. Across a material interface the coefficients are piecewise constant and are not ordinarily differentiable across the jump; the interface conditions below are therefore understood in the weak (distributional) sense obtained from the variational formulation, not from pointwise differentiation of discontinuous coefficients. The operator $1-\ell_{\mathrm{i}}^2\nabla^2$ increases the effective inertia of spatially varying acceleration and gives the transverse branch a finite high-wavenumber phase-speed limit when $\ell_{\mathrm{i}}>0$, as derived in Appendix~\ref{app:asymptotics}.
 
 \subsubsection{Model reductions}
-The model has four useful physical limits:
+The model admits the following limiting cases and symmetry relation:
 \begin{enumerate}[label=(\roman*)]
   \item \textbf{Classical elasticity limit ($l_{\mathrm{iso}}\to0$ at fixed finite $\mathrm{AR}$, $\ell_{\mathrm{i}}\to0$):} Both principal gradient lengths and the double stresses vanish, and the classical Navier equations $\sigma_{ij,j}=\rho\ddot u_i$ are recovered with dispersionless acoustic speeds $c_T=\sqrt{\mu/\rho}$ and $c_L=\sqrt{(\lambda+2\mu)/\rho}$.
   \item \textbf{Isotropic gradient elasticity ($\mathrm{AR}=1$):} Here $l_1=l_2=l_{\mathrm{iso}}$, so $L_{11}=L_{22}=l_{\mathrm{iso}}^2$ and $L_{12}=0$ for all $\theta$, recovering isotropic Form-II gradient elasticity.
@@ -144,10 +144,10 @@ The model has four useful physical limits:
 \end{enumerate}
 
 \subsection{Boundary operators}
-Suppose that the boundary $\Gamma=\partial\Omega$ is smooth with unit outward normal $\bm n$. The first variation of the strain energy over $\Omega$ gives, after one integration by parts,
+Suppose that the boundary $\Gamma=\partial\Omega$ is smooth with unit outward normal $\bm n$. The first variation of the strain energy over $\Omega$ gives, after two integrations by parts (one for the classical stress divergence and two for the double-stress divergence),
 \begin{equation}
 \delta\int_\Omega W\,\dif\Omega
-= \int_\Omega \left(\sigma_{ij,j} - \tau_{ijk,jk}\right)\delta u_i\,\dif\Omega
+= -\int_\Omega \left(\sigma_{ij,j} - \tau_{ijk,jk}\right)\delta u_i\,\dif\Omega
 + \left.\delta\int_\Omega W\,\dif\Omega\right|_\Gamma,
 \label{eq:elastic_boundary_work}
 \end{equation}
@@ -240,9 +240,27 @@ a(\phi) = \frac{l_{\mathrm{eff}}^2(\phi,\theta)}{10},
 b = \ell_{\mathrm{i}}^2.
 \label{eq:ab_def}
 \end{equation}
-Then $\omega_b^2=c_b^2 k^2(1+ak^2)/(1+bk^2)$. The classical long-wavelength limit ($k\to0$) recovers $\omega_b/k\to c_b$. The isotropic gradient limit ($\mathrm{AR}=1$) gives $a=l_{\mathrm{iso}}^2/10$ independent of $\phi$. With $\ell_{\mathrm{i}}=0$, $\omega_b=c_b k\sqrt{1+ak^2}$ and $v_p\propto k$ as $k\to\infty$. With $\ell_{\mathrm{i}}>0$, the high-wavenumber phase speed tends to the finite limit $v_{b,\infty}=c_b\sqrt{a/b}=c_b l_{\mathrm{eff}}/(\sqrt{10}\,\ell_{\mathrm{i}})$.
+Then $\omega_\alpha^2=c_\alpha^2 k^2(1+ak^2)/(1+bk^2)$, $\alpha\in\{T,L\}$. The classical long-wavelength limit ($k\to0$) recovers $\omega_\alpha/k\to c_\alpha$. The phase velocity along any fixed direction is
+\begin{equation}
+v_p = c_\alpha \sqrt{\frac{1+ak^2}{1+bk^2}},
+\label{eq:phase_velocity}
+\end{equation}
+with derivative
+\begin{equation}
+\frac{\mathrm{d}v_p}{\mathrm{d}k}
+= c_\alpha\,\frac{k\,(a-b)}
+{\sqrt{1+ak^2}\,(1+bk^2)^{3/2}}.
+\label{eq:phase_velocity_derivative}
+\end{equation}
+For $k>0$:
+\begin{itemize}
+  \item $a>b$: phase velocity increases with $k$;
+  \item $a=b$: phase velocity is constant (dispersion cancellation);
+  \item $a<b$: phase velocity decreases with $k$.
+\end{itemize}
+The isotropic gradient limit ($\mathrm{AR}=1$) gives $a=l_{\mathrm{iso}}^2/10$ independent of $\phi$. With $\ell_{\mathrm{i}}=0$, $\omega_\alpha=c_\alpha k\sqrt{1+ak^2}$ and $v_p\propto k$ as $k\to\infty$ (requiring positive directional gradient stiffness $a>0$). With $\ell_{\mathrm{i}}>0$, the high-wavenumber phase speed tends to the finite limit $v_{\alpha,\infty}=c_\alpha\sqrt{a/b}=c_\alpha l_{\mathrm{eff}}/(\sqrt{10}\,\ell_{\mathrm{i}})$.
 
-\textbf{Dispersion cancellation.} Along any direction where $a(\phi)=b$, i.e. $l_{\mathrm{eff}}^2(\phi,\theta)=10\ell_{\mathrm{i}}^2$, the numerator and denominator of $\omega_b^2$ are identical and $\omega_b=c_b k$: the phase velocity is exactly nondispersive along that fixed direction. Cancellation directions exist when $10\ell_{\mathrm{i}}^2$ lies between $l_2^2$ and $l_1^2$, i.e. $l_2^2\le10\ell_{\mathrm{i}}^2\le l_1^2$. Phase-velocity dispersion cancellation along a direction is not equivalent to zero angular steering, as shown below.
+\textbf{Dispersion cancellation.} Along any direction where $a(\phi)=b$, i.e. $l_{\mathrm{eff}}^2(\phi,\theta)=10\ell_{\mathrm{i}}^2$, the numerator and denominator of $\omega_\alpha^2$ are identical and $\omega_\alpha=c_\alpha k$: the phase velocity is exactly nondispersive along that fixed direction. Cancellation directions exist when $10\ell_{\mathrm{i}}^2$ lies between $l_2^2$ and $l_1^2$, i.e. $l_2^2\le10\ell_{\mathrm{i}}^2\le l_1^2$. Phase-velocity dispersion cancellation along a direction is not equivalent to zero angular steering, as shown below.
 
 \subsubsection{Group velocity and energy-flow steering}
 In polar wave-vector coordinates $\bmk=k(\cos\phi,\sin\phi)$, the group-velocity vector is
@@ -251,13 +269,13 @@ In polar wave-vector coordinates $\bmk=k(\cos\phi,\sin\phi)$, the group-velocity
 + \bm{e}_\phi\,\frac{1}{k}\frac{\partial\omega}{\partial\phi}.
 \label{eq:group_velocity_polar}
 \end{equation}
-With $a=a(\phi)$ and $b$ constant, differentiation of $\omega=c_b k\sqrt{(1+ak^2)/(1+bk^2)}$ gives
+With $a=a(\phi)$ and $b$ constant, differentiation of $\omega=c_\alpha k\sqrt{(1+ak^2)/(1+bk^2)}$, $\alpha\in\{T,L\}$, gives
 \begin{equation}
 \frac{\partial\omega}{\partial k}
-= c_b\,\frac{1+2ak^2+abk^4}{\sqrt{(1+ak^2)(1+bk^2)^3}},
+= c_\alpha\,\frac{1+2ak^2+abk^4}{\sqrt{(1+ak^2)(1+bk^2)^3}},
 \qquad
 \frac{1}{k}\frac{\partial\omega}{\partial\phi}
-= c_b\,\frac{k^2 a'(\phi)(1+bk^2)}{2\sqrt{(1+ak^2)(1+bk^2)^3}}.
+= c_\alpha\,\frac{k^2 a'(\phi)(1+bk^2)}{2\sqrt{(1+ak^2)(1+bk^2)^3}}.
 \label{eq:group_velocity_components}
 \end{equation}
 where
@@ -281,4 +299,4 @@ Consequences:
   \item Exact rotational covariance: rotating $\theta$ rotates the steering pattern without changing its continuous-angle peak magnitude.
   \item The continuous-angle peak steering magnitude differs from sampled angular maxima (e.g. a $5^\circ$ grid), so reported peak values are sampling-dependent.
 \end{itemize}
-Using $k=\pi\bar{k}/L$ consistently, the steering angle is evaluated at the sampled normalised wavenumbers; residuals between analytical and finite-element peak values are attributable to angular sampling and FEM discretisation error, not to a different constitutive law.
+Using $k=\pi\bar{k}/L$ consistently, the steering angle is evaluated at the sampled normalised wavenumbers; residuals between analytical and finite-element peak values are attributable to angular sampling (the $5^\circ$ grid), with any remaining unexplained residual distinguished from the demonstrated sampling effect. The group-velocity/energy-velocity equivalence applies to the lossless homogeneous plane-wave problem (see Appendix~\ref{app:asymptotics}).

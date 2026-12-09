@@ -1,12 +1,19 @@
 # Stage 2 key results — exact figures carried into the stage records
 
-**Source:** review/stage02/outputs/s01…s08_*_output.txt (all scripts rc=0).
+Source: review/stage02/outputs/s01…s08_*_output.txt (all scripts rc=0).
 
-## Section 2 revision
+## Section 2 revision (targeted corrections C1–C7)
 
-- `sections/sec02_continuum.tex`: 635 -> 1492 prose words; 139 -> ~250 lines; 3 new citation keys (`mindlineshel1968`, `GuptaKumawatYadavMaruyamaAlmohsen2027`, `RezkKumawatLotfyYadavGupta2027`).
+- `sections/sec02_continuum.tex`: 635 -> ~1,550 prose words; 139 -> ~300 lines; 3 new citation keys (`mindlineshel1968`, `GuptaKumawatYadavMaruyamaAlmohsen2027`, `RezkKumawatLotfyYadavGupta2027`).
 - No label renamed; no cross-reference outside Section 2 affected.
-- New subsection 2.4 "Homogeneous plane-wave dispersion and energy-flow direction" added with exact analytical dispersion relation, limits, cancellation, and group-velocity/steering derivation.
+- New subsection 2.4 "Homogeneous plane-wave dispersion and energy-flow direction" added with exact analytical dispersion relation, limits, cancellation, phase-velocity monotonicity, and group-velocity/steering derivation.
+- C1: Sign error in eq:elastic_boundary_work corrected (negative sign before bulk integral; "two integrations by parts" wording). Independent regression test added.
+- C2: Branch index b → α∈{T,L} in ω_α, c_α, v_{α,∞}. Mathematical content unchanged.
+- C3: ρ>0 and ℓ_i≥0 explicitly stated. "Four useful physical limits" → "five limiting cases and symmetry relation".
+- C4: 1/10 as adopted constitutive normalisation; Gupta/Rezk as background only; l_i²/5 and 1/10 distinct; L₀ = in-plane principal tensor, L(θ) = rotated representation.
+- C5: Added v_p = c_α√((1+ak²)/(1+bk²)) and dv_p/dk formula; monotonicity conditions for k>0.
+- C6: Steering/energy-flow wording clarified; FEM discretisation attribution removed; "not to a different constitutive law" removed; energy-velocity equivalence stated.
+- C7: Redundant phrase removed; no general rewrite.
 
 ## Scripts S01–S03 (Section 2 verification)
 

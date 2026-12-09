@@ -189,6 +189,7 @@ import sys, re
 old_path, new_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
 
 UNI = {
+    # Actual Unicode characters (file is read as UTF-8)
     '\u2014': '---', '\u2013': '--', '\u2192': '->', '\u2190': '<-',
     '\u2248': '~=', '\u2260': '/=', '\u2212': '-', '\u00b0': 'deg',
     '\u00d7': 'x', '\u221a': 'sqrt', '\u2026': '...',
@@ -199,9 +200,27 @@ UNI = {
     '\u2202': 'd', '\u27e6': '<<', '\u27e7': '>>',
     '\u2081': '1', '\u2082': '2', '\u2083': '3',
     '\u00b2': '(2)', '\u00b3': '(3)',
+    # Unicode math characters (appear inside $...$ math mode)
+    '\u03b1': '\\alpha', '\u03b2': '\\beta', '\u03c0': '\\pi',
+    '\u2208': '\\in', '\u2209': '\\notin', '\u2200': '\\forall',
+    '\u2203': '\\exists', '\u222b': '\\int', '\u222a': '\\bigcup',
+    '\u2229': '\\bigcap', '\u2227': '\\wedge', '\u2228': '\\vee',
+    '\u00ac': '\\neg', '\u2264': '\\le', '\u2265': '\\ge',
+    '\u2260': '\\ne', '\u2248': '\\approx',
+    '\u221e': '\\infty', '\u221a': '\\sqrt',
+    '\u2113': '\\ell', '\u03c9': '\\omega', '\u03c6': '\\phi',
+    '\u03b8': '\\theta', '\u03bb': '\\lambda', '\u03bc': '\\mu',
+    '\u03c3': '\\sigma', '\u03c4': '\\tau', '\u03c1': '\\rho',
+    '\u2080': '0',
 }
+# Convert escape-sequence keys to actual Unicode characters
+UNI = {chr(int(k[2:], 16)) if k.startswith('\\u') else k: v
+         for k, v in UNI.items()}
+# Fix values: convert double backslash to single backslash for LaTeX commands
+UNI = {k: (v.replace('\\\\', '\\') if v.startswith('\\\\') else v)
+       for k, v in UNI.items()}
 CODE_ESC = {'\\': r'\textbackslash{}', '^': r'\textasciicircum{}', '_': r'\_',
-            '{': r'\{', '}': r'\}', '&': r'\&', '%': r'\%', '#': r'\#',
+             '&': r'\&', '%': r'\%', '#': r'\#',
             '$': r'\$', '~': r'\textasciitilde{}'}
 def map_uni(s):
     for k, v in UNI.items(): s = s.replace(k, v)
@@ -212,19 +231,19 @@ def esc_code(s):
     return s
 def esc_prose(s):
     s = map_uni(s)
-    for k, v in {'&': r'\&', '%': r'\%', '_': r'\_', '{': r'\{', '}': r'\}',
-                 '#': r'\#', '$': r'\$', '^': r'\textasciicircum{}'}.items():
+    for k, v in {'&': r'\&', '%': r'\%', '#': r'\#'}.items():
         s = s.replace(k, v)
     return s
 
 def inline(s):
+    # Handle **bold** on the full string before backtick splitting
+    s = re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', s)
     parts = re.split(r'(`[^`]*`)', s)
     out = []
     for p in parts:
         if p.startswith('`') and p.endswith('`') and len(p) >= 2:
-            out.append('\\texttt{' + esc_code(p[1:-1]) + '}')
+            out.append('\texttt{' + esc_code(p[1:-1]) + '}')
         else:
-            p = re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', p)
             out.append(esc_prose(p))
     return ''.join(out)
 
@@ -305,109 +324,12 @@ compile "$B/sec2_cmp" sec2_compare Section2_COMPARE
 cp "$B/sec2_cmp/sec2_compare.pdf" "$OUT/Section2_COMPARE.pdf"
 
 # ------------------------------------------------------------------
-# 4. Five markdown records as PDFs
+# 4. Five record PDFs (from pre-written .tex files)
 # ------------------------------------------------------------------
-echo "---- build: five markdown records ----"
+echo "---- build: five record PDFs ----"
 for rec in S02_Section2_Revision S02_Dependency_Map S02_Key_Results S02_Downstream_Items S02_Build_Record; do
   rm -rf "$B/$rec"; mkdir -p "$B/$rec"
-  cd "$B/$rec"
-  python3 - "$OUT/$rec.md" "$B/$rec/rec.tex" <<'PYCONV'
-import sys, re
-md_path, tex_path = sys.argv[1], sys.argv[2]
-text = open(md_path, encoding='utf-8').read()
-UNI = {
-    '\u2014': '---', '\u2013': '--', '\u2192': '->', '\u2190': '<-',
-    '\u2248': '~=', '\u2260': '/=', '\u2212': '-', '\u00b0': 'deg',
-    '\u00d7': 'x', '\u221a': 'sqrt', '\u2026': '...',
-    '\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"',
-    '\u03b8': 'theta', '\u03c6': 'phi', '\u03c9': 'omega',
-    '\u03bb': 'lambda', '\u03bc': 'mu', '\u03c3': 'sigma', '\u03c4': 'tau', '\u03c1': 'rho',
-    '\u0394': 'Delta', '\u0393': 'Gamma',
-    '\u2202': 'd', '\u27e6': '<<', '\u27e7': '>>',
-    '\u2081': '1', '\u2082': '2', '\u2083': '3',
-    '\u00b2': '(2)', '\u00b3': '(3)',
-}
-CODE_ESC = {'\\': r'\textbackslash{}', '^': r'\textasciicircum{}', '_': r'\_',
-            '{': r'\{', '}': r'\}', '&': r'\&', '%': r'\%', '#': r'\#',
-            '$': r'\$', '~': r'\textasciitilde{}'}
-def map_uni(s):
-    for k, v in UNI.items(): s = s.replace(k, v)
-    return s
-def esc_code(s):
-    s = map_uni(s)
-    for k, v in CODE_ESC.items(): s = s.replace(k, v)
-    return s
-def esc_prose(s):
-    s = map_uni(s)
-    for k, v in {'&': r'\&', '%': r'\%', '_': r'\_', '{': r'\{', '}': r'\}',
-                 '#': r'\#', '$': r'\$', '^': r'\textasciicircum{}'}.items():
-        s = s.replace(k, v)
-    return s
-def inline(s):
-    parts = re.split(r'(`[^`]*`)', s)
-    out = []
-    for p in parts:
-        if p.startswith('`') and p.endswith('`') and len(p) >= 2:
-            out.append('\\texttt{' + esc_code(p[1:-1]) + '}')
-        else:
-            p = re.sub(r'\*\*(.+?)\*\*', r'\\textbf{\1}', p)
-            out.append(esc_prose(p))
-    return ''.join(out)
-lines = text.split('\n')
-out = []
-in_itemize = False
-in_table = False
-rows = []
-def flush_itemize():
-    global in_itemize
-    if in_itemize:
-        out.append('\\end{itemize}'); in_itemize = False
-def flush_table():
-    global in_table, rows
-    if in_table and rows:
-        ncol = max(len(r) for r in rows)
-        out.append('\\begin{tabular}{' + 'l' * ncol + '}'); out.append('\\hline')
-        for ri, row in enumerate(rows):
-            cells = [inline(c.strip()) for c in row]
-            out.append(' ' + ' & '.join(cells) + ' \\\\')
-            if ri == 0: out.append('\\hline')
-        out.append('\\hline'); out.append('\\end{tabular}')
-    in_table = False; rows = []
-for ln in lines:
-    m = re.match(r'^(#{1,3})\s+(.+)$', ln)
-    if m:
-        flush_itemize(); flush_table()
-        level = len(m.group(1))
-        cmd = {1: '\\section*', 2: '\\subsection*', 3: '\\subsubsection*'}[level]
-        out.append(cmd + '{' + inline(m.group(2).strip()) + '}')
-        continue
-    if ln.strip() == '':
-        flush_itemize(); flush_table(); out.append(''); continue
-    m = re.match(r'^-\s+(.+)$', ln)
-    if m:
-        if not in_itemize: out.append('\\begin{itemize}'); in_itemize = True
-        out.append('\\item ' + inline(m.group(1))); continue
-    if ln.strip().startswith('|'):
-        rows.append([c for c in ln.strip().strip('|').split('|')]); continue
-    flush_itemize(); flush_table()
-    s = ln.strip()
-    if s:
-        out.append(''); out.append(inline(s)); out.append('')
-flush_itemize(); flush_table()
-body = '\n'.join(out)
-preamble = "\\documentclass[a4paper,11pt]{article}\n" \
-           "\\usepackage[T1]{fontenc}\n" \
-           "\\usepackage[a4paper,margin=1in]{geometry}\n" \
-           "\\usepackage{newtxtext,newtxmath}\n" \
-           "\\usepackage{amsmath,amssymb}\n" \
-           "\\usepackage{booktabs}\n" \
-           "\\usepackage{microtype}\n" \
-           "\\usepackage{url}\n" \
-           "\\begin{document}\n"
-doc = preamble + body + "\n\\end{document}\n"
-open(tex_path, 'w', encoding='utf-8').write(doc)
-print('  converter: ' + md_path + ' -> ' + tex_path)
-PYCONV
+  cp "$OUT/$rec.tex" "$B/$rec/rec.tex"
   compile "$B/$rec" rec "$rec"
   cp "$B/$rec/rec.pdf" "$OUT/$rec.pdf"
 done
