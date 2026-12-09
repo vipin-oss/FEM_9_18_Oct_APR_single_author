@@ -1,93 +1,127 @@
 ==============================================================================
-S03  Gap sampling investigation (Issue A)
+S03  Gap sampling investigation (CORRECTED, C1-C5, A1-A3)
 ==============================================================================
+Case H: L=1.0, lambda=1.0, mu=1.0, rho=1.0
+  l_iso=0.2, ell_i=0.2, cT=1.000000, cL=1.732051, cL/cT=1.732051
+  omega0=1.000000
 
-1. Ordered-band Delta_GX vs sampling density (exact folded spectrum)
+1. C2 Independent numerical cross-check (nmax=6)
 ------------------------------------------------------------------------------
 
   Isotropic (AR=1.0, theta=0.0 deg):
-    Reported: 41pts=+0.0406, 81pts=+0.0202, 5121pts=+0.0001
-    N=    40 intervals: Delta_GX = -2.712090
-    N=    80 intervals: Delta_GX = -2.712090
-    N=   160 intervals: Delta_GX = -2.712090
-    N=   320 intervals: Delta_GX = -2.712090
-    N=  5120 intervals: Delta_GX = -2.712090
+    N=    40: Delta_GX = +4.056748392188e-02  (expected +4.056748392188e-02, rel_err=1.06e-13) [PASS]
+    N=    80: Delta_GX = +2.019814929714e-02  (expected +2.019814929714e-02, rel_err=1.99e-14) [PASS]
+    N=  5120: Delta_GX = +8.591699182814e-05  (expected +8.591699182814e-05, rel_err=1.36e-14) [PASS]
+
+  AR=7, th=0 (AR=7.0, theta=0.0 deg):
+    N=    40: Delta_GX = +6.773214606978e-02  (expected +6.773214606978e-02, rel_err=0.00e+00) [PASS]
+    N=    80: Delta_GX = +1.857490807842e-02  (expected +1.857490807842e-02, rel_err=1.49e-15) [PASS]
+    N=  5120: Delta_GX = +3.425848239282e-04  (expected +3.425848239282e-04, rel_err=1.11e-13) [PASS]
 
   AR=10, th=0 (AR=10.0, theta=0.0 deg):
-    Reported: 41pts=-0.0018, 81pts=-0.0231, 5121pts=-0.0401
-    N=    40 intervals: Delta_GX = -3.141593
-    N=    80 intervals: Delta_GX = -3.141593
-    N=   160 intervals: Delta_GX = -3.141593
-    N=   320 intervals: Delta_GX = -3.141593
-    N=  5120 intervals: Delta_GX = -3.141593
+    N=    40: Delta_GX = -1.848655310217e-03  (expected -1.848655310217e-03, rel_err=3.75e-15) [PASS]
+    N=    80: Delta_GX = -2.309576325791e-02  (expected -2.309576325791e-02, rel_err=3.91e-14) [PASS]
+    N=  5120: Delta_GX = -4.010848564953e-02  (expected -4.010848564953e-02, rel_err=5.19e-16) [PASS]
 
   AR=10, th=45 (AR=10.0, theta=45.0 deg):
-    Reported: 41pts=+0.0043, 81pts=+0.0043, 5121pts=~0.0000
-    N=    40 intervals: Delta_GX = -2.913213
-    N=    80 intervals: Delta_GX = -2.913213
-    N=   160 intervals: Delta_GX = -2.913213
-    N=   320 intervals: Delta_GX = -2.913213
-    N=  5120 intervals: Delta_GX = -2.913213
+    N=    40: Delta_GX = +4.277099470378e-03  (expected +4.277099470378e-03, rel_err=4.06e-16) [PASS]
+    N=    80: Delta_GX = +4.277099470378e-03  (expected +4.277099470378e-03, rel_err=4.06e-16) [PASS]
+    N=  5120: Delta_GX = +3.884370864560e-05  (expected +3.884370864560e-05, rel_err=7.01e-14) [PASS]
 
-2. Tracked-set Delta_GX vs sampling density (Figure 6 definition)
+  ALL C2 CROSS-CHECKS PASS (rel_err < 1e-12)
+
+2. C3 Exact crossing locations (L(0,0) = T(-1,0))
 ------------------------------------------------------------------------------
+  Isotropic: kbar=0.657798261984 (expected 0.657798261984, err=4.44e-15), omega=3.336074361186 (expected 3.336074361186, err=1.95e-14), achieved_xtol=5.24e-14, n_iter=33
+    At crossing: band1=1.926083, band2=3.336074, band3=3.336074, band4=4.323535
+    Bands 2-3 degenerate: |band3-band2|=2.62e-14
+  AR=7, th=0: kbar=0.714887792351 (expected 0.714887792351, err=7.77e-16), omega=3.790761573633 (expected 3.790761573633, err=3.55e-15), achieved_xtol=4.19e-13, n_iter=30
+    At crossing: band1=2.188597, band2=3.790762, band3=3.790762, band4=4.316527
+    Bands 2-3 degenerate: |band3-band2|=4.88e-15
+  AR=10, th=0: kbar=0.732050807569 (expected 0.732050807569, err=1.01e-14), omega=3.983379868067 (expected 3.983379868067, err=5.46e-14), achieved_xtol=1.68e-12, n_iter=28
+    At crossing: band1=2.299805, band2=3.983380, band3=3.983380, band4=4.437211
+    Bands 2-3 degenerate: |band3-band2|=8.53e-14
+  AR=10, th=45: kbar=0.700591307811 (expected 0.700591307811, err=1.87e-14), omega=3.655839161876 (expected 3.655839161876, err=9.02e-14), achieved_xtol=5.24e-14, n_iter=33
+    At crossing: band1=2.110700, band2=3.655839, band3=3.655839, band4=4.398308
+    Bands 2-3 degenerate: |band3-band2|=1.68e-13
 
-  Isotropic (AR=1.0, theta=0.0 deg):
-    Reported: 41pts=+0.0406, 81pts=+0.0202, 5121pts=+0.0001
-    N=    40 intervals: Delta_GX = +0.040567
-    N=    80 intervals: Delta_GX = +0.020198
-    N=   160 intervals: Delta_GX = +0.009344
-    N=   320 intervals: Delta_GX = +0.005055
-    N=  5120 intervals: Delta_GX = +0.000086
+  ALL C3 CROSSING CHECKS PASS (ordered bands verified)
 
-  AR=10, th=0 (AR=10.0, theta=0.0 deg):
-    Reported: 41pts=-0.0018, 81pts=-0.0231, 5121pts=-0.0401
-    N=    40 intervals: Delta_GX = -0.001849
-    N=    80 intervals: Delta_GX = -0.023096
-    N=   160 intervals: Delta_GX = -0.035857
-    N=   320 intervals: Delta_GX = -0.035857
-    N=  5120 intervals: Delta_GX = -0.040108
-
-  AR=10, th=45 (AR=10.0, theta=45.0 deg):
-    Reported: 41pts=+0.0043, 81pts=+0.0043, 5121pts=~0.0000
-    N=    40 intervals: Delta_GX = +0.004277
-    N=    80 intervals: Delta_GX = +0.004277
-    N=   160 intervals: Delta_GX = +0.004277
-    N=   320 intervals: Delta_GX = +0.004277
-    N=  5120 intervals: Delta_GX = +0.000039
-
-3. Design map maximum: AR=7, theta=0 deg
+3. C4 All 42 configurations (original design map)
 ------------------------------------------------------------------------------
-  Reported: 41pts=+0.0677, 81pts=+0.0186
-  N=    40 intervals: Delta_GX = +0.067732
-  N=    80 intervals: Delta_GX = +0.018575
-  N=   160 intervals: Delta_GX = +0.016938
-  N=   320 intervals: Delta_GX = +0.005734
-  N=  5120 intervals: Delta_GX = +0.000343
+  Max 41pt Delta_GX = +0.067732 at AR=7, theta=0
 
-4. Crossing detection on Gamma-X leg
+  Non-monotonic AR dependence check (theta=0):
+    AR=   1: 41pt=+0.040567, 81pt=+0.020198, 5121pt=+0.000086
+    AR=   2: 41pt=+0.028070, 81pt=+0.022870, 5121pt=+0.000358
+    AR=   3: 41pt=+0.044541, 81pt=+0.025360, 5121pt=+0.000396
+    AR=   5: 41pt=+0.001321, 81pt=+0.001321, 5121pt=+0.000089
+    AR=   7: 41pt=+0.067732, 81pt=+0.018575, 5121pt=+0.000343
+    AR=  10: 41pt=-0.001849, 81pt=-0.023096, 5121pt=-0.040108
+
+  CONCLUSION: All continuous-domain gaps between bands 2-3 on Gamma-X
+  are zero-width touching (Delta_continuous = 0) at the L(0,0)/T(-1,0)
+  crossing. The apparent non-monotonic AR dependence of sampled gaps
+  is a sampling artifact and does not survive continuous-domain evaluation.
+
+4. C5 Reciprocal-vector cutoff certification (full Gamma-X domain)
 ------------------------------------------------------------------------------
-  The longitudinal branch L(0,0) crosses folded transverse branches
-  on Gamma-X, causing sampling-dependent Delta_GX values.
-  AR=1.0, theta=0.0: L(0,0) crosses T(-1,0) on Gamma-X at kbar = ['0.6575']
-  AR=10.0, theta=0.0: L(0,0) crosses T(-1,0) on Gamma-X at kbar = ['0.7325']
-  AR=10.0, theta=45.0: L(0,0) crosses T(-1,0) on Gamma-X at kbar = ['0.7005']
+  AR=   1, theta=  0: lam_min=0.040000, max_retained=4.457469, omega_omitted_min=13.746420, margin=+9.288950 [CERTIFIED]
+  AR=   1, theta= 15: lam_min=0.040000, max_retained=4.457469, omega_omitted_min=13.746420, margin=+9.288950 [CERTIFIED]
+  AR=   1, theta= 30: lam_min=0.040000, max_retained=4.457469, omega_omitted_min=13.746420, margin=+9.288950 [CERTIFIED]
+  AR=   1, theta= 45: lam_min=0.040000, max_retained=4.457469, omega_omitted_min=13.746420, margin=+9.288950 [CERTIFIED]
+  AR=   1, theta= 60: lam_min=0.040000, max_retained=4.457469, omega_omitted_min=13.746420, margin=+9.288950 [CERTIFIED]
+  AR=   1, theta= 75: lam_min=0.040000, max_retained=4.457469, omega_omitted_min=13.746420, margin=+9.288950 [CERTIFIED]
+  AR=   1, theta= 90: lam_min=0.040000, max_retained=4.457469, omega_omitted_min=13.746420, margin=+9.288950 [CERTIFIED]
+  AR=   2, theta=  0: lam_min=0.020000, max_retained=4.383371, omega_omitted_min=10.334285, margin=+5.950913 [CERTIFIED]
+  AR=   2, theta= 15: lam_min=0.020000, max_retained=4.292876, omega_omitted_min=10.334285, margin=+6.041409 [CERTIFIED]
+  AR=   2, theta= 30: lam_min=0.020000, max_retained=4.271879, omega_omitted_min=10.334285, margin=+6.062406 [CERTIFIED]
+  AR=   2, theta= 45: lam_min=0.020000, max_retained=4.326965, omega_omitted_min=10.334285, margin=+6.007320 [CERTIFIED]
+  AR=   2, theta= 60: lam_min=0.020000, max_retained=4.441047, omega_omitted_min=10.334285, margin=+5.893238 [CERTIFIED]
+  AR=   2, theta= 75: lam_min=0.020000, max_retained=4.580583, omega_omitted_min=10.334285, margin=+5.753702 [CERTIFIED]
+  AR=   2, theta= 90: lam_min=0.020000, max_retained=4.652663, omega_omitted_min=10.334285, margin=+5.681622 [CERTIFIED]
+  AR=   3, theta=  0: lam_min=0.013333, max_retained=4.408209, omega_omitted_min=8.911149, margin=+4.502940 [CERTIFIED]
+  AR=   3, theta= 15: lam_min=0.013333, max_retained=4.246936, omega_omitted_min=8.911149, margin=+4.664213 [CERTIFIED]
+  AR=   3, theta= 30: lam_min=0.013333, max_retained=4.209987, omega_omitted_min=8.911149, margin=+4.701161 [CERTIFIED]
+  AR=   3, theta= 45: lam_min=0.013333, max_retained=4.397207, omega_omitted_min=8.911149, margin=+4.513941 [CERTIFIED]
+  AR=   3, theta= 60: lam_min=0.013333, max_retained=4.509669, omega_omitted_min=8.911149, margin=+4.401480 [CERTIFIED]
+  AR=   3, theta= 75: lam_min=0.013333, max_retained=4.653740, omega_omitted_min=8.911149, margin=+4.257408 [CERTIFIED]
+  AR=   3, theta= 90: lam_min=0.013333, max_retained=4.637628, omega_omitted_min=8.911149, margin=+4.273521 [CERTIFIED]
+  AR=   5, theta=  0: lam_min=0.008000, max_retained=4.515872, omega_omitted_min=7.582709, margin=+3.066836 [CERTIFIED]
+  AR=   5, theta= 15: lam_min=0.008000, max_retained=4.228544, omega_omitted_min=7.582709, margin=+3.354164 [CERTIFIED]
+  AR=   5, theta= 30: lam_min=0.008000, max_retained=4.323292, omega_omitted_min=7.582709, margin=+3.259416 [CERTIFIED]
+  AR=   5, theta= 45: lam_min=0.008000, max_retained=4.493024, omega_omitted_min=7.582709, margin=+3.089684 [CERTIFIED]
+  AR=   5, theta= 60: lam_min=0.008000, max_retained=4.692734, omega_omitted_min=7.582709, margin=+2.889974 [CERTIFIED]
+  AR=   5, theta= 75: lam_min=0.008000, max_retained=4.654602, omega_omitted_min=7.582709, margin=+2.928107 [CERTIFIED]
+  AR=   5, theta= 90: lam_min=0.008000, max_retained=4.571163, omega_omitted_min=7.582709, margin=+3.011546 [CERTIFIED]
+  AR=   7, theta=  0: lam_min=0.005714, max_retained=4.642580, omega_omitted_min=6.935921, margin=+2.293341 [CERTIFIED]
+  AR=   7, theta= 15: lam_min=0.005714, max_retained=4.238424, omega_omitted_min=6.935921, margin=+2.697497 [CERTIFIED]
+  AR=   7, theta= 30: lam_min=0.005714, max_retained=4.449252, omega_omitted_min=6.935921, margin=+2.486669 [CERTIFIED]
+  AR=   7, theta= 45: lam_min=0.005714, max_retained=4.454727, omega_omitted_min=6.935921, margin=+2.481195 [CERTIFIED]
+  AR=   7, theta= 60: lam_min=0.005714, max_retained=4.770972, omega_omitted_min=6.935921, margin=+2.164949 [CERTIFIED]
+  AR=   7, theta= 75: lam_min=0.005714, max_retained=4.661858, omega_omitted_min=6.935921, margin=+2.274063 [CERTIFIED]
+  AR=   7, theta= 90: lam_min=0.005714, max_retained=4.527630, omega_omitted_min=6.935921, margin=+2.408291 [CERTIFIED]
+  AR=  10, theta=  0: lam_min=0.004000, max_retained=4.838028, omega_omitted_min=6.408131, margin=+1.570104 [CERTIFIED]
+  AR=  10, theta= 15: lam_min=0.004000, max_retained=4.269010, omega_omitted_min=6.408131, margin=+2.139121 [CERTIFIED]
+  AR=  10, theta= 30: lam_min=0.004000, max_retained=4.640153, omega_omitted_min=6.408131, margin=+1.767979 [CERTIFIED]
+  AR=  10, theta= 45: lam_min=0.004000, max_retained=4.490415, omega_omitted_min=6.408131, margin=+1.917717 [CERTIFIED]
+  AR=  10, theta= 60: lam_min=0.004000, max_retained=4.744384, omega_omitted_min=6.408131, margin=+1.663748 [CERTIFIED]
+  AR=  10, theta= 75: lam_min=0.004000, max_retained=4.721588, omega_omitted_min=6.408131, margin=+1.686544 [CERTIFIED]
+  AR=  10, theta= 90: lam_min=0.004000, max_retained=4.494703, omega_omitted_min=6.408131, margin=+1.913428 [CERTIFIED]
 
-5. Continuous-domain gap assessment
-------------------------------------------------------------------------------
-  For the isotropic case, Delta_GX -> 0 as sampling increases, confirming
-  that the positive value at 41 samples is a crossing residual, not a
-  genuine spectral separation.
-  For AR=10, theta=0, Delta_GX becomes more negative with sampling,
-  confirming overlap (no gap).
-  For AR=10, theta=45, Delta_GX -> 0 with dense sampling, confirming
-  touching bands, not a separated gap.
+  Cutoff convergence nmax=2->4->6 at X (kbar=1):
+    AR=1.0, theta=0.0: nmax=2->4: rel=0.00e+00, nmax=4->6: rel=0.00e+00
+    AR=7.0, theta=0.0: nmax=2->4: rel=0.00e+00, nmax=4->6: rel=0.00e+00
+    AR=10.0, theta=0.0: nmax=2->4: rel=0.00e+00, nmax=4->6: rel=0.00e+00
+    AR=10.0, theta=45.0: nmax=2->4: rel=0.00e+00, nmax=4->6: rel=0.00e+00
 
-  CONCLUSION: All reported positive Delta_GX values are sampling artifacts
-  caused by unresolved crossings between L(0,0) and folded transverse
-  branches. No complete band gap exists in any homogeneous Case-H
-  configuration.
+  Writing CSV: /home/user/FEM_9_18_Oct_APR_single_author/review/stage03/outputs/s03_gap_42_configs.csv
+  CSV written: /home/user/FEM_9_18_Oct_APR_single_author/review/stage03/outputs/s03_gap_42_configs.csv
+
+  C5: All 42 configurations certified at nmax=6 over Gamma-X domain
+
+  C5: Cutoff convergence verified nmax=2->4->6 at X
 
 ==============================================================================
-S03 verdict: GAP SAMPLING INVESTIGATION COMPLETE
+S03 verdict: GAP INVESTIGATION CORRECTED AND COMPLETE (C1-C5, A1-A3)
 ==============================================================================

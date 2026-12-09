@@ -159,7 +159,15 @@ tensors preserves C₄ᵥ symmetry of cell geometry.
 - Design-map maximum 0.0677 classified as sampling-dependent; not a converged directional gap.
 - No complete band gap exists in any homogeneous Case-H configuration (Δ_complete < 0).
 - Figure 8 red series = folded transverse mode, not L(X) (C10).
-- Claim correction plan prepared (C11) — downstream corrections require author approval.
-- All C1–C12 corrections implemented in Section 3 and Stage 3 scripts.
+- Claim correction plan prepared (C11, refined in A5) — downstream corrections require author approval.
+- All C1–C12 corrections and A1–A5 corrections implemented in Section 3 and Stage 3 scripts.
+
+### A4 minor Section 3 corrections (not in Changes table above)
+
+- Folded spectrum explicitly restricted to homogeneous Case H; Case C from Bloch eigenproblem (already in C6a)
+- Angular differentiation in S_θ stated to use radians; ill-conditioning as denominator → 0 explained
+- Sampling-induced sensitivity not interpreted as physical enhancement
+- Steering angle requires nonzero k and v_g, differentiable branches; undefined at crossings
+- Case C symmetry statement clarified for existing isotropic phase-tensor configuration
 
 **STAGE 3 — CHANGES DOCUMENTED.**
