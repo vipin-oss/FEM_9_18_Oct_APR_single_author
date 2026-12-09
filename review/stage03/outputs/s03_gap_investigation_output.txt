@@ -1,0 +1,93 @@
+==============================================================================
+S03  Gap sampling investigation (Issue A)
+==============================================================================
+
+1. Ordered-band Delta_GX vs sampling density (exact folded spectrum)
+------------------------------------------------------------------------------
+
+  Isotropic (AR=1.0, theta=0.0 deg):
+    Reported: 41pts=+0.0406, 81pts=+0.0202, 5121pts=+0.0001
+    N=    40 intervals: Delta_GX = -2.712090
+    N=    80 intervals: Delta_GX = -2.712090
+    N=   160 intervals: Delta_GX = -2.712090
+    N=   320 intervals: Delta_GX = -2.712090
+    N=  5120 intervals: Delta_GX = -2.712090
+
+  AR=10, th=0 (AR=10.0, theta=0.0 deg):
+    Reported: 41pts=-0.0018, 81pts=-0.0231, 5121pts=-0.0401
+    N=    40 intervals: Delta_GX = -3.141593
+    N=    80 intervals: Delta_GX = -3.141593
+    N=   160 intervals: Delta_GX = -3.141593
+    N=   320 intervals: Delta_GX = -3.141593
+    N=  5120 intervals: Delta_GX = -3.141593
+
+  AR=10, th=45 (AR=10.0, theta=45.0 deg):
+    Reported: 41pts=+0.0043, 81pts=+0.0043, 5121pts=~0.0000
+    N=    40 intervals: Delta_GX = -2.913213
+    N=    80 intervals: Delta_GX = -2.913213
+    N=   160 intervals: Delta_GX = -2.913213
+    N=   320 intervals: Delta_GX = -2.913213
+    N=  5120 intervals: Delta_GX = -2.913213
+
+2. Tracked-set Delta_GX vs sampling density (Figure 6 definition)
+------------------------------------------------------------------------------
+
+  Isotropic (AR=1.0, theta=0.0 deg):
+    Reported: 41pts=+0.0406, 81pts=+0.0202, 5121pts=+0.0001
+    N=    40 intervals: Delta_GX = +0.040567
+    N=    80 intervals: Delta_GX = +0.020198
+    N=   160 intervals: Delta_GX = +0.009344
+    N=   320 intervals: Delta_GX = +0.005055
+    N=  5120 intervals: Delta_GX = +0.000086
+
+  AR=10, th=0 (AR=10.0, theta=0.0 deg):
+    Reported: 41pts=-0.0018, 81pts=-0.0231, 5121pts=-0.0401
+    N=    40 intervals: Delta_GX = -0.001849
+    N=    80 intervals: Delta_GX = -0.023096
+    N=   160 intervals: Delta_GX = -0.035857
+    N=   320 intervals: Delta_GX = -0.035857
+    N=  5120 intervals: Delta_GX = -0.040108
+
+  AR=10, th=45 (AR=10.0, theta=45.0 deg):
+    Reported: 41pts=+0.0043, 81pts=+0.0043, 5121pts=~0.0000
+    N=    40 intervals: Delta_GX = +0.004277
+    N=    80 intervals: Delta_GX = +0.004277
+    N=   160 intervals: Delta_GX = +0.004277
+    N=   320 intervals: Delta_GX = +0.004277
+    N=  5120 intervals: Delta_GX = +0.000039
+
+3. Design map maximum: AR=7, theta=0 deg
+------------------------------------------------------------------------------
+  Reported: 41pts=+0.0677, 81pts=+0.0186
+  N=    40 intervals: Delta_GX = +0.067732
+  N=    80 intervals: Delta_GX = +0.018575
+  N=   160 intervals: Delta_GX = +0.016938
+  N=   320 intervals: Delta_GX = +0.005734
+  N=  5120 intervals: Delta_GX = +0.000343
+
+4. Crossing detection on Gamma-X leg
+------------------------------------------------------------------------------
+  The longitudinal branch L(0,0) crosses folded transverse branches
+  on Gamma-X, causing sampling-dependent Delta_GX values.
+  AR=1.0, theta=0.0: L(0,0) crosses T(-1,0) on Gamma-X at kbar = ['0.6575']
+  AR=10.0, theta=0.0: L(0,0) crosses T(-1,0) on Gamma-X at kbar = ['0.7325']
+  AR=10.0, theta=45.0: L(0,0) crosses T(-1,0) on Gamma-X at kbar = ['0.7005']
+
+5. Continuous-domain gap assessment
+------------------------------------------------------------------------------
+  For the isotropic case, Delta_GX -> 0 as sampling increases, confirming
+  that the positive value at 41 samples is a crossing residual, not a
+  genuine spectral separation.
+  For AR=10, theta=0, Delta_GX becomes more negative with sampling,
+  confirming overlap (no gap).
+  For AR=10, theta=45, Delta_GX -> 0 with dense sampling, confirming
+  touching bands, not a separated gap.
+
+  CONCLUSION: All reported positive Delta_GX values are sampling artifacts
+  caused by unresolved crossings between L(0,0) and folded transverse
+  branches. No complete band gap exists in any homogeneous Case-H
+  configuration.
+
+==============================================================================
+S03 verdict: GAP SAMPLING INVESTIGATION COMPLETE
+==============================================================================

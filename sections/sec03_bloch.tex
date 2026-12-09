@@ -14,7 +14,7 @@ The corresponding reciprocal vectors satisfy $\bm{a}_i\cdot\bm{b}_j=2\pi\delta_{
 \bm{b}_2=\frac{2\pi}{L}\begin{bmatrix}0\\1\end{bmatrix}.
 \label{eq:reciprocal_vectors}
 \end{equation}
-The first Brillouin zone is $\mathcal{B}=[-\pi/L,\pi/L]^2$. For the isotropic square lattice, $C_{4v}$ symmetry permits the path $\Gamma(0,0)$--$X(\pi/L,0)$--$M(\pi/L,\pi/L)$--$\Gamma$. For the orientations considered, the symmetry reduces to $C_{2v}$ at $\theta=0^\circ$ and $90^\circ$ and to $C_2$ otherwise. Complete-gap measures use the full Brillouin zone. Figure~\ref{fig:lattice_ibz} shows the periodic square lattice and this high-symmetry $\Gamma$--$X$--$M$--$\Gamma$ contour.
+The first Brillouin zone is $\mathcal{B}=[-\pi/L,\pi/L]^2$. For the homogeneous square cell, the point-group symmetry depends on the length-tensor orientation: $C_{4v}$ for $\mathrm{AR}=1$, $C_{2v}$ with axial reflection symmetries for $\mathrm{AR}>1$ at $\theta=0^\circ$ and $90^\circ$, $C_{2v}$ with diagonal reflection symmetries for $\mathrm{AR}>1$ at $\theta=45^\circ$, and $C_2$ at generic orientations. Complete-gap measures use the full Brillouin zone; the $\Gamma$--$X$--$M$--$\Gamma$ path is a conventional comparison contour, not the irreducible Brillouin zone for lower-symmetry cases. Figure~\ref{fig:lattice_ibz} shows the periodic square lattice and this high-symmetry contour.
 
 \begin{figure*}[htbp]
 \centering
@@ -23,20 +23,30 @@ The first Brillouin zone is $\mathcal{B}=[-\pi/L,\pi/L]^2$. For the isotropic sq
 \label{fig:lattice_ibz}
 \end{figure*}
 
+The exact homogeneous folded spectrum (Section~\ref{sec:continuum}) provides the reference. For a reciprocal-lattice vector
+$\bm{G}_{mn}=(2\pi/L)(m,n)$ and $\bm{q}_{mn}=\bmk+\bm{G}_{mn}$, both branches $\alpha\in\{T,L\}$ give
+\begin{equation}
+\omega_{\alpha,mn}^2(\bmk)
+= c_\alpha^2\,|\bm{q}_{mn}|^2\,
+\frac{1+\bm{q}_{mn}^{\mathsf{T}}\mathbf{L}\bm{q}_{mn}/10}
+     {1+\ell_{\mathrm{i}}^2|\bm{q}_{mn}|^2}.
+\label{eq:folded_spectrum}
+\end{equation}
+Shifting $\bmk$ by any $\bm{G}_{mn}$ reindexes the sum and leaves the spectrum unchanged; the spectrum is also even in $\bmk$ for a real conservative system. Frequency-ordered bands are obtained by sorting all folded frequencies at each $\bmk$, retaining multiplicities. These ordered bands are distinct from individually tracked physical modes $(\alpha,m,n)$, which may cross.
+
 For a time-harmonic displacement $\bmu(\bmx,t)=\tilde{\bmu}(\bmx)e^{\iu(\bmk\cdot\bmx-\omega t)}$, Bloch periodicity gives
 \begin{equation}
 \bmu(\bmx+\bm{a}_\alpha)=\bmu(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha},\qquad \alpha\in\{1,2\}.
 \label{eq:bloch_displacement}
 \end{equation}
-Because the approximation is $C^1$-conforming, differentiating the displacement relation gives:
+Differentiating the Bloch displacement relation gives the same phase multiplier for displacement and for first derivatives wherever those derivatives exist:
 \begin{equation}
 \begin{split}
-\frac{\partial\bmu}{\partial x_\beta}(\bmx+\bm{a}_\alpha)&=\frac{\partial\bmu}{\partial x_\beta}(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha},\\
-\frac{\partial^2\bmu}{\partial x_1\partial x_2}(\bmx+\bm{a}_\alpha)&=\frac{\partial^2\bmu}{\partial x_1\partial x_2}(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha}.
+\frac{\partial\bmu}{\partial x_\beta}(\bmx+\bm{a}_\alpha)&=\frac{\partial\bmu}{\partial x_\beta}(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha}.
 \end{split}
 \label{eq:bloch_derivatives}
 \end{equation}
-The phase multiplier is the same for displacement, first derivatives and mixed derivatives. Using a different multiplier for derivative degrees of freedom would violate $C^1$ continuity at the cell boundary.
+The mixed second derivative $\partial^2\bmu/\partial x_1\partial x_2$ is a BFS nodal degree of freedom. Its Bloch phase constraint is part of the discrete Bloch representation, not a consequence of $C^1$ continuity alone: $C^1$ continuity does not by itself guarantee the existence or continuity of second derivatives. The same phase multiplier is assigned to the mixed-derivative DOFs on paired cell boundaries as part of the discrete formulation (Section~\ref{sec:fem}).
 
 \subsection{Nondimensionalisation}
 For Case~H, we scale length, frequency, and velocity with the cell length $L$, shear modulus $\mu$, and density $\rho$:
@@ -62,7 +72,7 @@ This gives $c_T=1$ and $c_L=\sqrt{(\lambda+2\mu)/\mu}=\sqrt{3}$ for $\lambda/\mu
 \end{table*}
 
 \subsection{Gap and steering measures}
-At each wave vector, we order the eigenfrequencies as $\barw_1(\bmk)\le\barw_2(\bmk)\le\cdots$. We distinguish gaps evaluated on one path leg, on the complete high-symmetry path, and on the full Brillouin zone:
+At each wave vector, we order the eigenfrequencies as $\barw_1(\bmk)\le\barw_2(\bmk)\le\cdots$ from the full folded spectrum. We distinguish gaps evaluated on one path leg, on the complete high-symmetry path, and on the full Brillouin zone:
 \begin{enumerate}[label=(\alph*)]
   \item \textbf{Leg gap:} for bands $n$ and $n+1$, $\Delta[\mathrm{leg}]=\min_{\bmk\in\mathrm{leg}}\barw_{n+1}(\bmk)-\max_{\bmk\in\mathrm{leg}}\barw_n(\bmk)$. Here $\Delta_{GX}$ denotes the $\Gamma$--$X$ leg.
   \item \textbf{Path gap:}
@@ -85,10 +95,10 @@ A positive leg gap applies to that leg only. In homogeneous Case~H it reflects r
 
 We measure the orientation sensitivity of a directional gap by
 \begin{equation}
-S_\theta=\frac{\max_\theta\left|\frac{\partial\Delta}{\partial\theta}\right|}{\max_\theta\Delta}\quad[\mathrm{rad}^{-1}].
+S_\theta=\frac{\max_\theta\left|\partial\Delta/\partial\theta\right|}{\max_\theta\Delta}\quad[\mathrm{rad}^{-1}],
 \label{eq:S_theta_def}
 \end{equation}
-{\sloppy  We evaluate the angular derivative on the sampled $15^\circ$ orientation grid $\theta\in\{0^\circ,15^\circ,\ldots,90^\circ\}$, with a central difference at interior points and a one-sided difference at the $\theta=0^\circ$ and $90^\circ$ endpoints.\par}.
+defined only when $\max_\theta\Delta>0$. When all signed gap values are non-positive, or when the maximum is zero or negative, the ratio is not defined as a conventional positive sensitivity and is not reported. The angular derivative is evaluated on the sampled $15^\circ$ orientation grid $\theta\in\{0^\circ,15^\circ,\ldots,90^\circ\}$, with a central difference at interior points and a one-sided difference at the endpoints. A sampled finite-difference estimate is not a continuous derivative maximum.
 
 The group velocity and its angular deviation from the wave vector are
 \begin{equation}
@@ -97,5 +107,6 @@ The group velocity and its angular deviation from the wave vector are
 \end{equation}
 \begin{equation}
 \delta=\angle\bmv_g-\angle\bmk.
-\label{eq:steering_angle}
+\label{eq:steering_angle_sec3}
 \end{equation}
+This is the same steering-angle definition as Eq.~\eqref{eq:steering_angle} of Section~\ref{sec:continuum}; it is restated here for local reference.
