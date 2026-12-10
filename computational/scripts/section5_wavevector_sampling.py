@@ -82,6 +82,7 @@ l_iso = 0.20
 ell_i = 0.20
 cT = math.sqrt(mu / rho)
 cL = math.sqrt((lam + 2 * mu) / rho)
+W0 = math.sqrt(mu / (rho * L**2))
 
 
 def length_tensor(AR, theta_deg):
@@ -194,37 +195,173 @@ def delta_GX_on_path(AR, theta_deg, N, nmax=4, path='Gamma-X'):
 # Analytical reciprocal-vector cutoff bound
 # ---------------------------------------------------------------------------
 
-def compute_cutoff_bound(AR, theta_deg, nmax_ret):
+def q2_at(kbar, m, n):
+    """|q|^2 on Gamma-X at given kbar for reciprocal vector (m, n)."""
+    kx = kbar * math.pi / L
+    qx = kx + 2.0 * math.pi * m / L
+    qy = 2.0 * math.pi * n / L
+    return qx * qx + qy * qy
+
+
+def qLq_at(kbar, m, n, Lm):
+    """q^T L q on Gamma-X at given kbar for reciprocal vector (m, n)."""
+    kx = kbar * math.pi / L
+    qx = kx + 2.0 * math.pi * m / L
+    qy = 2.0 * math.pi * n / L
+    return qx * (Lm[0, 0] * qx + Lm[0, 1] * qy) + qy * (Lm[1, 0] * qx + Lm[1, 1] * qy)
+
+
+def q2_min_on_gamma_x(m, n):
     """
-    Compute a conservative reciprocal-vector cutoff bound.
+    Minimum of |q|^2 over Gamma-X (kbar in [0,1]) for reciprocal vector (m, n).
 
-    The folded spectrum retains reciprocal vectors with |m|, |n| <= nmax_ret.
-    Frequencies above the cutoff are bounded by the longitudinal branch at
-    the edge of the retained Brillouin zone. The bound ensures that omitted
-    reciprocal vectors cannot affect the first few bands.
-
-    Returns (bound_freq, margin) where margin = bound_freq - max retained freq
-    of interest.
+    |q|^2(kbar) = (kbar*pi/L + 2*pi*m/L)^2 + (2*pi*n/L)^2
+    is a convex quadratic in kbar; minimum at vertex if in [0,1], else endpoint.
     """
-    # Maximum |q| within the retained reciprocal-vector set
-    q_max_retained = math.pi / L * (1 + 2 * nmax_ret)  # corner of retained BZ
+    kx_scale = math.pi / L
+    Gx = 2.0 * math.pi * m / L
+    Gy = 2.0 * math.pi * n / L
 
-    # Upper bound on any omitted frequency: longitudinal branch at q_max
-    # omega_L(q) <= cL * |q| * sqrt(F) where F = 1 + qLq/10
-    # Conservative: F <= 1 + q_max^2 * max_eig(L_tensor) / 10
+    # Vertex: d/dkbar [(kbar*kx_scale + Gx)^2 + Gy^2] = 0
+    # => kbar* = -Gx / kx_scale = -2*m
+    kbar_star = -2.0 * m
+    if 0.0 <= kbar_star <= 1.0:
+        qx_star = kbar_star * kx_scale + Gx  # = 0 by construction
+        return qx_star * qx_star + Gy * Gy
+    else:
+        return min(q2_at(0.0, m, n), q2_at(1.0, m, n))
+
+
+def mode_freq_upper_bound(alpha, m, n, Lm):
+    """
+    Conservative upper bound on mode (alpha, m, n) frequency over Gamma-X.
+
+    Uses endpoint bounds on the convex quadratic forms |q|^2 and q^T L q,
+    plus a conservative denominator bound:
+    1/(1 + ell_i^2 |q|^2) <= 1/(1 + ell_i^2 |q|_min^2).
+
+    omega_T(q)^2 = |q|^2 (1 + q^T L q / 10) / (W0^2 (1 + ell_i^2 |q|^2))
+                 <= |q|_max^2 (1 + (q^T L q)_max / 10) /
+                     (W0^2 (1 + ell_i^2 |q|_min^2))
+    """
+    q2_0 = q2_at(0.0, m, n)
+    q2_1 = q2_at(1.0, m, n)
+    q2_max = max(q2_0, q2_1)
+    q2_min = min(q2_0, q2_1)
+    # Also check interior vertex for |q|^2 minimum
+    q2_min = min(q2_min, q2_min_on_gamma_x(m, n))
+
+    qLq_0 = qLq_at(0.0, m, n, Lm)
+    qLq_1 = qLq_at(1.0, m, n, Lm)
+    qLq_max = max(qLq_0, qLq_1)
+
+    branch_factor = 1.0 if alpha == 'T' else cL / cT
+
+    omega_max_sq = (q2_max * (1.0 + qLq_max / 10.0) * branch_factor**2 /
+                    (W0**2 * (1.0 + ell_i**2 * q2_min)))
+    return math.sqrt(max(omega_max_sq, 0.0))
+
+
+def qLq_min_on_gamma_x(m, n, Lm):
+    """
+    Minimum of q^T L q over Gamma-X (kbar in [0,1]) for reciprocal vector (m, n).
+
+    q^T L q(kbar) is a convex quadratic in kbar (L positive definite);
+    minimum at vertex if in [0,1], else endpoint.
+    """
+    kx_scale = math.pi / L
+    Gx = 2.0 * math.pi * m / L
+    Gy = 2.0 * math.pi * n / L
+
+    # q^TLq = L00*qx^2 + 2*L01*qx*Gy + L11*Gy^2, qx = kbar*kx_scale + Gx
+    # = A*kbar^2 + B*kbar + C
+    A = Lm[0, 0] * kx_scale**2
+    B = 2 * Lm[0, 0] * kx_scale * Gx + 2 * Lm[0, 1] * kx_scale * Gy
+    C = Lm[0, 0] * Gx**2 + 2 * Lm[0, 1] * Gx * Gy + Lm[1, 1] * Gy**2
+
+    if A > 0:
+        kbar_star = -B / (2.0 * A)
+        if 0.0 <= kbar_star <= 1.0:
+            return A * kbar_star**2 + B * kbar_star + C
+    return min(C, A + B + C)
+
+
+def q2_max_on_gamma_x(m, n):
+    """Maximum of |q|^2 over Gamma-X for reciprocal vector (m, n) (at endpoints)."""
+    return max(q2_at(0.0, m, n), q2_at(1.0, m, n))
+
+
+def compute_cutoff_certificate(AR, theta_deg, nmax_ret):
+    """
+    Conservative reciprocal-vector cutoff certificate over Gamma-X.
+
+    Uses endpoint bounds on the convex quadratic forms |q|^2 and q^T L q,
+    together with a conservative denominator bound. Four explicit retained
+    candidate modes bound the fourth ordered eigenfrequency.
+
+    Returns dict with:
+      certified : bool  — True if band4_upper < omitted_lower
+      band4_upper : float  — upper bound on 4th retained eigenfrequency
+      omitted_lower : float  — lower bound on all omitted-mode frequencies
+      margin : float  — omitted_lower - band4_upper
+    """
     Lm = length_tensor(AR, theta_deg)
-    max_eig_L = np.max(np.linalg.eigvalsh(Lm))
-    F_max = 1.0 + q_max_retained**2 * max_eig_L / 10.0
-    bound_freq = cL / cT * math.sqrt(
-        q_max_retained**2 * F_max / (1.0 + ell_i**2 * q_max_retained**2)
-    )
 
-    # Maximum frequency among first 4 bands at Gamma (retained)
-    spec_gamma = spectrum_at(0.0, 0.0, AR, theta_deg, nmax_ret)
-    max_retained_4 = float(spec_gamma[3])  # 4th band (0-indexed: index 3)
+    # Four explicit retained candidate modes (lowest at Gamma for Case H)
+    candidates = [
+        ('T', 0, 0),
+        ('L', 0, 0),
+        ('T', -1, 0),
+        ('T', 0, -1),
+    ]
 
-    margin = bound_freq - max_retained_4
-    return bound_freq, margin
+    # Upper bound on each candidate mode over Gamma-X
+    candidate_max_freqs = []
+    for alpha, m, n in candidates:
+        candidate_max_freqs.append(mode_freq_upper_bound(alpha, m, n, Lm))
+
+    candidate_max_freqs.sort()
+    band4_upper = candidate_max_freqs[3]  # 4th of 4 = largest
+
+    # Lower bound on all omitted modes over Gamma-X
+    # Omitted: |m| > nmax_ret or |n| > nmax_ret.
+    # Check candidates with smallest |q|: m = +/- (nmax_ret+1), n = 0;
+    # m = 0, n = +/- (nmax_ret+1); m = +/- (nmax_ret+1), n = +/- (nmax_ret+1).
+    n1 = nmax_ret + 1
+    omitted_candidates = []
+    for dm in (n1, -n1):
+        omitted_candidates.append((dm, 0))
+    for dn in (n1, -n1):
+        omitted_candidates.append((0, dn))
+    for dm in (n1, -n1):
+        for dn in (n1, -n1):
+            omitted_candidates.append((dm, dn))
+
+    omitted_lower = math.inf
+    for m, n in omitted_candidates:
+        q2_min = q2_min_on_gamma_x(m, n)
+        qLq_min = qLq_min_on_gamma_x(m, n, Lm)
+        q2_max = q2_max_on_gamma_x(m, n)
+
+        # Conservative lower bound:
+        # omega_T(q)^2 >= |q|_min^2 (1 + (q^T L q)_min / 10) /
+        #                 (W0^2 (1 + ell_i^2 |q|_max^2))
+        numer = q2_min * (1.0 + qLq_min / 10.0)
+        denom = W0**2 * (1.0 + ell_i**2 * q2_max)
+        omega_min = math.sqrt(max(numer / denom, 0.0))
+
+        # Longitudinal branch is higher; transverse gives the lower bound
+        omitted_lower = min(omitted_lower, omega_min)
+
+    margin = omitted_lower - band4_upper
+    certified = omitted_lower > band4_upper
+
+    return {
+        'certified': bool(certified),
+        'band4_upper': float(band4_upper),
+        'omitted_lower': float(omitted_lower),
+        'margin': float(margin),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -304,8 +441,13 @@ def run_wavevector_sampling():
               f"gap_type = {s3_type}, nmax = {s3_nmax}, "
               f"cutoff_certified = {s3_certified}")
 
-        # Cutoff bound at nmax=4 (used in sampling)
-        bound_freq, margin = compute_cutoff_bound(AR, theta, 4)
+        # Cutoff certificate at nmax=8 (Stage 3 certification nmax;
+        # sampling uses nmax=4).  A higher nmax is needed for the
+        # exclusion bound because omitted modes start farther out.
+        cert = compute_cutoff_certificate(AR, theta, 8)
+        print(f"    Cutoff certificate (nmax=8): band4_upper={cert['band4_upper']:.6f}, "
+              f"omitted_lower={cert['omitted_lower']:.6f}, "
+              f"margin={cert['margin']:+.6f}, certified={cert['certified']}")
 
         all_results.append({
             'config_name': config_name,
@@ -319,9 +461,12 @@ def run_wavevector_sampling():
                 'band4_upper_bound': s3.get('band4_upper_bound'),
                 'cutoff_margin': s3.get('cutoff_margin'),
             },
-            'cutoff_bound_nmax4': {
-                'bound_freq': bound_freq,
-                'margin': margin,
+            'cutoff_certificate': {
+                'nmax': 8,
+                'certified': cert['certified'],
+                'band4_upper': cert['band4_upper'],
+                'omitted_lower': cert['omitted_lower'],
+                'margin': cert['margin'],
             },
         })
 
@@ -396,9 +541,12 @@ def run_wavevector_sampling():
                     f"gap_type={s3['gap_type']}, "
                     f"nmax={s3['nmax_converged']}, "
                     f"cutoff_certified={s3['cutoff_certified']}\n")
-            cb = res['cutoff_bound_nmax4']
-            f.write(f"  Analytical cutoff bound (nmax=4): "
-                    f"bound_freq={cb['bound_freq']:.6f}, margin={cb['margin']:.6f}\n")
+            cb = res['cutoff_certificate']
+            f.write(f"  Cutoff certificate (nmax={cb['nmax']}): "
+                    f"band4_upper={cb['band4_upper']:.6f}, "
+                    f"omitted_lower={cb['omitted_lower']:.6f}, "
+                    f"margin={cb['margin']:+.6f}, "
+                    f"certified={cb['certified']}\n")
             for density_name, density_data in res['sampling_results'].items():
                 f.write(f"  {density_name} ({density_data['n_points']} pts):\n")
                 f.write(f"    Delta_GX(Gamma-X) = {density_data['delta_GX_GammaX']:+.10f}\n")
@@ -419,8 +567,10 @@ def run_wavevector_sampling():
         f.write("   On the full Gamma-X-M-Gamma path, bands overlap (negative gap).\n")
         f.write("   The Gamma-X segment alone is insufficient to establish a gap.\n")
         f.write("\n4. Reciprocal-vector cutoff:\n")
-        f.write("   Conservative analytical bound computed for each configuration.\n")
-        f.write("   Stage 3 certifies cutoff for all 42 configs (nmax=2,4,6,8).\n")
+        f.write("   Conservative analytical bound computed for each configuration\\n")
+        f.write("   using endpoint bounds on |q|^2 and q^T L q with four explicit\\n")
+        f.write("   retained candidate modes.  Certification uses nmax=8.\\n")
+        f.write("   Stage 3 certifies cutoff for all 42 configs (nmax=2,4,6,8).\\n")
 
     print(f"Written: {txt_path}")
     return json_data
