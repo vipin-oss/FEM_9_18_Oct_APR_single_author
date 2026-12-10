@@ -15,7 +15,7 @@ where $a \in \{1, 2, 3, 4\}$ indexes the four element vertices, and $p \in \{1, 
 \bm{d}_{i, a}^e = \begin{bmatrix} u_i & \frac{\partial u_i}{\partial x} & \frac{\partial u_i}{\partial y} & \frac{\partial^2 u_i}{\partial x \partial y} \end{bmatrix}^\mathsf{T}_{\text{at node } a}.
 \label{eq:nodal_dof_vector}
 \end{equation}
-Each vertex has four degrees of freedom for each displacement component, giving 32 per element. Figure~\ref{fig:bfs_dof} shows their Bloch-phase mapping. All reported band structures and design maps use a uniform mesh of $n \times n = 16 \times 16$ BFS elements per unit cell. This gives $h=L/n=0.0625$ and $8n^2=2048$ independent degrees of freedom per cell. Here $8n^2$ is the count after Bloch reduction. The Case-C mesh data instead use the assembled count $8(N+1)^2$ before reduction.
+Each vertex has four degrees of freedom for each displacement component, giving 32 per element. Figure~\ref{fig:bfs_dof} shows their Bloch-phase mapping. All reported band structures and design maps use a uniform mesh of $n \times n = 16 \times 16$ BFS elements per unit cell. This gives $h=L/n=0.0625$. The full assembled system has $8(N+1)^2=2312$ degrees of freedom; after Bloch reduction there are $8N^2=2048$ independent degrees of freedom per cell. The Case-C mesh data instead use the assembled count $8(N+1)^2$ before reduction.
 
 \begin{figure*}[htbp]
 \centering
@@ -48,7 +48,8 @@ The anisotropic gradient stiffness matrix is:
 \bmK^g(\theta, \mathrm{AR}) = \frac{1}{10} \sum_{k=1}^2 \sum_{l=1}^2 L_{kl}(\theta) \int_{\Omega_e} (\bmB^g_k)^\mathsf{T} \bmC \bmB^g_l \,\dif\Omega.
 \label{eq:Kg_int}
 \end{equation}
-In a homogeneous element, the stiffness and mass integrands have degree at most six in each coordinate. Four Gauss--Legendre points integrate polynomials up to degree seven exactly. A $4\times4$ rule is therefore enough. This avoids quadrature error for homogeneous elements. The unconstrained stiffness still has its expected rigid-body null modes. For elements intersected by the inclusion, we use sub-cell Gauss sampling with an $O(h)$ geometric approximation.
+For rotated anisotropic length tensors, both off-diagonal contributions $L_{12}$ and $L_{21}$ are retained in the double sum. Omitting either term would break rotational covariance and violate the approved constitutive model.
+In a homogeneous element, the stiffness and mass integrands have degree at most six in each coordinate. Four Gauss--Legendre points integrate polynomials up to degree seven exactly. A $4\times4$ rule is therefore enough. This avoids quadrature error for homogeneous elements. The unconstrained stiffness still has its expected rigid-body null modes. These are distinct from the two translational zero modes of the periodic cell at the Gamma point under Bloch boundary conditions. For elements intersected by the inclusion, subcell integration is required. The specific subcell algorithm and its convergence properties are documented in the computational record (review/stage04/); no $O(h)$ convergence rate is claimed without supporting evidence.
 
 \subsubsection{Mass and micro-inertia matrices}
 The kinetic energy gives the classical and micro-inertia mass contributions:
@@ -64,7 +65,7 @@ with:
 \end{split}
 \label{eq:Mg_int}
 \end{equation}
-Both $\bmM_0$ and $\bmM^g$ are symmetric and positive semi-definite. Their sum $\bmM^e$ is strictly positive definite for any $\rho > 0$.
+$\bmM_0$ is symmetric and positive definite for $\rho > 0$. $\bmM^g$ is symmetric and positive semidefinite. Their sum $\bmM^e = \bmM_0 + \ell_{\mathrm{i}}^2\bmM^g$ is strictly positive definite for any $\rho > 0$.
 
 \subsection{Bloch reduction and eigenproblem}
 To impose the Bloch conditions on $\partial\Omega_{\mathrm{cell}}$, we split the global degrees of freedom $\bm{d}$ into interior ($I$), master-boundary ($M$) and slave-boundary ($S$) sets:
@@ -77,7 +78,7 @@ The Bloch transformation links the slave DOFs on the top and right boundaries to
 \bm{d}_S = \bmT_{SM}(\bmk) \bm{d}_M,
 \label{eq:slave_master_rel}
 \end{equation}
-Here $\bmT_{SM}(\bmk)$ is a diagonal complex phase matrix. Its entries are $e^{\iu k_x L}$, $e^{\iu k_y L}$ or $e^{\iu (k_x + k_y)L}$ for each periodic node pair. The phase multiplier for both degrees of freedom of displacement and derivative are identical.
+Here $\bmT_{SM}(\bmk)$ is the phase subblock of the Bloch transformation: a diagonal matrix with unit-modulus entries $e^{\iu k_x L}$, $e^{\iu k_y L}$ or $e^{\iu (k_x + k_y)L}$ for each periodic node pair. The full transformation $\bmT(\bmk)$ is rectangular with full column rank; it is not unitary. Only the phase subblock $\bmT_{SM}$ is diagonal unitary. The phase multiplier for all eight degrees of freedom (displacement and derivatives) at a slave node is identical.
 
 For the continuous weak form, the natural boundary works on both opposite faces of the cells cancel out. The effective traction $p_i^{\mathrm{dyn}}$ carries the Bloch phase and it also has a sign change when the outward normal changes. It has a test trace with the conjugate phase. The double traction $R_i=n_jn_k\tau_{ijk}$ also carries the Bloch phase, and their sign does not change when the normal changes. It has a work-conjugate normal derivative that takes on the opposite sign of the original derivative. These signs and phases cancel each other out. Line and corner terms go in pairs with the same translations. At the corner, the product phase $e^{\iu(k_x+k_y)L}$ appears. A Bloch paired face does not have a separate free boundary condition.
 We collect these relations in the master--slave transformation matrix $\bmT(\bmk)$:
