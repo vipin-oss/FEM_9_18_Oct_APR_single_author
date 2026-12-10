@@ -1,20 +1,16 @@
-
 \section{Conclusions}
 \label{sec:conclusions}
 
 The two-dimensional Mindlin Form-II Bloch-wave analysis leads to the following main findings:
 
 \begin{itemize}
-    \item The conforming Bogner--Fox--Schmit element applies the same Bloch phase to displacement and derivative degrees of freedom. Analytical limiting cases and numerical checks support the implementation.
-
-    \item In homogeneous Case~H, the dispersion branches change with the orientation and aspect ratio of the characteristic-length tensor. Directional reduced-zone separations are observed, but no complete band gap is found.
-
-    \item The directional separation is not monotonic with the aspect ratio at a fixed ellipse area. The largest sampled value is $\Delta_{GX}=0.0677$ at $\theta=0^\circ$ and $\mathrm{AR}=7$.
-
-    \item When changing the orientation of the characteristic-length tensor, the direction of the acoustic energy flow changes. The group-velocity deviation is at most about $2.78^\circ$ and changes only slightly with the various orientations sampled.
-
-    \item For the periodic epoxy--YBCO composite, the computed meshes all show a gap between Bands~3 and~4. Convergence has not been proved, however, the gap width is shrinking with mesh refinement.
-    \item For high wavenumbers, the transverse-branch phase speed is capped by gradient micro-inertia at normalised speed of $0.3162$. If there is no gradient micro-inertia, the phase speed increases indefinitely.
+    \item The homogeneous model admits an exact analytical dispersion relation for transverse and longitudinal waves. The conforming Bogner--Fox--Schmit element applies the same Bloch phase to displacement and derivative degrees of freedom and is benchmarked against the homogeneous analytical solution.
+    \item The homogeneous length-tensor anisotropy modifies dispersion and group-velocity direction. Directional reduced-zone separations are observed, but no complete band gap is found under the adopted model.
+    \item The directional separation is not monotonic with the aspect ratio at a fixed ellipse area. The historical maximum sampled value of $\Delta_{GX}=0.0677$ at $\theta=0^\circ$ and $\mathrm{AR}=7$ is sampling-dependent, not a converged physical gap. Continuous Gamma--X analysis found 41 touching configurations and one overlapping configuration among the 42 investigated designs.
+    \item Rotation of the characteristic-length tensor changes the direction of acoustic energy flow. The continuous steering maximum for AR=10 is approximately $2.7940^\circ$, while the $5^\circ$-sampled maximum is approximately $2.7846^\circ$.
+    \item For the periodic epoxy--YBCO composite, the reconstructed results show a positive sampled Bands~3--4 separation that narrows with mesh refinement. Its converged width and complete-zone status have not been established. Inclusion-phase anisotropy modifies the local X-point frequency separation; this is not described as complete band-gap optimisation.
+    \item Gradient micro-inertia produces a finite high-wavenumber phase-velocity asymptote when $b>0$. The normalised value $0.3162278$ applies to the isotropic reference parameters. Without gradient micro-inertia, the phase speed increases without bound.
 \end{itemize}
 
-The results presented herein are for direction dependent elastic wave transport and steering in strain gradient solids. The homogeneous model treats the effect of the orientation of the tensor but does not incorporate periodic material contrast. The composite model separately examines band-gap formation due to periodic heterogeneity. Further mesh-convergence studies and material-specific calibration are required before quantitative predictions of the composite band gap can be made.
+The results presented herein are for direction-dependent elastic wave transport and steering in strain-gradient solids. The homogeneous model treats the effect of the orientation of the tensor but does not incorporate periodic material contrast. The composite model separately examines band separation due to periodic heterogeneity. Further mesh-convergence studies and material-specific calibration are required before quantitative predictions of the composite band separation can be made.
+
