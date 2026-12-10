@@ -561,6 +561,46 @@ def point_in_circle(x, y, cx, cy, r):
     return (x - cx) ** 2 + (y - cy) ** 2 <= r ** 2 + 1e-15
 
 
+def circle_rectangle_relationship(cx, cy, r, xmin, ymin, xmax, ymax):
+    """
+    Classify the relationship between a circle and an axis-aligned rectangle.
+
+    Uses exact min/max squared distances from the circle centre to the
+    rectangle.  This correctly handles cases where the circle intersects
+    the rectangle even though the rectangle centre and all four corners
+    are outside the circle.
+
+    Parameters:
+        cx, cy : circle centre
+        r      : circle radius
+        xmin, ymin, xmax, ymax : rectangle bounds
+
+    Returns:
+        'outside' : rectangle entirely outside circle
+                    (min squared distance from centre to rectangle >= r^2)
+        'inside'  : rectangle entirely inside circle
+                    (max squared distance from centre to any corner <= r^2)
+        'cut'     : circle intersects rectangle boundary
+    """
+    r2 = r * r
+
+    # Clamp circle centre to rectangle bounds to find closest point
+    cx_clamped = min(max(cx, xmin), xmax)
+    cy_clamped = min(max(cy, ymin), ymax)
+    d2_min = (cx - cx_clamped) ** 2 + (cy - cy_clamped) ** 2
+
+    # Farthest point is always a corner
+    corners = [(xmin, ymin), (xmax, ymin), (xmax, ymax), (xmin, ymax)]
+    d2_max = max((cx - px) ** 2 + (cy - py) ** 2 for px, py in corners)
+
+    # Boundary convention: touching counts as inside/outside consistently
+    if d2_min >= r2:
+        return 'outside'
+    if d2_max <= r2:
+        return 'inside'
+    return 'cut'
+
+
 def global_dof_number(node_i, node_j, N, comp):
     """
     Global DOF number for node (node_i, node_j) on an NxN mesh.
@@ -632,26 +672,35 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
 
     for ei in range(N):
         for ej in range(N):
-            # Element center in physical coordinates
-            x_el = (ei + 0.5) * h
-            y_el = (ej + 0.5) * h
+            # Element bounds in physical coordinates
+            x0 = ei * h
+            y0 = ej * h
+            x1 = (ei + 1) * h
+            y1 = (ej + 1) * h
 
             # Determine if element is cut by inclusion
             if inclusion is not None:
-                # Check if element center is inside inclusion
-                center_inside = point_in_circle(x_el, y_el, inc_center[0], inc_center[1], inc_radius)
-                # Check if any corner is inside (element is cut)
-                corners_inside = []
-                for lv in range(4):
-                    xc = (ei + _CORNER_XI_INT[lv]) * h
-                    yc = (ej + _CORNER_ETA_INT[lv]) * h
-                    corners_inside.append(point_in_circle(xc, yc, inc_center[0], inc_center[1], inc_radius))
-
-                is_cut = not (all(corners_inside) or not any(corners_inside))
+                rel = circle_rectangle_relationship(
+                    inc_center[0], inc_center[1], inc_radius,
+                    x0, y0, x1, y1)
+                if rel == 'outside':
+                    is_cut = False
+                    use_inclusion = False
+                elif rel == 'inside':
+                    is_cut = False
+                    use_inclusion = True
+                else:
+                    is_cut = True
+                    use_inclusion = False  # subcell integration decides per point
             else:
                 is_cut = False
+                use_inclusion = False
 
-            if is_cut:
+            if use_inclusion:
+                # Element entirely inside inclusion: use inclusion material
+                Ke_el, Me_el, _, _, _, _ = element_matrices(
+                    ax, ay, C_incl, rho_incl, L_incl, ell_i_incl, n_gauss)
+            elif is_cut:
                 # Subcell integration: divide element into n_sub x n_sub subcells
                 sub_hx = h / n_sub
                 sub_hy = h / n_sub
@@ -662,6 +711,9 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
 
                 Ke_el = np.zeros((32, 32))
                 Me_el = np.zeros((32, 32))
+
+                x_el = (x0 + x1) / 2.0
+                y_el = (y0 + y1) / 2.0
 
                 for si in range(n_sub):
                     for sj in range(n_sub):
@@ -916,8 +968,36 @@ def bloch_reduce(K, M, T, use_sparse=False):
 # Generalised eigenproblem solver
 # ---------------------------------------------------------------------------
 
+# Dense fallback is only permitted for small reduced systems.  Above this
+# threshold the sparse path is mandatory; a failure is reported explicitly
+# rather than silently converting to dense.
+_DENSE_FALLBACK_MAX_NDOF = 5000
+
+
+def _sparse_shift_for_gamma(Kbar):
+    """
+    Return a scale-aware shift for eigsh shift-invert at Gamma.
+
+    Kbar at the Gamma point has two translational null modes (omega^2 = 0),
+    so the shifted matrix (Kbar - sigma*Mbar) with sigma=0 is singular and
+    the sparse LU factorization inside eigsh fails.  A small negative shift
+    moves the factorization away from the nullspace while keeping the
+    smallest eigenvalues well separated.
+
+    The shift magnitude is scaled by the largest diagonal entry of Kbar so
+    that it is negligible relative to the physical eigenvalue scale.
+    """
+    K_diag = Kbar.diagonal()
+    k_scale = float(np.max(np.abs(K_diag)))
+    if k_scale == 0.0:
+        k_scale = 1.0
+    # Small negative shift: moves sigma away from 0 without affecting
+    # recovered eigenvalues (they are computed relative to sigma).
+    return -1e-8 * k_scale
+
+
 def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False,
-                                   sigma=1e-10, neg_tol=NEG_EIG_TOL):
+                                   sigma=None, neg_tol=NEG_EIG_TOL):
     """
     Solve the generalised eigenproblem Kbar d = omega^2 Mbar d.
 
@@ -927,8 +1007,13 @@ def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False,
     Parameters:
         Kbar, Mbar : reduced stiffness and mass matrices
         n_modes    : number of lowest eigenvalues to return
-        use_sparse : if True and scipy available, use sparse eigensolver
-        sigma      : shift for shift-invert (near zero for small eigenvalues)
+        use_sparse : if True and scipy available, use sparse eigensolver.
+                     If the reduced system exceeds _DENSE_FALLBACK_MAX_NDOF
+                     and the sparse solver fails, an explicit error is raised
+                     (no unconditional dense fallback for large systems).
+        sigma      : shift for shift-invert.  If None, a scale-aware negative
+                     shift is chosen automatically at Gamma (where Kbar has
+                     null modes and sigma=0 would be singular).
         neg_tol    : scale-aware tolerance for negative eigenvalues.
                      Eigenvalues with |w2| <= neg_tol * max(1.0, w2_max)
                      are treated as roundoff-level and clipped.
@@ -938,10 +1023,9 @@ def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False,
         omega2 : (n_modes,) real eigenvalues (omega^2), sorted ascending
         omega  : (n_modes,) real frequencies, sorted ascending
         modes  : (n_reduced, n_modes) eigenvectors in reduced DOFs
-        solver_info : dict with 'solver' ('sparse' or 'dense'), 'n_modes', 'converged'
+        solver_info : dict with 'solver' ('sparse' or 'dense'), 'n_modes',
+                      'converged', 'shift' (eigsh shift used)
     """
-    use_sparse = use_sparse and HAS_SCIPY and sp.issparse(Kbar) and sp.issparse(Mbar)
-
     n = Kbar.shape[0]
     if n_modes is None:
         n_modes = n
@@ -949,49 +1033,108 @@ def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False,
     if n_modes >= n:
         n_modes = n - 1  # eigsh requires k < n
 
-    solver_info = {'solver': 'dense', 'n_modes': n_modes, 'converged': True}
+    solver_info = {'solver': 'dense', 'n_modes': n_modes,
+                   'converged': True, 'shift': None}
 
-    if use_sparse:
+    # Sparse path only when explicitly requested, scipy available,
+    # and both matrices are sparse.
+    sparse_path = (use_sparse and HAS_SCIPY
+                   and sp.issparse(Kbar) and sp.issparse(Mbar))
+
+    if sparse_path:
+        # Sparse path: attempt eigsh with shift-invert.
+        # Strategy:
+        #   1. Try sigma=0 first (works when Kbar is positive definite,
+        #      i.e. at nonzero Bloch wave vectors).
+        #   2. If sigma=0 fails (singular Kbar at Gamma due to null modes),
+        #      retry with a scale-aware negative shift.
+        K_csc = Kbar.tocsc()
+        M_csc = Mbar.tocsc()
+
+        sigma_used = None
+        sparse_ok = False
+
+        # First attempt: sigma=0 (works when Kbar is positive definite,
+        # i.e. at nonzero Bloch wave vectors).
+        # eigsh returns eigenvalues of the ORIGINAL problem (not shifted),
+        # so theta values are already omega^2.
         try:
-            # Use scipy sparse generalised eigensolver with shift-invert.
-            # eigsh(A, k, M=Mbar, sigma=0.0, which='LM') finds the smallest
-            # eigenvalues of the generalised Hermitian problem
-            #   A d = omega^2 M d
-            # using shift-invert with sigma=0 internally. The returned
-            # theta values are the eigenvalues omega^2 of the original
-            # problem (scipy returns Ritz values of the original problem).
-            # A and Mbar must be Hermitian; Mbar must be positive definite.
-            K_csc = Kbar.tocsc()
-            M_csc = Mbar.tocsc()
-
             theta, Z = spla.eigsh(
                 K_csc, k=n_modes, M=M_csc, sigma=0.0,
                 which='LM', tol=1e-10, maxiter=1000
             )
-
-            # theta are the eigenvalues omega^2 of the original problem
             omega2 = theta.real
             modes_reduced = Z
+            sparse_ok = True
+            sigma_used = 0.0
 
+        except Exception:
+            # Second attempt: scale-aware negative shift for Gamma null modes.
+            # At Gamma, Kbar has two translational null modes (omega^2 = 0),
+            # so sigma=0 makes (Kbar - 0*Mbar) singular and LU fails.
+            # A negative shift moves the factorization away from the nullspace.
+            # eigsh still returns eigenvalues of the original problem.
+            if sigma is None:
+                sigma = _sparse_shift_for_gamma(Kbar)
+            try:
+                theta, Z = spla.eigsh(
+                    K_csc, k=n_modes, M=M_csc, sigma=sigma,
+                    which='LM', tol=1e-10, maxiter=1000
+                )
+                omega2 = theta.real
+                modes_reduced = Z
+                sparse_ok = True
+                sigma_used = sigma
+            except Exception as e2:
+                sparse_ok = False
+                sparse_error = e2
+
+        if sparse_ok:
             solver_info['solver'] = 'sparse'
             solver_info['converged'] = True
+            solver_info['shift'] = sigma_used
+        else:
+            # Sparse solver failed.  Dense fallback only for small systems;
+            # for large systems, report explicit failure.
+            if n <= _DENSE_FALLBACK_MAX_NDOF:
+                K_dense = Kbar.toarray() if sp.issparse(Kbar) else np.array(Kbar, dtype=complex)
+                M_dense = Mbar.toarray() if sp.issparse(Mbar) else np.array(Mbar, dtype=complex)
+                omega2, Z = scipy_eigh(K_dense, M_dense)
+                modes_reduced = Z
+                solver_info['solver'] = 'dense (fallback)'
+                solver_info['converged'] = True
+                solver_info['shift'] = None
+                solver_info['fallback_reason'] = str(sparse_error)
+            else:
+                raise RuntimeError(
+                    f"Sparse eigensolver failed on system of size {n} "
+                    f"(exceeds dense-fallback threshold {_DENSE_FALLBACK_MAX_NDOF}). "
+                    f"Underlying error: {sparse_error}. "
+                    f"Reduce mesh size or increase _DENSE_FALLBACK_MAX_NDOF."
+                ) from sparse_error
 
-        except Exception as e:
-            # Fallback to dense solver
-            K_dense = Kbar.toarray() if sp.issparse(Kbar) else np.array(Kbar, dtype=complex)
-            M_dense = Mbar.toarray() if sp.issparse(Mbar) else np.array(Mbar, dtype=complex)
-            omega2, Z = scipy_eigh(K_dense, M_dense)
-            modes_reduced = Z
-            solver_info['solver'] = 'dense (fallback)'
-            solver_info['converged'] = True
     else:
-        # Dense generalized eigensolver via scipy
+        # Dense path: used when use_sparse=False, or when matrices are
+        # not sparse, or when sparse path is not applicable.  Permitted
+        # for any system size when sparse was not explicitly requested;
+        # when sparse was explicitly requested but matrices are dense,
+        # this is the dense fallback (allowed below threshold only).
+        if use_sparse and n > _DENSE_FALLBACK_MAX_NDOF:
+            raise RuntimeError(
+                f"Sparse eigensolver requested but matrices are dense "
+                f"and system size n={n} exceeds dense-fallback threshold "
+                f"{_DENSE_FALLBACK_MAX_NDOF}. "
+                f"Provide sparse matrices or reduce mesh size."
+            )
         K_dense = np.array(Kbar, dtype=complex) if not np.iscomplexobj(Kbar) else Kbar
         M_dense = np.array(Mbar, dtype=complex) if not np.iscomplexobj(Mbar) else Mbar
         omega2, Z = scipy_eigh(K_dense, M_dense)
         modes_reduced = Z
+        solver_info['solver'] = 'dense'
+        solver_info['converged'] = True
+        solver_info['shift'] = None
 
-    # Sort and clip
+    # Sort and return exactly n_modes (no silent truncation of full spectrum)
     idx = np.argsort(omega2)
     omega2 = omega2[idx][:n_modes]
     modes_reduced = modes_reduced[:, idx][:, :n_modes]
@@ -1047,7 +1190,9 @@ def mass_weighted_mac(d1, d2, M_full):
 def compute_inclusion_area_from_quadrature(N, L, inclusion, n_sub=4, n_gauss=4):
     """
     Calculate the inclusion area directly from the material-labelled quadrature
-    points and weights used by the assembly.
+    points and weights used by the assembly.  Uses the same
+    circle_rectangle_relationship classification as assemble_global so the
+    area calculation and the FEM assembly are consistent.
 
     Parameters:
         N, L          : mesh size and cell length
@@ -1076,25 +1221,29 @@ def compute_inclusion_area_from_quadrature(N, L, inclusion, n_sub=4, n_gauss=4):
 
     for ei in range(N):
         for ej in range(N):
-            x_el = (ei + 0.5) * h
-            y_el = (ej + 0.5) * h
+            # Element bounds in physical coordinates
+            x0 = ei * h
+            y0 = ej * h
+            x1 = (ei + 1) * h
+            y1 = (ej + 1) * h
 
-            # Check if element is cut by inclusion
-            center_inside = point_in_circle(x_el, y_el, inc_center[0], inc_center[1], inc_radius)
-            corners_inside = []
-            for lv in range(4):
-                xc = (ei + _CORNER_XI_INT[lv]) * h
-                yc = (ej + _CORNER_ETA_INT[lv]) * h
-                corners_inside.append(point_in_circle(xc, yc, inc_center[0], inc_center[1], inc_radius))
-            is_cut = not (all(corners_inside) or not any(corners_inside))
+            # Classify element using the same robust test as assemble_global
+            rel = circle_rectangle_relationship(
+                inc_center[0], inc_center[1], inc_radius,
+                x0, y0, x1, y1)
 
-            if not is_cut:
-                # If element is entirely inside inclusion, add its full area
-                if center_inside:
-                    area_num += h * h
+            if rel == 'outside':
+                continue
+            elif rel == 'inside':
+                # Element entirely inside inclusion: add full element area
+                area_num += h * h
                 continue
 
-            # Cut element: integrate over subcells
+            # Cut element: integrate over subcells using subcell-center material
+            # classification (same as FEM assembly)
+            x_el = (x0 + x1) / 2.0
+            y_el = (y0 + y1) / 2.0
+
             for si in range(n_sub):
                 for sj in range(n_sub):
                     for gi in range(n_gauss):

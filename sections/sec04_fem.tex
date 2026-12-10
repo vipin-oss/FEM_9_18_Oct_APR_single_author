@@ -33,7 +33,7 @@ The engineering strain vector $\bm\varepsilon = [\varepsilon_{11}, \varepsilon_{
 \end{split}
 \label{eq:strain_matrices}
 \end{equation}
-The vector displacement interpolation matrix $\bmN(\mathbf{x})$ maps the 32 element DOFs to the displacement vector $[u_1, u_2]^{\mathsf{T}}$ at any point $\mathbf{x} \in \Omega_e$:
+The vector displacement interpolation matrix $\bmN(\mathbf{x})$ maps the 32 element DOFs to the displacement vector $[u_1, u_2]^{\mathsf{T}}$ at any point $\mathbf{x} \in \Omega_e$. Each entry of $\bmN$ is dimensionless; it contains the tensor-product cubic Hermite shape functions and their first derivatives with respect to the local element coordinates, scaled so that derivatives carry the correct inverse-length dimension when acting on derivative DOFs:
 \begin{equation}
 \begin{bmatrix} u_1(\mathbf{x}) \\ u_2(\mathbf{x}) \end{bmatrix} = \bmN(\mathbf{x}) \bm{d}^e,
 \label{eq:N_interp}
@@ -57,7 +57,7 @@ The anisotropic gradient stiffness matrix is:
 \end{equation}
 For rotated anisotropic length tensors, both off-diagonal contributions $L_{12}$ and $L_{21}$ are retained in the double sum. Omitting either term would break rotational covariance and violate the approved constitutive model. For heterogeneous elements, the length tensor $L_{kl}(\mathbf{x})$ and the constitutive matrix $\bmC(\mathbf{x})$ are phase-dependent and are evaluated inside the integral at each integration point.
 
-In a homogeneous element, the stiffness and mass integrands have degree at most six in each coordinate. Four Gauss--Legendre points integrate polynomials up to degree seven exactly. A $4\times4$ rule is therefore enough. This avoids quadrature error for homogeneous elements. The unconstrained stiffness still has its expected rigid-body null modes. These are distinct from the two translational zero modes of the periodic cell at the Gamma point under Bloch boundary conditions. For elements intersected by the inclusion, subcell integration is used: the element is divided into $n_{\mathrm{sub}}\times n_{\mathrm{sub}}$ subcells, each subcell is classified as matrix or inclusion material based on whether its center lies inside the inclusion circle, and Gauss--Legendre quadrature is applied within each subcell using the corresponding material properties. The element matrix is the sum of all subcell contributions. No universal $O(h)$ convergence rate is claimed for cut elements without supporting evidence; the subcell refinement study is documented in the computational record (review/stage04/).
+In a homogeneous element, the stiffness and mass integrands have degree at most six in each coordinate. Four Gauss--Legendre points integrate polynomials up to degree seven exactly. A $4\times4$ rule is therefore enough. This avoids quadrature error for homogeneous elements. The unconstrained stiffness still has its expected rigid-body null modes. These are distinct from the two translational zero modes of the periodic cell at the Gamma point under Bloch boundary conditions. For elements intersected by the inclusion, subcell integration is used: the element is divided into $n_{\mathrm{sub}}\times n_{\mathrm{sub}}$ subcells, each subcell is classified as matrix or inclusion material based on whether its center lies inside the inclusion circle, and Gauss--Legendre quadrature is applied within each subcell using the corresponding material properties. The element matrix is the sum of all subcell contributions. No universal $O(h)$ convergence rate is claimed for cut elements without supporting evidence; the subcell refinement study is documented in the computational record.
 
 \subsubsection{Mass and micro-inertia matrices}
 The kinetic energy gives the classical and micro-inertia mass contributions:
@@ -86,7 +86,7 @@ The Bloch transformation links the slave DOFs on the top and right boundaries to
 \bm{d}_S = \bmT_{SM}(\bmk) \bm{d}_M,
 \label{eq:slave_master_rel}
 \end{equation}
-Here $\bmT_{SM}(\bmk)$ is the phase subblock of the Bloch transformation: a rectangular matrix with exactly one nonzero entry of unit modulus per row, mapping each slave DOF to its corresponding master DOF with phase factor $e^{\iu k_x L}$, $e^{\iu k_y L}$ or $e^{\iu (k_x + k_y)L}$. The full transformation $\bmT(\bmk)$ is rectangular with full column rank; it is not unitary. The phase multiplier for all eight degrees of freedom (displacement and derivatives) at a slave node is identical.
+Here $\bmT_{SM}(\bmk)$ is the phase subblock of the Bloch transformation: a rectangular matrix with exactly one nonzero entry of unit modulus per row, mapping each slave DOF to its corresponding master DOF with phase factor $e^{\iu k_x L}$, $e^{\iu k_y L}$ or $e^{\iu (k_x + k_y)L}$. Because of these complex phase factors, the reduced matrices $\bar{\bmK}(\bmk)$ and $\bar{\bmM}(\bmk)$ are complex Hermitian; the Bloch DOFs themselves are complex-valued. The full transformation $\bmT(\bmk)$ is rectangular with full column rank; it is not unitary. The phase multiplier for all eight degrees of freedom (displacement and derivatives) at a slave node is identical.
 
 For the continuous weak form, the natural boundary works on both opposite faces of the cells cancel out. The effective traction $p_i^{\mathrm{dyn}}$ carries the Bloch phase and it also has a sign change when the outward normal changes. It has a test trace with the conjugate phase. The double traction $R_i=n_jn_k\tau_{ijk}$ also carries the Bloch phase, and their sign does not change when the normal changes. It has a work-conjugate normal derivative that takes on the opposite sign of the original derivative. These signs and phases cancel each other out. Line and corner terms go in pairs with the same translations. At the corner, the product phase $e^{\iu(k_x+k_y)L}$ appears. A Bloch paired face does not have a separate free boundary condition.
 We collect these relations in the master--slave transformation matrix $\bmT(\bmk)$:
@@ -107,7 +107,7 @@ The reduced stiffness and mass matrices are:
 \end{equation}
 
 \subsubsection{Reduced Hermitian eigenproblem}
-We obtain the dispersion curves $\barw_n(\bmk)$ from the reduced generalised eigenvalue problem:
+We obtain the dispersion curves $\barw_n(\bmk)$ from the reduced generalised eigenvalue problem. The frequency $\omega$ is dimensional (units of rad/s); where a nondimensional frequency $\bar\omega = \omega L / c_T$ is used, it is stated explicitly in the numerical results.
 \begin{equation}
 \left[ \bar{\bmK}(\bmk) - \omega^2 \bar{\bmM}(\bmk) \right] \bar{\bm{d}} = \bm{0}.
 \label{eq:eigenproblem}
@@ -123,7 +123,7 @@ The full matrix $\bmT(\bmk)$ is rectangular with full column rank; it is not uni
 The generalised eigenvalues $\omega_n^2$ are therefore real and non-negative. Shifting $\bmk$ by a reciprocal-lattice vector $\bm{G}$ leaves every Bloch phase unchanged, so the reduced stiffness and mass matrices satisfy $\bar{\bmK}(\bmk + \bm{G}) = \bar{\bmK}(\bmk)$ and $\bar{\bmM}(\bmk + \bm{G}) = \bar{\bmM}(\bmk)$. The spectrum is periodic across reciprocal space.
 
 \subsubsection{Branch tracking}
-Modes of different spatial symmetry can cross along high-symmetry paths. The Modal Assurance Criterion (MAC) is available for post-processing mode identification between adjacent wave vectors (Eq.~\ref{eq:mac_def}); its automated use for branch tracking with adaptive step halving is deferred to the numerical results stage (Stage 5) and is not claimed to be implemented in the current solver. Band gaps are computed from the frequency-ordered eigenvalues $\barw_1(\bmk) \le \barw_2(\bmk) \le \dots \le \barw_N(\bmk)$, independently of any mode labels.
+Modes of different spatial symmetry can cross along high-symmetry paths. The Modal Assurance Criterion (MAC) is available for post-processing mode identification between adjacent wave vectors (Eq.~\ref{eq:mac_def}); its automated use for branch tracking with adaptive step halving is deferred to a future stage and is not claimed to be implemented in the current solver. Band gaps are computed from the frequency-ordered eigenvalues $\barw_1(\bmk) \le \barw_2(\bmk) \le \dots \le \barw_N(\bmk)$, independently of any mode labels.
 
 Let $\bm{d}_m(\bmk)=\bmT(\bmk)\bar{\bm{d}}_m(\bmk)$ be the full-cell eigenvector. Let $\bmM$ be the common assembled full-cell mass matrix, which includes gradient micro-inertia. The cross-wavevector MAC is
 \begin{equation}
