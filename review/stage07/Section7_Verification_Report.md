@@ -14,7 +14,7 @@
 | B1: Analytical dispersion relation verification | Complete | All equations verified numerically |
 | B2: High-wavenumber asymptote verification | Complete | sqrt(a/b) = 0.31622777 = 1/sqrt(10) |
 | B3: Numerical results verification | Complete | v_p/cT = 0.3163179 at kL/pi=200 (MI); 39.7509 (no MI) |
-| B4: Gradient stiffness vs micro-inertia competition | Complete | a=0.004 < b=0.04, saturation from above |
+| B4: Gradient stiffness vs micro-inertia competition | Complete | a=0.004 < b=0.04, phase velocity decreases toward asymptote from above |
 | B5: Figures and tables verification | Complete | Figure 13 preserved; references verified |
 
 ---
@@ -68,12 +68,12 @@ where:
 
 **Parameters:** a = 0.004, b = 0.04, so a - b = -0.036 < 0
 
-**Trend:** Phase velocity decreases toward its asymptote from above as k increases (saturation from below).
+**Trend:** Phase velocity decreases toward its asymptote from above as k increases (saturation from above).
 
 **General cases:**
 - a < b: Phase velocity decreases toward asymptote from above
 - a = b: Exact cancellation, phase velocity constant at c_T for all k
-- a > b: Phase velocity increases without bound
+- a > b > 0: Phase velocity increases toward its finite asymptote from below
 
 **Anisotropy:** l_eff = khat·L·khat depends on propagation direction, so the asymptote c_T * l_eff/(sqrt(10) * ell_i) is direction-dependent for anisotropic length tensors.
 

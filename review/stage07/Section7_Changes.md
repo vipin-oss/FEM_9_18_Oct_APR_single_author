@@ -19,7 +19,7 @@
 
 ### 2. Added gradient stiffness vs micro-inertia competition
 
-**Added:** New paragraph explaining that the sign of the phase-velocity trend depends on a - b where a = l_eff²/10 and b = ell_i². For Case H, a = 0.004 < b = 0.04, so saturation from below. When a = b, exact cancellation. When a > b, unbounded growth. The asymptote is direction-dependent for anisotropic orientations.
+**Added:** New paragraph explaining that the sign of the phase-velocity trend depends on a - b where a = l_eff²/10 and b = ell_i². For Case H, a = 0.004 < b = 0.04, so saturation from above. When a = b, exact cancellation. When a > b > 0, phase velocity increases toward its finite asymptote from below. The asymptote is direction-dependent for anisotropic orientations.
 
 **Reason:** Addresses B4 requirement to verify the competition between gradient stiffness and micro-inertia.
 

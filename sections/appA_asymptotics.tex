@@ -11,7 +11,7 @@ We consider one-dimensional transverse-shear propagation in a Mindlin Form-II gr
 \end{split}
 \label{eq:appA_pde}
 \end{equation}
-where $\mu$ is the shear modulus, $\rho$ is the mass density, $l_{\mathrm{eff}}^2 = \hat{\bmk}\cdot\mathbf{L}\cdot\hat{\bmk}$ is the effective characteristic gradient-stiffness length scale (with the factor $1/10$ inherited from the second moment of the 3D ellipsoidal domain), and $\ell_{\mathrm{i}}$ is the micro-inertia length parameter. Substituting the time-harmonic plane wave ansatz $u(x, t) = A e^{\iu(k x - \omega t)}$ into Eq.~\eqref{eq:appA_pde} gives:
+where $\mu$ is the shear modulus, $\rho$ is the mass density, $l_{\mathrm{eff}}^2 = \hat{\bmk}\cdot\mathbf{L}\cdot\hat{\bmk}$ is the effective characteristic gradient-stiffness length scale (with the adopted normalisation factor $1/10$, which is distinct from the geometric second moment), and $\ell_{\mathrm{i}}$ is the micro-inertia length parameter. Substituting the time-harmonic plane wave ansatz $u(x, t) = A e^{\iu(k x - \omega t)}$ into Eq.~\eqref{eq:appA_pde} gives:
 \begin{equation}
 -\mu k^2 - \frac{1}{10} \mu l_{\mathrm{eff}}^2 k^4 = -\rho \omega^2 - \rho \ell_{\mathrm{i}}^2 \omega^2 k^2.
 \label{eq:appA_char}
@@ -39,7 +39,7 @@ v_p(k) = c_T \sqrt{1 + \frac{1}{10} l_{\mathrm{eff}}^2 k^2}.
 \end{equation}
 In the short-wave limit ($k \to \infty$), the phase velocity behaves asymptotically as:
 \begin{equation}
-\lim_{k \to \infty} v_p(k) = \lim_{k \to \infty} \frac{c_T l_{\mathrm{eff}}}{\sqrt{10}} k \to \infty.
+\lim_{k \to \infty} v_p(k) = \lim_{k \to \infty} \frac{c_T l_{\mathrm{eff}}}{\sqrt{10}} k \to \infty\quad (\text{requiring positive directional gradient stiffness } a>0).
 \label{eq:appA_unbounded}
 \end{equation}
 The group velocity $v_g(k) = \dif\omega/\dif k$ is:
@@ -67,9 +67,9 @@ With velocity scaled by $c_T = 1.0$, the dimensionless limit is:
 \bar{v}_{T,\infty} = \frac{\bar{l}_{\mathrm{eff}}}{\sqrt{10}\,\bar{\ell}_{\mathrm{i}}}.
 \label{eq:appA_v_horizon}
 \end{equation}
-For the Case H baseline ($l_{\mathrm{eff}} = l_{\mathrm{iso}} = 0.20\,\mathrm{m}$, $\ell_{\mathrm{i}} = 0.20\,\mathrm{m}$ from Table~\ref{tab:case_params}, with $\bar{l}_{\mathrm{eff}} = 0.20$ and $\bar{\ell}_{\mathrm{i}} = 0.20$), the transverse asymptotic limit is:
+For the Case H isotropic reference ($l_{\mathrm{eff}} = l_{\mathrm{iso}} = 0.20\,\mathrm{m}$, $\ell_{\mathrm{i}} = 0.20\,\mathrm{m}$ from Table~\ref{tab:case_params}), the transverse asymptotic limit is:
 \begin{equation}
 \bar{v}_{T,\infty} = \frac{0.20}{\sqrt{10} \times 0.20} = \frac{1}{\sqrt{10}} \approx 0.3162.
 \label{eq:appA_horizon_val}
 \end{equation}
-Evaluating the dispersion relation Eq.~\eqref{eq:appA_vp} at $\bar{k} = 200$ gives $\bar{v}_p = 0.3163179$, matching the analytical limit within $0.03\%$. This is an analytical evaluation; no finite-element mesh can resolve $\bar{k} = 200$ with a $16\times16$ discretisation. For this transverse branch, micro-inertia gives a finite high-wavenumber phase-speed limit.
+Evaluating the dispersion relation Eq.~\eqref{eq:appA_vp} at $\bar{k} = 200$ gives $\bar{v}_p = 0.3163179$, matching the analytical limit within $0.03\%$. This is an analytical evaluation; no finite-element mesh can resolve $\bar{k} = 200$ with a $16\times16$ discretisation. With micro-inertia, both the transverse and longitudinal branches approach a finite high-wavenumber phase-speed limit; the reported value $0.3162278$ applies to the transverse isotropic reference parameters.
