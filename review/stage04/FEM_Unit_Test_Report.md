@@ -12,11 +12,11 @@ python3 computational/tests/test_bfs_solver.py
 
 ## Results
 
-**123 passed, 0 failed** out of 123 individual checks across 20 test categories.
+**140 passed, 0 failed** out of 140 individual checks across 22 test categories.
 
 Exit code: 0
 
-A failed mandatory test would prevent a successful final verdict. All tests passed.
+A failed mandatory test prevents a successful final verdict. All tests passed.
 
 ## Test Categories
 
@@ -42,6 +42,8 @@ A failed mandatory test would prevent a successful final verdict. All tests pass
 | 18 | Classical & isotropic limits | Kg→0 when l_iso→0; L₁₁=L₂₂, L₁₂=0 when AR=1 | PASS |
 | 19 | Anisotropic rotation consistency | Quarter-turn covariance of L tensor | PASS |
 | 20 | Composite material assignment | Matrix vs inclusion stiffness/mass differ correctly | PASS |
+| 21 | Regression tests R1–R8 | Known bug fixes: Bg2 mixed derivative, cp2 index, Mg cross-vertex, Mg u1-u2 cross-component, BFS vertex indexing, Bloch corner mapping, constant-displacement mass, affine field energy | PASS |
+| 22 | Sparse execution & verification | Sparse assembly, sparse T (one nonzero/row), sparse/dense eigenvalue agreement, complex Hermitian mass, negative eigenvalue rejection, phase-dependent micro-inertia, quadrature-based inclusion area, composite Gamma zero modes, eigenvalue residuals and M-weighted orthogonality | PASS |
 
 ## Tolerances
 
@@ -49,6 +51,7 @@ A failed mandatory test would prevent a successful final verdict. All tests pass
 - Eigenvalue residuals: 1e-8 (relative)
 - Quadrature exactness: 1e-10 (Kc), 1e-10 (Kg)
 - Rigid-body null modes: 1e-10
+- Negative eigenvalue scale-aware tolerance: 1e-8 × max(1.0, |ω²_max|)
 
 ## Failed Tests
 
@@ -56,5 +59,7 @@ None.
 
 ## Notes
 
-- Test 7 (M0 positive definite) uses tolerance 1e-12 to account for floating-point roundoff (min eigenvalue ≈ -3.7×10⁻¹⁷ before tolerance adjustment).
+- Test 7 (M0 positive definite) uses tolerance 1e-12 to account for floating-point roundoff.
 - Test 12 verifies the specific claim from Section 4: N=16 gives 2312 full DOFs and 2048 reduced DOFs.
+- Test 22e verifies that significant negative eigenvalues raise an explicit ValueError (scale-aware tolerance).
+- Test 22h verifies composite (heterogeneous) Gamma point has exactly 2 translational zero modes.

@@ -2,7 +2,7 @@
 """
 Unit tests for the BFS FEM solver (computational/src/bfs_solver.py).
 
-20 mandatory tests covering:
+22 mandatory tests covering:
   1. BFS nodal interpolation
   2. Polynomial reproduction
   3. Physical-coordinate derivative scaling
@@ -40,7 +40,8 @@ from bfs_solver import (
     assemble_global, build_bloch_transformation, bloch_reduce,
     solve_generalized_eigenproblem, full_cell_eigenvectors,
     mass_weighted_mac, dispersion_path, exact_folded_spectrum,
-    global_dof_number, HAS_SCIPY
+    global_dof_number, HAS_SCIPY, compute_inclusion_area_from_quadrature,
+    NEG_EIG_TOL
 )
 import scipy.sparse as sp
 
@@ -417,7 +418,7 @@ test("  Kbar positive semidefinite", np.all(eig_Kbar >= -1e-8),
 # Test 14: Generalised eigenvalue residuals
 # ---------------------------------------------------------------------------
 print("\n--- Test 14: Generalised eigenvalue residuals ---")
-omega2, omega, modes = solve_generalized_eigenproblem(Kbar, Mbar, n_modes=6)
+omega2, omega, modes, _sinfo = solve_generalized_eigenproblem(Kbar, Mbar, n_modes=6)
 for m in range(min(6, len(omega))):
     d = modes[:, m]
     residual = Kbar @ d - omega2[m] * Mbar @ d
@@ -432,7 +433,7 @@ print("\n--- Test 15: Gamma-point translational zero modes ---")
 k_gamma = (0.0, 0.0)
 T_gamma, _ = build_bloch_transformation(Nt, 0.0, 0.0, L)
 Kbar_g, Mbar_g = bloch_reduce(Kg_glob, Mg_glob, T_gamma)
-omega2_g, omega_g, modes_g = solve_generalized_eigenproblem(Kbar_g, Mbar_g, n_modes=8)
+omega2_g, omega_g, modes_g, _sinfo = solve_generalized_eigenproblem(Kbar_g, Mbar_g, n_modes=8)
 n_zero = sum(1 for w2 in omega2_g[:8] if w2 < 1e-12)
 test("  Gamma point: exactly 2 zero modes", n_zero == 2,
      f"n_zero={n_zero}, omega2[:8]={omega2_g[:8]}")
@@ -732,6 +733,218 @@ ok, detail = test_affine_field_energy()
 test("  R8: Affine field u1=x strain energy = 0.375", ok, detail)
 
 # ---------------------------------------------------------------------------
+# Test 22: Sparse execution and verification (C1, C2, C3)
+# ---------------------------------------------------------------------------
+print("\n--- Test 22: Sparse execution and verification ---")
+
+# Test 22a: Sparse global assembly produces sparse matrices
+def test_sparse_assembly():
+    """Verify assemble_global with use_sparse=True returns sparse matrices."""
+    N_t = 4
+    K_s, M_s, ndof_s = assemble_global(N_t, L, C, rho, L_tensor, ell_i,
+                                      n_gauss=4, use_sparse=True)
+    is_sparse = sp.issparse(K_s) and sp.issparse(M_s)
+    return is_sparse, f"K sparse={sp.issparse(K_s)}, M sparse={sp.issparse(M_s)}"
+
+ok, detail = test_sparse_assembly()
+test("  Sparse: global assembly returns sparse matrices", ok, detail)
+
+# Test 22b: Sparse Bloch transformation has exactly one nonzero per row
+def test_sparse_bloch_one_nonzero_per_row():
+    """Verify sparse T has exactly one nonzero entry per full-system row."""
+    N_t = 4
+    kx_t, ky_t = 0.3 * math.pi / L, 0.2 * math.pi / L
+    T_s, _ = build_bloch_transformation(N_t, kx_t, ky_t, L, use_sparse=True)
+    row_nnz = np.diff(T_s.indptr)
+    one_per_row = np.all(row_nnz == 1)
+    nnz_expected = T_s.nnz == 8 * (N_t + 1) ** 2
+    return one_per_row and nnz_expected, f"nnz={T_s.nnz}, expected={8*(N_t+1)**2}, min_row_nnz={row_nnz.min()}, max_row_nnz={row_nnz.max()}"
+
+ok, detail = test_sparse_bloch_one_nonzero_per_row()
+test("  Sparse: Bloch T has exactly one nonzero per row", ok, detail)
+
+# Test 22c: Sparse/dense agreement at nonzero Bloch wave vector
+def test_sparse_dense_agreement():
+    """Verify sparse and dense solvers agree at nonzero k."""
+    N_t = 4
+    kx_t, ky_t = 0.37 * math.pi / L, 0.21 * math.pi / L
+    # Sparse path
+    K_s, M_s, _ = assemble_global(N_t, L, C, rho, L_tensor, ell_i,
+                                  n_gauss=4, use_sparse=True)
+    T_s, _ = build_bloch_transformation(N_t, kx_t, ky_t, L, use_sparse=True)
+    Kbar_s, Mbar_s = bloch_reduce(K_s, M_s, T_s, use_sparse=True)
+    omega2_s, omega_s, _, info_s = solve_generalized_eigenproblem(
+        Kbar_s, Mbar_s, n_modes=6, use_sparse=True)
+    # Dense path
+    K_d, M_d, _ = assemble_global(N_t, L, C, rho, L_tensor, ell_i,
+                                  n_gauss=4, use_sparse=False)
+    T_d, _ = build_bloch_transformation(N_t, kx_t, ky_t, L, use_sparse=False)
+    Kbar_d, Mbar_d = bloch_reduce(K_d, M_d, T_d, use_sparse=False)
+    omega2_d, omega_d, _, info_d = solve_generalized_eigenproblem(
+        Kbar_d, Mbar_d, n_modes=6, use_sparse=False)
+    max_diff = np.max(np.abs(omega2_s - omega2_d))
+    sparse_used = info_s.get('solver', '').startswith('sparse')
+    return max_diff < 1e-10 and sparse_used, f"max_diff={max_diff:.3e}, solver={info_s.get('solver')}"
+
+ok, detail = test_sparse_dense_agreement()
+test("  Sparse: sparse/dense eigenvalue agreement at nonzero k", ok, detail)
+
+# Test 22d: Complex Hermitian mass matrix handling
+def test_complex_hermitian_mass():
+    """Verify Mbar is Hermitian (complex) and eigensolver handles it."""
+    N_t = 4
+    kx_t, ky_t = 0.3 * math.pi / L, 0.2 * math.pi / L
+    K_d, M_d, _ = assemble_global(N_t, L, C, rho, L_tensor, ell_i,
+                                  n_gauss=4, use_sparse=False)
+    T_d, _ = build_bloch_transformation(N_t, kx_t, ky_t, L, use_sparse=False)
+    Kbar_d, Mbar_d = bloch_reduce(K_d, M_d, T_d, use_sparse=False)
+    # Mbar should be Hermitian
+    herm_err = np.max(np.abs(Mbar_d - Mbar_d.conj().T))
+    # Should be complex (Bloch phases make it complex)
+    is_complex = np.iscomplexobj(Mbar_d)
+    return herm_err < 1e-10 and is_complex, f"herm_err={herm_err:.3e}, complex={is_complex}"
+
+ok, detail = test_complex_hermitian_mass()
+test("  Sparse: complex Hermitian mass matrix handled", ok, detail)
+
+# Test 22e: Significant negative eigenvalue rejection
+def test_negative_eigenvalue_rejection():
+    """Verify that significant negative eigenvalues raise ValueError."""
+    # Create a Kbar with a significant negative eigenvalue by using
+    # a negative stiffness scaling
+    N_t = 2
+    kx_t, ky_t = 0.0, 0.0
+    K_d, M_d, _ = assemble_global(N_t, L, C, rho, L_tensor, ell_i,
+                                  n_gauss=4, use_sparse=False)
+    T_d, _ = build_bloch_transformation(N_t, kx_t, ky_t, L, use_sparse=False)
+    Kbar_d, Mbar_d = bloch_reduce(K_d, M_d, T_d, use_sparse=False)
+    # Scale Kbar to create significant negative eigenvalues
+    Kbar_neg = -Kbar_d  # This should give all negative omega^2
+    try:
+        omega2_neg, _, _, _ = solve_generalized_eigenproblem(
+            Kbar_neg, Mbar_d, n_modes=4, use_sparse=False)
+        # If no exception, check if significant negatives were detected
+        w2_max = max(np.max(np.abs(omega2_neg)), 1.0)
+        neg_threshold = NEG_EIG_TOL * w2_max
+        significant_neg = omega2_neg[omega2_neg < -neg_threshold]
+        return len(significant_neg) > 0, f"significant negatives detected: {len(significant_neg)}"
+    except ValueError:
+        return True, "ValueError raised for significant negative eigenvalues"
+
+ok, detail = test_negative_eigenvalue_rejection()
+test("  Sparse: significant negative eigenvalue rejection", ok, detail)
+
+# Test 22f: Phase-dependent micro-inertia (different ell_i per phase)
+def test_phase_dependent_micro_inertia():
+    """Verify that different ell_i values per phase affect the mass matrix."""
+    # Two elements with different ell_i should give different Mg
+    ax_t = ay_t = 0.125
+    ell_i_1 = 0.10
+    ell_i_2 = 0.30
+    _, Me1, _, _, M0_1, Mg1 = element_matrices(ax_t, ay_t, C, rho, L_tensor, ell_i_1, n_gauss=4)
+    _, Me2, _, _, M0_2, Mg2 = element_matrices(ax_t, ay_t, C, rho, L_tensor, ell_i_2, n_gauss=4)
+    # M0 should be same (no ell_i dependence), Mg should scale with ell_i^2
+    m0_same = np.max(np.abs(M0_1 - M0_2)) < 1e-14
+    mg_diff = np.max(np.abs(Mg1 - Mg2)) > 1e-10
+    mg_ratio = np.max(np.abs(Mg2 - Mg1 * (ell_i_2 / ell_i_1) ** 2)) < 1e-10
+    return m0_same and mg_diff and mg_ratio, f"M0 same={m0_same}, Mg differs={mg_diff}, Mg ratio correct={mg_ratio}"
+
+ok, detail = test_phase_dependent_micro_inertia()
+test("  Sparse: phase-dependent micro-inertia (ell_i scaling)", ok, detail)
+
+# Test 22g: Actual quadrature-based inclusion area
+def test_inclusion_area_quadrature():
+    """Verify inclusion area from quadrature points converges to exact area."""
+    r0 = 0.30
+    inclusion = {'center': [0.5, 0.5], 'radius': r0}
+    area_exact = math.pi * r0 ** 2
+    # Test with fine subcell refinement
+    area_num, area_ex, rel_err, n_in, n_total = compute_inclusion_area_from_quadrature(
+        16, L, inclusion, n_sub=8, n_gauss=4)
+    return rel_err < 1e-2, f"area_num={area_num:.6f}, area_exact={area_ex:.6f}, rel_err={rel_err:.3e}"
+
+ok, detail = test_inclusion_area_quadrature()
+test("  Sparse: quadrature-based inclusion area convergence", ok, detail)
+
+# Test 22h: Composite Gamma zero modes
+def test_composite_gamma_zero_modes():
+    """Verify composite (heterogeneous) cell has 2 translational zero modes at Gamma."""
+    # Case C parameters
+    rho_m = 1142.0
+    mu_m = 1.48e9
+    lam_m = 4.57e9
+    rho_i = 6333.0
+    mu_i = 37.0e9
+    lam_i = 95.0e9
+
+    C_matrix = isotropic_C_eng(lam_m, mu_m)
+    C_incl = isotropic_C_eng(lam_i, mu_i)
+    L_iso_c = 0.10
+    ell_i_c = 0.20
+    L_tensor_c = rotated_length_tensor(L_iso_c, 1.0, 0.0)
+
+    inclusion = {
+        'center': [0.5, 0.5],
+        'radius': 0.30,
+        'C_matrix': C_matrix, 'rho_matrix': rho_m, 'L_matrix': L_tensor_c, 'ell_i_matrix': ell_i_c,
+        'C_incl': C_incl, 'rho_incl': rho_i, 'L_incl': L_tensor_c, 'ell_i_incl': ell_i_c,
+    }
+
+    N_t = 4
+    K_c, M_c, _ = assemble_global(N_t, L, C_matrix, rho_m, L_tensor_c, ell_i_c,
+                                  n_gauss=4, inclusion=inclusion, n_sub=4, use_sparse=False)
+    T_g, _ = build_bloch_transformation(N_t, 0.0, 0.0, L, use_sparse=False)
+    Kbar_c, Mbar_c = bloch_reduce(K_c, M_c, T_g, use_sparse=False)
+    omega2_c, omega_c, _, _ = solve_generalized_eigenproblem(
+        Kbar_c, Mbar_c, n_modes=8, use_sparse=False)
+    # With heterogeneous materials and subcell integration, zero modes
+    # are numerically small but not exactly zero due to quadrature error
+    # at the inclusion boundary. Use a scale-aware threshold.
+    w2_scale = max(np.max(np.abs(omega2_c[:8])), 1.0)
+    zero_threshold = 1e-6 * w2_scale
+    n_zero = sum(1 for w2 in omega2_c[:8] if w2 < zero_threshold)
+    # Also verify the gap between zero modes and first non-zero mode
+    gap_ok = omega2_c[2] > 100 * zero_threshold if len(omega2_c) > 2 else True
+    return n_zero == 2 and gap_ok, f"n_zero={n_zero}, omega2[:8]={omega2_c[:8]}, threshold={zero_threshold:.3e}"
+
+ok, detail = test_composite_gamma_zero_modes()
+test("  Sparse: composite Gamma-point translational zero modes", ok, detail)
+
+# Test 22i: Generalised eigenvalue residuals and mass orthogonality
+def test_eigen_residuals_and_orthogonality():
+    """Verify eigenvalue residuals and M-weighted orthogonality of modes."""
+    N_t = 4
+    kx_t, ky_t = 0.3 * math.pi / L, 0.2 * math.pi / L
+    K_d, M_d, _ = assemble_global(N_t, L, C, rho, L_tensor, ell_i,
+                                  n_gauss=4, use_sparse=False)
+    T_d, _ = build_bloch_transformation(N_t, kx_t, ky_t, L, use_sparse=False)
+    Kbar_d, Mbar_d = bloch_reduce(K_d, M_d, T_d, use_sparse=False)
+    omega2, omega, modes, _ = solve_generalized_eigenproblem(
+        Kbar_d, Mbar_d, n_modes=6, use_sparse=False)
+
+    # Check residuals
+    max_res = 0.0
+    for m in range(min(6, len(omega))):
+        d = modes[:, m]
+        residual = Kbar_d @ d - omega2[m] * Mbar_d @ d
+        rel_res = np.linalg.norm(residual) / max(np.linalg.norm(Kbar_d @ d), 1e-30)
+        max_res = max(max_res, rel_res)
+
+    # Check M-weighted orthogonality: d_i^H M d_j = 0 for i != j
+    max_orth = 0.0
+    n_modes_check = min(6, modes.shape[1])
+    for i in range(n_modes_check):
+        for j in range(n_modes_check):
+            if i != j:
+                orth = abs(np.vdot(modes[:, i], Mbar_d @ modes[:, j]))
+                max_orth = max(max_orth, orth)
+
+    return max_res < 1e-8 and max_orth < 1e-8, f"max_res={max_res:.3e}, max_orth={max_orth:.3e}"
+
+ok, detail = test_eigen_residuals_and_orthogonality()
+test("  Sparse: eigenvalue residuals and M-weighted orthogonality", ok, detail)
+
+# ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
 print()
@@ -745,5 +958,5 @@ if failed > 0:
         print(f"  FAIL: {name} — {detail}")
     sys.exit(1)
 else:
-    print("\nAll 21 unit tests PASSED.")
+    print("\nAll 22 unit tests PASSED.")
     sys.exit(0)

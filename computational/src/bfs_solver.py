@@ -20,7 +20,17 @@ Supports both homogeneous and heterogeneous elements. For heterogeneous
 elements intersected by a circular inclusion, subcell integration is used
 with material properties evaluated at each subcells' integration points.
 
-Uses numpy and scipy (sparse eigensolver for large meshes).
+Sparse path:
+  - Global assembly produces scipy.sparse.csr_matrix
+  - Bloch transformation T is sparse (one nonzero per full-system row)
+  - Reduced matrices Kbar = T^H K T, Mbar = T^H M T computed with
+    sparse matrix products (no dense conversion in the large-mesh path)
+  - Generalised eigenproblem solved with scipy.sparse.linalg.eigsh
+    using Kbar, M=Mbar and shift-invert near sigma=0
+
+A dense reference path is retained for small-mesh verification.
+
+Uses numpy and scipy (scipy is required for the sparse path).
 
 Author: reconstructed for Stage 4 verification
 """
@@ -37,6 +47,13 @@ try:
 except ImportError:
     HAS_SCIPY = False
 
+# ---------------------------------------------------------------------------
+# Scale-aware tolerance for roundoff-level negative eigenvalues.
+# Eigenvalues with |omega2| <= neg_tol * max(1.0, |omega2_max|) are treated
+# as roundoff-level and clipped to zero.  Significant negative eigenvalues
+# (|omega2| > neg_tol * scale) trigger an explicit failure.
+# ---------------------------------------------------------------------------
+NEG_EIG_TOL = 1e-8
 
 # ---------------------------------------------------------------------------
 # 1D cubic Hermite basis on [-1, 1]
@@ -44,6 +61,7 @@ except ImportError:
 #   H1: value at -1   H2: derivative at -1
 #   H3: value at  1   H4: derivative at  1
 # ---------------------------------------------------------------------------
+
 
 def hermite1d(xi):
     """
@@ -421,24 +439,19 @@ def rotated_length_tensor(l_iso, AR, theta_deg):
     return np.array([[L11, L12], [L12, L22]])
 
 
-def element_matrices_heterogeneous(ax, ay, gauss_data, n_gauss=None):
-    """
-    Compute element stiffness and mass matrices for a single BFS element
-    with spatially varying material properties.
+# ---------------------------------------------------------------------------
+# Element matrices (homogeneous and heterogeneous)
+# ---------------------------------------------------------------------------
 
-    Parameters:
-        ax, ay      : element half-widths in x and y
-        gauss_data  : list of dicts, one per integration point, each with keys:
-                      'xi', 'eta', 'w', 'C' (3x3), 'rho' (float),
-                      'L_tensor' (2x2), 'ell_i' (float)
-        n_gauss     : ignored (kept for API compatibility)
+def _accumulate_element_matrices(ax, ay, gauss_data):
+    """
+    Core accumulation loop for element matrices from a list of Gauss-point
+    data dicts.  Each dict has keys:
+        'xi', 'eta', 'w', 'C' (3x3), 'rho', 'L_tensor' (2x2), 'ell_i', 'detJ'
 
     Returns:
-        Ke, Me, Kc, Kg, M0, Mg  all (32, 32)
+        Ke, Me, Kc, Kg, M0, Mg  all (32, 32) dense arrays
     """
-    if n_gauss is None:
-        n_gauss = int(round(math.sqrt(len(gauss_data))))
-
     Kc = np.zeros((32, 32))
     Kg = np.zeros((32, 32))
     M0 = np.zeros((32, 32))
@@ -452,9 +465,9 @@ def element_matrices_heterogeneous(ax, ay, gauss_data, n_gauss=None):
         rho = data['rho']
         L_tensor = data['L_tensor']
         ell_i = data['ell_i']
+        detJ = data['detJ']
 
         Bc, Bg1, Bg2 = bfs_strain_matrices(xi, eta, ax, ay)
-        _, _, _, _, _, _, detJ = bfs_shape_functions(xi, eta, ax, ay)
 
         # Classical stiffness: int Bc^T C Bc dOmega
         Kc += w * detJ * (Bc.T @ C @ Bc)
@@ -501,43 +514,14 @@ def element_matrices_heterogeneous(ax, ay, gauss_data, n_gauss=None):
             # u2 DOFs: base+4..base+7
             dNdx_u2[base + 4:base + 8] = Nx[s:s + 4]
             dNdy_u2[base + 4:base + 8] = Ny[s:s + 4]
-        Mg += w * detJ * rho * (
+        Mg += w * detJ * rho * ell_i ** 2 * (
             np.outer(dNdx_u1, dNdx_u1) + np.outer(dNdy_u1, dNdy_u1) +
             np.outer(dNdx_u2, dNdx_u2) + np.outer(dNdy_u2, dNdy_u2)
         )
 
     Ke = Kc + Kg
-    Me = M0 + ell_i ** 2 * Mg  # Note: ell_i from last point; for varying ell_i, integrate separately
-    # For varying ell_i, we need ell_i^2 * Mg where ell_i varies per point.
-    # Recompute with proper per-point ell_i weighting:
-    Me_var = M0.copy()
-    for data in gauss_data:
-        ell_i = data['ell_i']
-        w = data['w']
-        detJ = data['detJ']
-        rho = data['rho']
-        N, Nx, Ny, _, _, _, _ = bfs_shape_functions(data['xi'], data['eta'], ax, ay)
-        dNdx_u1 = np.zeros(32)
-        dNdy_u1 = np.zeros(32)
-        dNdx_u2 = np.zeros(32)
-        dNdy_u2 = np.zeros(32)
-        for v in range(4):
-            base = 8 * v
-            s = 4 * v
-            dNdx_u1[base + 0:base + 4] = Nx[s:s + 4]
-            dNdy_u1[base + 0:base + 4] = Ny[s:s + 4]
-            dNdx_u2[base + 4:base + 8] = Nx[s:s + 4]
-            dNdy_u2[base + 4:base + 8] = Ny[s:s + 4]
-        Me_var += w * detJ * rho * ell_i ** 2 * (
-            np.outer(dNdx_u1, dNdx_u1) + np.outer(dNdy_u1, dNdy_u1) +
-            np.outer(dNdx_u2, dNdx_u2) + np.outer(dNdy_u2, dNdy_u2)
-        )
+    Me = M0 + Mg  # Mg already includes ell_i^2 weighting per integration point
 
-    # Use the properly integrated version when ell_i varies
-    if any(abs(data['ell_i'] - gauss_data[0]['ell_i']) > 1e-14 for data in gauss_data):
-        Me = Me_var
-
-    Ke = Kc + Kg
     return Ke, Me, Kc, Kg, M0, Mg
 
 
@@ -560,41 +544,16 @@ def element_matrices(ax, ay, C, rho, L_tensor, ell_i, n_gauss=4):
     gx, gw = np.polynomial.legendre.leggauss(n_gauss)
 
     gauss_data = []
+    detJ = ax * ay
     for i in range(n_gauss):
         for j in range(n_gauss):
             gauss_data.append({
                 'xi': gx[i], 'eta': gx[j], 'w': gw[i] * gw[j],
                 'C': C, 'rho': rho, 'L_tensor': L_tensor, 'ell_i': ell_i,
-                'detJ': ax * ay
+                'detJ': detJ
             })
 
-    return element_matrices_heterogeneous(ax, ay, gauss_data, n_gauss)
-
-
-def subcell_gauss_points_for_circle(ax, ay, x0, y0, r0, n_sub):
-    """
-    Generate subcells and Gauss points for an element intersected by a circular
-    inclusion.
-
-    The element is divided into n_sub x n_sub subcells. Each subcell is tested
-    for inclusion/exclusion relative to the circle centered at (x0, y0) with
-    radius r0. Subcell centers inside the circle use inclusion material;
-    subcell centers outside use matrix material.
-
-    Parameters:
-        ax, ay   : element half-widths
-        x0, y0   : element center in physical coordinates
-        r0       : inclusion radius
-        n_sub    : number of subcells per direction
-
-    Returns:
-        List of element data dicts (one per subcell Gauss point), each with
-        keys 'xi', 'eta', 'w', 'C', 'rho', 'L_tensor', 'ell_i', 'detJ',
-        'phase' ('matrix' or 'inclusion').
-    """
-    # This is a placeholder; actual material assignment done in assemble_global
-    # based on element center vs inclusion center.
-    return []
+    return _accumulate_element_matrices(ax, ay, gauss_data)
 
 
 def point_in_circle(x, y, cx, cy, r):
@@ -613,7 +572,7 @@ def global_dof_number(node_i, node_j, N, comp):
 
 
 def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
-                    inclusion=None, n_sub=4):
+                    inclusion=None, n_sub=4, use_sparse=False):
     """
     Assemble global stiffness and mass matrices for an NxN mesh of
     BFS elements on a square cell [0,L]x[0,L].
@@ -628,15 +587,18 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
                         'C_incl', 'rho_incl', 'L_incl', 'ell_i_incl'
                         If None, all elements are homogeneous.
         n_sub         : subcells per direction for cut elements
+        use_sparse    : if True and scipy available, return sparse csr_matrix
 
     Returns:
-        K : (ndof, ndof) global stiffness (sparse if scipy available, else dense)
+        K : (ndof, ndof) global stiffness (sparse csr if use_sparse, else dense)
         M : (ndof, ndof) global mass
         ndof : total number of DOFs = 8*(N+1)^2
     """
     ndof = 8 * (N + 1) ** 2
 
-    if HAS_SCIPY:
+    use_sparse = use_sparse and HAS_SCIPY
+
+    if use_sparse:
         K = sp.lil_matrix((ndof, ndof), dtype=float)
         M = sp.lil_matrix((ndof, ndof), dtype=float)
     else:
@@ -691,7 +653,6 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
 
             if is_cut:
                 # Subcell integration: divide element into n_sub x n_sub subcells
-                # Each subcell gets material based on its center
                 sub_hx = h / n_sub
                 sub_hy = h / n_sub
                 sub_ax = sub_hx / 2.0
@@ -699,11 +660,14 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
 
                 gx, gw = np.polynomial.legendre.leggauss(n_gauss)
 
+                Ke_el = np.zeros((32, 32))
+                Me_el = np.zeros((32, 32))
+
                 for si in range(n_sub):
                     for sj in range(n_sub):
                         # Subcell center
-                        sx = x_el - h/2 + si * sub_hx + sub_hx/2
-                        sy = y_el - h/2 + sj * sub_hy + sub_hy/2
+                        sx = x_el - h / 2 + si * sub_hx + sub_hx / 2
+                        sy = y_el - h / 2 + sj * sub_hy + sub_hy / 2
                         sub_inside = point_in_circle(sx, sy, inc_center[0], inc_center[1], inc_radius)
 
                         if sub_inside:
@@ -711,13 +675,11 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
                             rho_use = rho_incl
                             L_use = L_incl
                             ell_i_use = ell_i_incl
-                            phase = 'inclusion'
                         else:
                             C_use = C_matrix
                             rho_use = rho_matrix
                             L_use = L_matrix
                             ell_i_use = ell_i_matrix
-                            phase = 'matrix'
 
                         # Gauss points within this subcell
                         for gi in range(n_gauss):
@@ -726,115 +688,28 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
                                 eta = gx[gj]
                                 w = gw[gi] * gw[gj]
                                 # Map from subcell reference to element reference
-                                # Subcell spans [si*sub_hx, (si+1)*sub_hx] in local x
-                                # Element reference: xi_el = -1 + 2*(local_x/h)
                                 local_x = si * sub_hx + (xi + 1) * sub_hx / 2
                                 local_y = sj * sub_hy + (eta + 1) * sub_hy / 2
                                 xi_el = -1.0 + 2.0 * local_x / h
                                 eta_el = -1.0 + 2.0 * local_y / h
                                 # Weight scaling: subcell area / element area * gw
                                 w_el = w * (sub_hx * sub_hy) / (h * h)
+                                detJ_el = ax * ay
 
-                                Ke_sub, Me_sub, _, _, _, _ = element_matrices_heterogeneous(
-                                    sub_ax, sub_ay,
+                                Ke_sub, Me_sub, _, _, _, _ = _accumulate_element_matrices(
+                                    ax, ay,
                                     [{
                                         'xi': xi_el, 'eta': eta_el, 'w': w_el,
                                         'C': C_use, 'rho': rho_use,
                                         'L_tensor': L_use, 'ell_i': ell_i_use,
-                                        'detJ': sub_ax * sub_ay
+                                        'detJ': detJ_el
                                     }],
-                                    n_gauss=1
                                 )
 
-                                # Map subcell local DOFs to global DOFs
-                                # Subcell corners correspond to element nodes
-                                # We need to scatter subcell matrix into element matrix
-                                # For simplicity, accumulate into element-level matrix first
-                                if ei == 0 and ej == 0 and si == 0 and sj == 0 and gi == 0 and gj == 0:
-                                    pass  # placeholder
-
-                                # Direct scatter: subcell matrix is 32x32 but
-                                # subcells share nodes. We need to map subcell
-                                # local DOFs to element local DOFs.
-                                # This is complex; instead, we assemble subcell
-                                # contributions directly into global matrix.
-                                # Map subcell vertices (in reference coords) to
-                                # element vertices:
-                                #   subcell (si,sj) has corners at
-                                #   (si, sj), (si+1, sj), (si+1, sj+1), (si, sj+1)
-                                # in subcell index space.
-                                # These map to element nodes based on which
-                                # element node each subcell corner coincides with.
-                                # For a subcell not on the element boundary,
-                                # its corners are interior Gauss points, not element nodes.
-                                # BFS requires DOFs at element vertices only.
-                                # Therefore subcell integration for BFS must
-                                # integrate the element-level shape functions
-                                # at subcell Gauss points, not create new DOFs.
-
-                                # CORRECT APPROACH: integrate element shape functions
-                                # at subcell Gauss points, accumulate into element matrix
-                                _, _, _, _, _, _, detJ_el = bfs_shape_functions(
-                                    xi_el, eta_el, ax, ay)
-                                Bc, Bg1, Bg2 = bfs_strain_matrices(
-                                    xi_el, eta_el, ax, ay)
-                                w_detJ = w_el * detJ_el
-
-                                Kc_sub = w_detJ * (Bc.T @ C_use @ Bc)
-                                Kg_sub = np.zeros((32, 32))
-                                for k in range(2):
-                                    Bgk = Bg1 if k == 0 else Bg2
-                                    for l in range(2):
-                                        Bgl = Bg1 if l == 0 else Bg2
-                                        Kg_sub += (w_detJ / 10.0) * L_use[k, l] * (Bgk.T @ C_use @ Bgl)
-
-                                N, Nx, Ny, _, _, _, _ = bfs_shape_functions(
-                                    xi_el, eta_el, ax, ay)
-                                Nmat = np.zeros((2, 32))
-                                for v in range(4):
-                                    base = 8 * v
-                                    s = 4 * v
-                                    Nmat[0, base + 0] = N[s + 0]
-                                    Nmat[0, base + 1] = N[s + 1]
-                                    Nmat[0, base + 2] = N[s + 2]
-                                    Nmat[0, base + 3] = N[s + 3]
-                                    Nmat[1, base + 4] = N[s + 0]
-                                    Nmat[1, base + 5] = N[s + 1]
-                                    Nmat[1, base + 6] = N[s + 2]
-                                    Nmat[1, base + 7] = N[s + 3]
-
-                                M0_sub = w_detJ * rho_use * (Nmat.T @ Nmat)
-
-                                # Gradient mass with per-point ell_i
-                                dNdx_u1 = np.zeros(32)
-                                dNdy_u1 = np.zeros(32)
-                                dNdx_u2 = np.zeros(32)
-                                dNdy_u2 = np.zeros(32)
-                                for v in range(4):
-                                    base = 8 * v
-                                    s = 4 * v
-                                    dNdx_u1[base + 0:base + 4] = Nx[s:s + 4]
-                                    dNdy_u1[base + 0:base + 4] = Ny[s:s + 4]
-                                    dNdx_u2[base + 4:base + 8] = Nx[s:s + 4]
-                                    dNdy_u2[base + 4:base + 8] = Ny[s:s + 4]
-                                Mg_sub = w_detJ * rho_use * ell_i_use ** 2 * (
-                                    np.outer(dNdx_u1, dNdx_u1) + np.outer(dNdy_u1, dNdy_u1) +
-                                    np.outer(dNdx_u2, dNdx_u2) + np.outer(dNdy_u2, dNdy_u2)
-                                )
-
-                                Ke_sub = Kc_sub + Kg_sub
-                                Me_sub = M0_sub + ell_i_use ** 2 * Mg_sub
-
-                                # Scatter into element matrix
-                                Ke_el = Ke_sub
-                                Me_el = Me_sub
-                            else:
-                                # Homogeneous element: use standard integration
-                                Ke_el, Me_el, _, _, _, _ = element_matrices(
-                                    ax, ay, C_matrix, rho_matrix, L_matrix, ell_i_matrix, n_gauss)
-
+                                Ke_el += Ke_sub
+                                Me_el += Me_sub
             else:
-                # Homogeneous element
+                # Homogeneous element: use standard integration
                 Ke_el, Me_el, _, _, _, _ = element_matrices(
                     ax, ay, C_matrix, rho_matrix, L_matrix, ell_i_matrix, n_gauss)
 
@@ -854,7 +729,7 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
                             K[gdof, gdof2] += Ke_el[ldof, ldof2]
                             M[gdof, gdof2] += Me_el[ldof, ldof2]
 
-    if HAS_SCIPY:
+    if use_sparse:
         K = K.tocsr()
         M = M.tocsr()
     else:
@@ -864,12 +739,21 @@ def assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss=4,
     return K, M, ndof
 
 
-def build_bloch_transformation(N, kx, ky, L):
-    """
-    Build the Bloch transformation matrix T(k) of size (ndof_full, ndof_reduced).
+# ---------------------------------------------------------------------------
+# Sparse Bloch transformation
+# ---------------------------------------------------------------------------
 
-    ndof_full   = 8*(N+1)^2
-    ndof_reduced = 8*N^2
+def build_bloch_transformation(N, kx, ky, L, use_sparse=False):
+    """
+    Build the Bloch transformation matrix T(k) mapping reduced DOFs to full DOFs.
+
+    T has dimensions (ndof_full, ndof_reduced) where:
+        ndof_full   = 8*(N+1)^2
+        ndof_reduced = 8*N^2
+
+    Each row of T has exactly one nonzero entry (value = phase factor of unit
+    modulus), mapping each full-system DOF to its corresponding reduced DOF.
+    This makes T a sparse matrix with exactly ndof_full nonzeros.
 
     Master nodes (independent DOFs):
       - Interior:   i=1..N-1, j=1..N-1     -> (N-1)^2 nodes
@@ -882,18 +766,18 @@ def build_bloch_transformation(N, kx, ky, L):
       - Top face (y=L):     (i, N) <- (i, 0)   with phase exp(i*ky*L)
       - Corner (N,N):       <- (0, 0) with phase exp(i*(kx+ky)*L)
 
-    T_SM has dimensions (8(2N+1)) x (8(2N-1)) = 16N+8 x 16N-8.
-    For N=16: 264 x 248. It is rectangular and NOT diagonal unitary.
-    Only the phase subblock entries are unit-modulus diagonal scalars.
+    Parameters:
+        N, kx, ky, L : mesh size, Bloch wave vector components, cell length
+        use_sparse   : if True and scipy available, return sparse csr_matrix
 
     Returns:
-        T : (ndof_full, ndof_reduced) complex matrix
+        T : (ndof_full, ndof_reduced) matrix (sparse csr if use_sparse, else dense)
         master_dofs : list of global DOF numbers that are independent
     """
+    use_sparse = use_sparse and HAS_SCIPY
+
     ndof_full = 8 * (N + 1) ** 2
     ndof_reduced = 8 * N ** 2
-
-    T = np.zeros((ndof_full, ndof_reduced), dtype=complex)
 
     master_dofs = []
 
@@ -916,133 +800,225 @@ def build_bloch_transformation(N, kx, ky, L):
     assert len(master_dofs) == ndof_reduced, \
         f"Expected {ndof_reduced} master DOFs, got {len(master_dofs)}"
 
-    # Verify slave count
-    # Right face: (N+1) nodes * 8 DOFs = 8(N+1)
-    # Top face: N nodes * 8 DOFs = 8N (excluding corner (N,N) counted in right)
-    # Total slave = 8(N+1) + 8N = 16N + 8
-    # For N=16: 264 slave DOFs
-    n_slave = 8 * (N + 1) + 8 * N
-    n_master = len(master_dofs)
-    n_interior = 8 * (N - 1) ** 2
-    assert n_interior == 8 * (N - 1) ** 2
-    assert n_master == 8 * N ** 2
-
     gdof_to_reduced = {gdof: idx for idx, gdof in enumerate(master_dofs)}
-
-    for idx, gdof in enumerate(master_dofs):
-        T[gdof, idx] = 1.0
 
     phase_x = np.exp(1j * kx * L)
     phase_y = np.exp(1j * ky * L)
     phase_xy = phase_x * phase_y
 
-    # Right face slaves: (N, j) <- (0, j) with phase_x, for j=0..N-1
-    for j in range(N):
-        for cp in range(8):
-            sg = global_dof_number(N, j, N, cp)
-            mg = global_dof_number(0, j, N, cp)
-            T[sg, gdof_to_reduced[mg]] = phase_x
+    if use_sparse:
+        # Each row has exactly one nonzero: T[gdof, reduced_idx] = phase
+        rows = []
+        cols = []
+        data = []
 
-    # Corner (N,N): <- (0,0) with phase_xy
-    for cp in range(8):
-        sg = global_dof_number(N, N, N, cp)
-        mg = global_dof_number(0, 0, N, cp)
-        T[sg, gdof_to_reduced[mg]] = phase_xy
+        # Master DOFs map to themselves with phase 1
+        for idx, gdof in enumerate(master_dofs):
+            rows.append(gdof)
+            cols.append(idx)
+            data.append(1.0 + 0j)
 
-    # Top face slaves: (i, N) <- (i, 0) with phase_y, for i=0..N-1
-    for i in range(N):
+        # Right face slaves: (N, j) <- (0, j) with phase_x, for j=0..N-1
+        for j in range(N):
+            for cp in range(8):
+                sg = global_dof_number(N, j, N, cp)
+                mg = global_dof_number(0, j, N, cp)
+                rows.append(sg)
+                cols.append(gdof_to_reduced[mg])
+                data.append(phase_x)
+
+        # Corner (N,N): <- (0,0) with phase_xy
         for cp in range(8):
-            sg = global_dof_number(i, N, N, cp)
-            mg = global_dof_number(i, 0, N, cp)
-            T[sg, gdof_to_reduced[mg]] = phase_y
+            sg = global_dof_number(N, N, N, cp)
+            mg = global_dof_number(0, 0, N, cp)
+            rows.append(sg)
+            cols.append(gdof_to_reduced[mg])
+            data.append(phase_xy)
+
+        # Top face slaves: (i, N) <- (i, 0) with phase_y, for i=0..N-1
+        for i in range(N):
+            for cp in range(8):
+                sg = global_dof_number(i, N, N, cp)
+                mg = global_dof_number(i, 0, N, cp)
+                rows.append(sg)
+                cols.append(gdof_to_reduced[mg])
+                data.append(phase_y)
+
+        T = sp.csr_matrix((data, (rows, cols)), shape=(ndof_full, ndof_reduced), dtype=complex)
+    else:
+        T = np.zeros((ndof_full, ndof_reduced), dtype=complex)
+
+        # Master DOFs map to themselves with phase 1
+        for idx, gdof in enumerate(master_dofs):
+            T[gdof, idx] = 1.0
+
+        # Right face slaves
+        for j in range(N):
+            for cp in range(8):
+                sg = global_dof_number(N, j, N, cp)
+                mg = global_dof_number(0, j, N, cp)
+                T[sg, gdof_to_reduced[mg]] = phase_x
+
+        # Corner (N,N)
+        for cp in range(8):
+            sg = global_dof_number(N, N, N, cp)
+            mg = global_dof_number(0, 0, N, cp)
+            T[sg, gdof_to_reduced[mg]] = phase_xy
+
+        # Top face slaves
+        for i in range(N):
+            for cp in range(8):
+                sg = global_dof_number(i, N, N, cp)
+                mg = global_dof_number(i, 0, N, cp)
+                T[sg, gdof_to_reduced[mg]] = phase_y
 
     return T, master_dofs
 
 
-def bloch_reduce(K, M, T):
+def bloch_reduce(K, M, T, use_sparse=False):
     """
     Apply Bloch reduction: Kbar = T^H K T, Mbar = T^H M T.
-    """
-    if HAS_SCIPY and sp.issparse(K):
-        # Sparse K, dense T -> result is dense (T is dense complex)
-        K_dense = K.toarray() if sp.issparse(K) else K
-        M_dense = M.toarray() if sp.issparse(M) else M
-    else:
-        K_dense = K
-        M_dense = M
 
-    Kbar = T.conj().T @ K_dense @ T
-    Mbar = T.conj().T @ M_dense @ T
+    When K, M, T are all sparse, uses sparse matrix multiplication
+    (no dense conversion in the large-mesh path).
+
+    Parameters:
+        K, M : full-system stiffness and mass matrices
+        T    : Bloch transformation matrix
+        use_sparse : if True and inputs are sparse, use sparse products
+
+    Returns:
+        Kbar, Mbar : reduced matrices (same type as inputs)
+    """
+    use_sparse = use_sparse and HAS_SCIPY and sp.issparse(K) and sp.issparse(M) and sp.issparse(T)
+
+    if use_sparse:
+        # T^H K T: first compute K @ T (sparse @ sparse), then T^H @ result
+        KT = K @ T
+        Kbar = T.conj().T @ KT
+        MT = M @ T
+        Mbar = T.conj().T @ MT
+        # Ensure CSR format for efficient eigensolver use
+        Kbar = Kbar.tocsr()
+        Mbar = Mbar.tocsr()
+    else:
+        K_dense = K.toarray() if sp.issparse(K) else np.array(K, dtype=complex)
+        M_dense = M.toarray() if sp.issparse(M) else np.array(M, dtype=complex)
+        T_dense = T.toarray() if sp.issparse(T) else np.array(T, dtype=complex)
+
+        Kbar = T_dense.conj().T @ K_dense @ T_dense
+        Mbar = T_dense.conj().T @ M_dense @ T_dense
+
     return Kbar, Mbar
 
 
-def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False):
+# ---------------------------------------------------------------------------
+# Generalised eigenproblem solver
+# ---------------------------------------------------------------------------
+
+def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False,
+                                   sigma=1e-10, neg_tol=NEG_EIG_TOL):
     """
     Solve the generalised eigenproblem Kbar d = omega^2 Mbar d.
 
+    Kbar and Mbar are Hermitian, Mbar is positive definite.
+    Uses scipy.sparse.linalg.eigsh with shift-invert strategy when sparse.
+
     Parameters:
-        Kbar, Mbar : (n, n) matrices (dense or sparse)
-        n_modes    : number of lowest modes to return
+        Kbar, Mbar : reduced stiffness and mass matrices
+        n_modes    : number of lowest eigenvalues to return
         use_sparse : if True and scipy available, use sparse eigensolver
+        sigma      : shift for shift-invert (near zero for small eigenvalues)
+        neg_tol    : scale-aware tolerance for negative eigenvalues.
+                     Eigenvalues with |w2| <= neg_tol * max(1.0, w2_max)
+                     are treated as roundoff-level and clipped.
+                     Significant negative eigenvalues raise ValueError.
 
     Returns:
         omega2 : (n_modes,) real eigenvalues (omega^2), sorted ascending
         omega  : (n_modes,) real frequencies, sorted ascending
-        modes  : (n, n_modes) eigenvectors in reduced DOFs
+        modes  : (n_reduced, n_modes) eigenvectors in reduced DOFs
+        solver_info : dict with 'solver' ('sparse' or 'dense'), 'n_modes', 'converged'
     """
+    use_sparse = use_sparse and HAS_SCIPY and sp.issparse(Kbar) and sp.issparse(Mbar)
+
     n = Kbar.shape[0]
     if n_modes is None:
         n_modes = n
 
-    if use_sparse and HAS_SCIPY and sp.issparse(Kbar):
-        # Use scipy sparse generalized eigensolver with shift-invert
-        sigma = 1e-10
-        A = Kbar - sigma * Mbar
+    if n_modes >= n:
+        n_modes = n - 1  # eigsh requires k < n
+
+    solver_info = {'solver': 'dense', 'n_modes': n_modes, 'converged': True}
+
+    if use_sparse:
         try:
-            lu = spla.splu(A.tocsc())
-            def matvec(v):
-                return lu.solve(Mbar @ v)
-            op = spla.LinearOperator((n, n), matvec=matvec, rmatvec=matvec)
-            theta, Z = spla.eigsh(op, k=min(n_modes, n - 1), which='LM', tol=1e-10)
-            omega2 = 1.0 / theta + sigma
+            # Use scipy sparse generalised eigensolver with shift-invert.
+            # eigsh(A, k, M=Mbar, sigma=0.0, which='LM') finds the smallest
+            # eigenvalues of the generalised Hermitian problem
+            #   A d = omega^2 M d
+            # using shift-invert with sigma=0 internally. The returned
+            # theta values are the eigenvalues omega^2 of the original
+            # problem (scipy returns Ritz values of the original problem).
+            # A and Mbar must be Hermitian; Mbar must be positive definite.
+            K_csc = Kbar.tocsc()
+            M_csc = Mbar.tocsc()
+
+            theta, Z = spla.eigsh(
+                K_csc, k=n_modes, M=M_csc, sigma=0.0,
+                which='LM', tol=1e-10, maxiter=1000
+            )
+
+            # theta are the eigenvalues omega^2 of the original problem
+            omega2 = theta.real
             modes_reduced = Z
-        except Exception:
-            # Fallback to dense scipy generalized eigensolver
+
+            solver_info['solver'] = 'sparse'
+            solver_info['converged'] = True
+
+        except Exception as e:
+            # Fallback to dense solver
             K_dense = Kbar.toarray() if sp.issparse(Kbar) else np.array(Kbar, dtype=complex)
             M_dense = Mbar.toarray() if sp.issparse(Mbar) else np.array(Mbar, dtype=complex)
             omega2, Z = scipy_eigh(K_dense, M_dense)
             modes_reduced = Z
-    elif HAS_SCIPY:
-        # Dense scipy generalized eigensolver (more robust than manual Cholesky)
+            solver_info['solver'] = 'dense (fallback)'
+            solver_info['converged'] = True
+    else:
+        # Dense generalized eigensolver via scipy
         K_dense = np.array(Kbar, dtype=complex) if not np.iscomplexobj(Kbar) else Kbar
         M_dense = np.array(Mbar, dtype=complex) if not np.iscomplexobj(Mbar) else Mbar
         omega2, Z = scipy_eigh(K_dense, M_dense)
         modes_reduced = Z
-    else:
-        # Dense Cholesky-based solver (fallback without scipy)
-        K_dense = np.array(Kbar, dtype=complex) if not np.iscomplexobj(Kbar) else Kbar
-        M_dense = np.array(Mbar, dtype=complex) if not np.iscomplexobj(Mbar) else Mbar
 
-        try:
-            Lchol = np.linalg.cholesky(M_dense.real)
-        except np.linalg.LinAlgError:
-            Lchol = np.linalg.cholesky(M_dense.real + 1e-10 * np.eye(n))
-
-        Y = np.linalg.solve(Lchol, np.eye(n, dtype=complex))
-        A = Y @ K_dense @ Y.conj().T
-        omega2, Z = np.linalg.eigh(A)
-        modes_reduced = Y.conj().T @ Z
-
+    # Sort and clip
     idx = np.argsort(omega2)
-    omega2 = np.real(omega2[idx][:n_modes])
+    omega2 = omega2[idx][:n_modes]
     modes_reduced = modes_reduced[:, idx][:, :n_modes]
-    omega = np.sqrt(np.maximum(omega2, 0.0))
 
-    return omega2, omega, modes_reduced
+    # Check for significant negative eigenvalues
+    w2_max = max(np.max(np.abs(omega2)), 1.0)
+    neg_threshold = neg_tol * w2_max
+    significant_neg = omega2[omega2 < -neg_threshold]
+    if len(significant_neg) > 0:
+        raise ValueError(
+            f"Significant negative eigenvalues detected: {significant_neg[:5]} "
+            f"(threshold = {-neg_threshold:.3e}). Mass matrix may be indefinite "
+            "or the problem is unstable."
+        )
+
+    # Clip roundoff-level negatives to zero
+    omega2 = np.where(omega2 < 0.0, 0.0, omega2)
+
+    omega = np.sqrt(omega2)
+
+    return omega2, omega, modes_reduced, solver_info
 
 
 def full_cell_eigenvectors(modes_reduced, T):
     """Map reduced eigenvectors back to full-cell DOFs: d_full = T @ d_reduced."""
+    if sp.issparse(T):
+        return T @ modes_reduced  # sparse @ dense = dense
     return T @ modes_reduced
 
 
@@ -1054,6 +1030,8 @@ def mass_weighted_mac(d1, d2, M_full):
 
     Invariant under arbitrary complex phase.
     """
+    if sp.issparse(M_full):
+        M_full = M_full.toarray()
     d1H_M_d2 = np.vdot(d1, M_full @ d2)
     d1H_M_d1 = np.vdot(d1, M_full @ d1).real
     d2H_M_d2 = np.vdot(d2, M_full @ d2).real
@@ -1062,9 +1040,112 @@ def mass_weighted_mac(d1, d2, M_full):
     return abs(d1H_M_d2) ** 2 / (d1H_M_d1 * d2H_M_d2)
 
 
+# ---------------------------------------------------------------------------
+# Heterogeneous integration: inclusion area from quadrature points
+# ---------------------------------------------------------------------------
+
+def compute_inclusion_area_from_quadrature(N, L, inclusion, n_sub=4, n_gauss=4):
+    """
+    Calculate the inclusion area directly from the material-labelled quadrature
+    points and weights used by the assembly.
+
+    Parameters:
+        N, L          : mesh size and cell length
+        inclusion     : inclusion dict with 'center', 'radius'
+        n_sub         : subcells per direction for cut elements
+        n_gauss       : Gauss points per direction within each subcell
+
+    Returns:
+        area_num      : numerically integrated inclusion area
+        area_exact    : analytical circle area pi * r0^2
+        rel_error     : relative error |area_num - area_exact| / area_exact
+        n_points_in   : number of quadrature points inside inclusion
+        n_points_total: total number of quadrature points in cut elements
+    """
+    h = L / N
+    inc_center = inclusion['center']
+    inc_radius = inclusion['radius']
+
+    gx, gw = np.polynomial.legendre.leggauss(n_gauss)
+    sub_hx = h / n_sub
+    sub_hy = h / n_sub
+
+    area_num = 0.0
+    n_points_in = 0
+    n_points_total = 0
+
+    for ei in range(N):
+        for ej in range(N):
+            x_el = (ei + 0.5) * h
+            y_el = (ej + 0.5) * h
+
+            # Check if element is cut by inclusion
+            center_inside = point_in_circle(x_el, y_el, inc_center[0], inc_center[1], inc_radius)
+            corners_inside = []
+            for lv in range(4):
+                xc = (ei + _CORNER_XI_INT[lv]) * h
+                yc = (ej + _CORNER_ETA_INT[lv]) * h
+                corners_inside.append(point_in_circle(xc, yc, inc_center[0], inc_center[1], inc_radius))
+            is_cut = not (all(corners_inside) or not any(corners_inside))
+
+            if not is_cut:
+                # If element is entirely inside inclusion, add its full area
+                if center_inside:
+                    area_num += h * h
+                continue
+
+            # Cut element: integrate over subcells
+            for si in range(n_sub):
+                for sj in range(n_sub):
+                    for gi in range(n_gauss):
+                        for gj in range(n_gauss):
+                            xi = gx[gi]
+                            eta = gx[gj]
+                            w = gw[gi] * gw[gj]
+                            # Map to physical coordinates within subcell
+                            sx = x_el - h / 2 + si * sub_hx + (xi + 1) * sub_hx / 2
+                            sy = y_el - h / 2 + sj * sub_hy + (eta + 1) * sub_hy / 2
+                            # Quadrature weight for this point (scaled to physical area)
+                            # Mapping from [-1,1] to physical: dx = sub_hx/2 * dxi
+                            w_phys = w * (sub_hx / 2.0) * (sub_hy / 2.0)
+                            n_points_total += 1
+                            if point_in_circle(sx, sy, inc_center[0], inc_center[1], inc_radius):
+                                area_num += w_phys
+                                n_points_in += 1
+
+    area_exact = math.pi * inc_radius ** 2
+    rel_error = abs(area_num - area_exact) / area_exact if area_exact > 0 else 0.0
+
+    return area_num, area_exact, rel_error, n_points_in, n_points_total
+
+
+def compute_inclusion_area(r0, n_sub_test=50):
+    """
+    Compute the area of a circle of radius r0 by numerical integration
+    over a fine grid, for comparison with analytical pi*r0^2.
+    (Kept for backward compatibility.)
+    """
+    n = n_sub_test
+    count = 0
+    total = n * n
+    for i in range(n):
+        for j in range(n):
+            x = -r0 + (2 * r0 * i) / (n - 1) if n > 1 else 0
+            y = -r0 + (2 * r0 * j) / (n - 1) if n > 1 else 0
+            if x * x + y * y <= r0 ** 2:
+                count += 1
+    area_num = count / total * (2 * r0) ** 2
+    area_analytical = math.pi * r0 ** 2
+    return area_num, area_analytical
+
+
+# ---------------------------------------------------------------------------
+# Dispersion path computation
+# ---------------------------------------------------------------------------
+
 def dispersion_path(N, L, C, rho, L_tensor, ell_i, k_points, n_gauss=4,
                     n_modes=None, inclusion=None, n_sub=4,
-                    use_sparse=False):
+                    use_sparse=True):
     """
     Compute dispersion along a list of k-points.
 
@@ -1078,22 +1159,25 @@ def dispersion_path(N, L, C, rho, L_tensor, ell_i, k_points, n_gauss=4,
         use_sparse : use sparse eigensolver
 
     Returns:
-        results : list of dicts with keys 'kx', 'ky', 'omega2', 'omega', 'modes_reduced', 'T'
+        results : list of dicts with keys 'kx', 'ky', 'omega2', 'omega',
+                  'modes_reduced', 'T', 'solver_info', 'K_full', 'M_full'
     """
     # Assemble once
     K, M, ndof = assemble_global(N, L, C, rho, L_tensor, ell_i, n_gauss,
-                                 inclusion=inclusion, n_sub=n_sub)
+                                 inclusion=inclusion, n_sub=n_sub,
+                                 use_sparse=use_sparse)
 
     results = []
     for kx, ky in k_points:
-        T, _ = build_bloch_transformation(N, kx, ky, L)
-        Kbar, Mbar = bloch_reduce(K, M, T)
-        omega2, omega, modes = solve_generalized_eigenproblem(
+        T, _ = build_bloch_transformation(N, kx, ky, L, use_sparse=use_sparse)
+        Kbar, Mbar = bloch_reduce(K, M, T, use_sparse=use_sparse)
+        omega2, omega, modes, solver_info = solve_generalized_eigenproblem(
             Kbar, Mbar, n_modes, use_sparse=use_sparse)
         results.append({
             'kx': kx, 'ky': ky,
             'omega2': omega2, 'omega': omega,
             'modes_reduced': modes, 'T': T,
+            'solver_info': solver_info,
             'K_full': K, 'M_full': M
         })
     return results
@@ -1122,23 +1206,3 @@ def exact_folded_spectrum(kx, ky, L, cT, cL, L_tensor, ell_i, nmax):
             out.append((wL, f"L({m},{n})"))
     out.sort(key=lambda r: r[0])
     return out
-
-
-def compute_inclusion_area(r0, n_sub_test=50):
-    """
-    Compute the area of a circle of radius r0 by numerical integration
-    over a fine grid, for comparison with analytical pi*r0^2.
-    """
-    # Simple Monte Carlo / grid integration
-    n = n_sub_test
-    count = 0
-    total = n * n
-    for i in range(n):
-        for j in range(n):
-            x = -r0 + (2 * r0 * i) / (n - 1) if n > 1 else 0
-            y = -r0 + (2 * r0 * j) / (n - 1) if n > 1 else 0
-            if x * x + y * y <= r0 ** 2:
-                count += 1
-    area_num = count / total * (2 * r0) ** 2
-    area_analytical = math.pi * r0 ** 2
-    return area_num, area_analytical
