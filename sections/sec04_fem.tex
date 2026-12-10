@@ -25,7 +25,7 @@ Each vertex has four degrees of freedom for each displacement component, giving 
 \end{figure*}
 
 \subsection{Element matrices}
-The engineering strain vector $\bm\varepsilon = [\varepsilon_{11}, \varepsilon_{22}, \gamma_{12}]^{\mathsf{T}}$ with $\varepsilon_{11} = \partial u_1/\partial x$, $\varepsilon_{22} = \partial u_2/\partial y$, $\gamma_{12} = \partial u_1/\partial y + \partial u_2/\partial x$, and the strain-gradient tensors $\bm\eta_k = \partial \bm\varepsilon/\partial x_k$ within element $e$ are related to the element nodal displacement vector $\bm{d}^e \in \mathbb{R}^{32}$ through the kinematic strain--displacement matrix $\bmB^c$ and the strain-gradient matrices $\bmB^g_k$:
+The engineering strain vector $\bm\varepsilon = [\varepsilon_{11}, \varepsilon_{22}, \gamma_{12}]^{\mathsf{T}}$ with $\varepsilon_{11} = \partial u_1/\partial x$, $\varepsilon_{22} = \partial u_2/\partial y$, $\gamma_{12} = \partial u_1/\partial y + \partial u_2/\partial x$, and the strain-gradient tensors $\bm\eta_k = \partial \bm\varepsilon/\partial x_k$ within element $e$ are related to the element nodal displacement vector $\bm{d}^e \in \mathbb{C}^{32}$ through the kinematic strain--displacement matrix $\bmB^c$ and the strain-gradient matrices $\bmB^g_k$:
 \begin{equation}
 \begin{split}
 \bm\varepsilon &= \bmB^c \bm{d}^e,\\
@@ -38,7 +38,7 @@ The vector displacement interpolation matrix $\bmN(\mathbf{x})$ maps the 32 elem
 \begin{bmatrix} u_1(\mathbf{x}) \\ u_2(\mathbf{x}) \end{bmatrix} = \bmN(\mathbf{x}) \bm{d}^e,
 \label{eq:N_interp}
 \end{equation}
-where $\bmN(\mathbf{x})$ is a $(2 \times 32)$ matrix assembled from the 16 BFS shape functions and their first derivatives according to Eq.~(\ref{eq:bfs_interpolation}).
+where $\bmN(\mathbf{x})$ is a $(2 \times 32)$ matrix assembled from the 16 BFS shape functions according to Eq.~(\ref{eq:bfs_interpolation}).
 
 The stiffness matrix for the element, $\bmK^e$ is divided into a classical part and a gradient part:
 \begin{equation}
@@ -62,18 +62,18 @@ In a homogeneous element, the stiffness and mass integrands have degree at most 
 \subsubsection{Mass and micro-inertia matrices}
 The kinetic energy gives the classical and micro-inertia mass contributions:
 \begin{equation}
-\bmM^e = \bmM_0 + \ell_{\mathrm{i}}^2 \bmM^g,
+\bmM^e = \bmM_0 + \bmM^g,
 \label{eq:Me_total}
 \end{equation}
 with:
 \begin{equation}
 \begin{split}
 \bmM_0 &= \int_{\Omega_e} \rho(\mathbf{x}) \bmN^{\mathsf{T}} \bmN \,\dif\Omega, \\
-\bmM^g &= \sum_{k=1}^2 \int_{\Omega_e} \rho(\mathbf{x}) \left(\frac{\partial \bmN}{\partial x_k}\right)^{\mathsf{T}} \left(\frac{\partial \bmN}{\partial x_k}\right) \,\dif\Omega.
+\bmM^g &= \sum_{k=1}^2 \int_{\Omega_e} \rho(\mathbf{x}) \ell_{\mathrm{i}}(\mathbf{x})^2 \left(\frac{\partial \bmN}{\partial x_k}\right)^{\mathsf{T}} \left(\frac{\partial \bmN}{\partial x_k}\right) \,\dif\Omega.
 \end{split}
 \label{eq:Mg_int}
 \end{equation}
-For heterogeneous elements, the density $\rho(\mathbf{x})$ and the micro-inertia length $\ell_{\mathrm{i}}(\mathbf{x})$ are phase-dependent and are evaluated inside the integral at each integration point; the micro-inertia contribution is accumulated as $\rho(\mathbf{x})\,\ell_{\mathrm{i}}(\mathbf{x})^2$ per integration point. $\bmM_0$ is symmetric and positive definite for $\rho > 0$. $\bmM^g$ is symmetric and positive semidefinite. Their sum $\bmM^e = \bmM_0 + \ell_{\mathrm{i}}^2\bmM^g$ is strictly positive definite for any $\rho > 0$.
+For heterogeneous elements, the density $\rho(\mathbf{x})$ and the micro-inertia length $\ell_{\mathrm{i}}(\mathbf{x})$ are phase-dependent and are evaluated inside the integral at each integration point; the micro-inertia contribution is accumulated as $\rho(\mathbf{x})\,\ell_{\mathrm{i}}(\mathbf{x})^2$ per integration point. $\bmM_0$ is symmetric and positive definite for $\rho > 0$. $\bmM^g$ is symmetric and positive semidefinite. Their sum $\bmM^e = \bmM_0 + \bmM^g$ is strictly positive definite for any $\rho > 0$.
 
 \subsection{Bloch reduction and eigenproblem}
 To impose the Bloch conditions on $\partial\Omega_{\mathrm{cell}}$, we split the global degrees of freedom $\bm{d}$ into interior ($I$), master-boundary ($M$) and slave-boundary ($S$) sets:
@@ -123,7 +123,7 @@ The full matrix $\bmT(\bmk)$ is rectangular with full column rank; it is not uni
 The generalised eigenvalues $\omega_n^2$ are therefore real and non-negative. Shifting $\bmk$ by a reciprocal-lattice vector $\bm{G}$ leaves every Bloch phase unchanged, so the reduced stiffness and mass matrices satisfy $\bar{\bmK}(\bmk + \bm{G}) = \bar{\bmK}(\bmk)$ and $\bar{\bmM}(\bmk + \bm{G}) = \bar{\bmM}(\bmk)$. The spectrum is periodic across reciprocal space.
 
 \subsubsection{Branch tracking}
-Modes of different spatial symmetry can cross along high-symmetry paths. The Modal Assurance Criterion (MAC) is available for post-processing mode identification between adjacent wave vectors (Eq.~\ref{eq:mac_def}); its automated use for branch tracking with adaptive step halving is deferred to a future stage and is not claimed to be implemented in the current solver. Band gaps are computed from the frequency-ordered eigenvalues $\barw_1(\bmk) \le \barw_2(\bmk) \le \dots \le \barw_N(\bmk)$, independently of any mode labels.
+Modes of different spatial symmetry can cross along high-symmetry paths. The Modal Assurance Criterion (MAC) is available for post-processing mode identification between adjacent wave vectors (Eq.~\ref{eq:mac_def}); automated branch tracking with adaptive step halving is not claimed to be implemented in the current solver. Band gaps are computed from the frequency-ordered eigenvalues $\barw_1(\bmk) \le \barw_2(\bmk) \le \dots \le \barw_N(\bmk)$, independently of any mode labels.
 
 Let $\bm{d}_m(\bmk)=\bmT(\bmk)\bar{\bm{d}}_m(\bmk)$ be the full-cell eigenvector. Let $\bmM$ be the common assembled full-cell mass matrix, which includes gradient micro-inertia. The cross-wavevector MAC is
 \begin{equation}
