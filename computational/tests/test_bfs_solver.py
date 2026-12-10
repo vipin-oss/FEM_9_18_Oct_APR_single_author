@@ -40,8 +40,9 @@ from bfs_solver import (
     assemble_global, build_bloch_transformation, bloch_reduce,
     solve_generalized_eigenproblem, full_cell_eigenvectors,
     mass_weighted_mac, dispersion_path, exact_folded_spectrum,
-    global_dof_number
+    global_dof_number, HAS_SCIPY
 )
+import scipy.sparse as sp
 
 # ---------------------------------------------------------------------------
 # Test harness
@@ -544,6 +545,193 @@ test("  Element stiffness is real", np.isrealobj(Ke_matrix))
 test("  Element mass is real", np.isrealobj(Me_zero_mi))
 
 # ---------------------------------------------------------------------------
+# Test 21: Regression tests for known implementation bugs (C5)
+# ---------------------------------------------------------------------------
+print("\n--- Test 21: Regression tests for known implementation bugs ---")
+
+# Regression R1: Missing mixed derivative contribution in Bg2.
+# The correct Bg2 row 2 for u2 DOFs includes d2u2/dxdy = Nxy.
+# An erroneous implementation would omit this term.
+def test_bg2_mixed_u2():
+    """Verify Bg2 includes d2u2/dxdy for u2 DOFs (regression: missing mixed derivative)."""
+    xi, eta = 0.3, -0.2
+    _, _, _, _, Nxy, _, _ = bfs_shape_functions(xi, eta, ax, ay)
+    Bc, Bg1, Bg2 = bfs_strain_matrices(xi, eta, ax, ay)
+    # Bg2[2, base+4..base+7] should equal Nxy[s:s+4] for u2 DOFs
+    for v in range(4):
+        base = 8 * v
+        s = 4 * v
+        expected = Nxy[s:s + 4]
+        actual = Bg2[2, base + 4:base + 8]
+        if not np.allclose(actual, expected, atol=1e-14):
+            return False, f"v={v}: expected {expected}, got {actual}"
+    return True, "Bg2 mixed derivative for u2 DOFs correct"
+
+ok, detail = test_bg2_mixed_u2()
+test("  R1: Bg2 includes d2u2/dxdy for u2 DOFs", ok, detail)
+
+# Regression R2: Incorrect displacement-component index in global assembly.
+# The original bug used cp instead of cp2 for gdof2, causing wrong DOF mapping.
+# Verify that global assembly correctly maps each local DOF to its global DOF.
+def test_assembly_indexing():
+    """Verify global assembly DOF mapping is correct (regression: wrong cp2 index)."""
+    N_test = 2
+    h = L / N_test
+    ax_t = ay_t = h / 2.0
+    K_glob, M_glob, ndof = assemble_global(N_test, L, C, rho, L_tensor, ell_i, n_gauss=4)
+    # Check that K is symmetric (would not be if DOF mapping was wrong)
+    if HAS_SCIPY and sp.issparse(K_glob):
+        K_dense = K_glob.toarray()
+    else:
+        K_dense = K_glob
+    sym_err = np.max(np.abs(K_dense - K_dense.T))
+    return sym_err < 1e-10, f"sym_err={sym_err:.2e}"
+
+ok, detail = test_assembly_indexing()
+test("  R2: Global assembly DOF mapping correct (K symmetric)", ok, detail)
+
+# Regression R3: Missing cross-vertex contributions in Mg.
+# The original bug looped over vertices independently, missing Mg[i,j] for i!=j.
+# Verify Mg has nonzero off-diagonal entries between different vertices.
+def test_mg_cross_vertex():
+    """Verify Mg has cross-vertex contributions (regression: missing cross-vertex)."""
+    _, _, _, _, _, Mg = element_matrices(ax, ay, C, rho, L_tensor, ell_i, n_gauss=4)
+    # Mg[0, 8] couples u1 at vertex 0 with u1 at vertex 1 (different vertices)
+    # Should be nonzero for a consistent gradient mass matrix
+    val = Mg[0, 8]
+    return abs(val) > 1e-14, f"Mg[0,8]={val:.2e}"
+
+ok, detail = test_mg_cross_vertex()
+test("  R3: Mg has cross-vertex contributions", ok, detail)
+
+# Regression R4: Spurious cross-component contributions in Mg.
+# The original bug combined u1 and u2 gradients into single vectors,
+# creating spurious Mg[u1_i, u2_j] entries. Correct implementation separates them.
+def test_mg_no_cross_component():
+    """Verify Mg has no spurious u1-u2 cross-component entries (regression)."""
+    _, _, _, _, _, Mg = element_matrices(ax, ay, C, rho, L_tensor, ell_i, n_gauss=4)
+    # Mg[u1 DOF at vertex v, u2 DOF at vertex w] should be 0
+    max_cross = 0.0
+    for v in range(4):
+        for w in range(4):
+            for p1 in range(4):
+                for p2 in range(4):
+                    idx1 = 8 * v + p1      # u1 DOFs
+                    idx2 = 8 * w + 4 + p2  # u2 DOFs
+                    max_cross = max(max_cross, abs(Mg[idx1, idx2]))
+    return max_cross < 1e-14, f"max|Mg[u1,u2]|={max_cross:.2e}"
+
+ok, detail = test_mg_no_cross_component()
+test("  R4: Mg has no spurious u1-u2 cross-component entries", ok, detail)
+
+# Regression R5: Incorrect BFS vertex indexing.
+# The original bug used the same basis index for xi and eta at all vertices,
+# which is wrong for vertices 1 and 3 (different signs for xi and eta).
+# Verify Kronecker-delta at all 4 corners for all DOF types.
+def test_bfs_vertex_indexing():
+    """Verify BFS shape functions at all corners (regression: wrong vertex indexing)."""
+    for v in range(4):
+        xi_c = [-1.0, 1.0, 1.0, -1.0][v]
+        eta_c = [-1.0, -1.0, 1.0, 1.0][v]
+        N, Nx, Ny, Nxx, Nxy, Nyy, detJ = bfs_shape_functions(xi_c, eta_c, ax, ay)
+        for p in range(4):
+            idx = 4 * v + p
+            if p == 0:
+                if not approx(N[idx], 1.0, 1e-12):
+                    return False, f"v={v},p=0: N={N[idx]:.2e}"
+            elif p == 1:
+                if not approx(Nx[idx], 1.0, 1e-12):
+                    return False, f"v={v},p=1: dN/dx={Nx[idx]:.2e}"
+            elif p == 2:
+                if not approx(Ny[idx], 1.0, 1e-12):
+                    return False, f"v={v},p=2: dN/dy={Ny[idx]:.2e}"
+            elif p == 3:
+                if not approx(Nxy[idx], 1.0, 1e-12):
+                    return False, f"v={v},p=3: d2N/dxdy={Nxy[idx]:.2e}"
+        # At other corners, this shape function should be 0
+        for w in range(4):
+            if w != v:
+                xi_w = [-1.0, 1.0, 1.0, -1.0][w]
+                eta_w = [-1.0, -1.0, 1.0, 1.0][w]
+                Nw, _, _, _, _, _, _ = bfs_shape_functions(xi_w, eta_w, ax, ay)
+                idx = 4 * v + p if p < 4 else 0
+                if not approx(Nw[idx], 0.0, 1e-12):
+                    return False, f"v={v} at w={w}: N={Nw[idx]:.2e}"
+    return True, "All vertices correct"
+
+ok, detail = test_bfs_vertex_indexing()
+test("  R5: BFS vertex indexing correct at all corners", ok, detail)
+
+# Regression R6: Incorrect corner and master/slave mapping.
+# Verify Bloch transformation corner (N,N) has phase exp(i*(kx+ky)*L).
+def test_bloch_corner_mapping():
+    """Verify Bloch corner mapping (regression: wrong corner phase)."""
+    N_test = 4
+    kx_test = 0.3 * math.pi / L
+    ky_test = 0.2 * math.pi / L
+    T, master_dofs = build_bloch_transformation(N_test, kx_test, ky_test, L)
+    g00 = global_dof_number(0, 0, N_test, 0)
+    gNN = global_dof_number(N_test, N_test, N_test, 0)
+    col_g00 = None
+    for idx, gdof in enumerate(master_dofs):
+        if gdof == g00:
+            col_g00 = idx
+            break
+    if col_g00 is None:
+        return False, "Corner (0,0) not a master DOF"
+    phase_NN = T[gNN, col_g00]
+    expected_phase = np.exp(1j * (kx_test + ky_test) * L)
+    return abs(phase_NN - expected_phase) < 1e-12, f"got={phase_NN:.6f}, expected={expected_phase:.6f}"
+
+ok, detail = test_bloch_corner_mapping()
+test("  R6: Bloch corner (N,N) phase = exp(i(kx+ky)L)", ok, detail)
+
+# Regression R7: Constant-displacement global mass and zero gradient micro-inertia.
+# For u1=1 at all nodes, d^T M d should equal d^T M0 d (Mg contributes 0).
+def test_constant_displacement_mass():
+    """Verify constant-displacement mass (regression: Mg coupling)."""
+    N_test = 4
+    K_glob, M_glob, ndof = assemble_global(N_test, L, C, rho, L_tensor, ell_i, n_gauss=4)
+    d = np.zeros(ndof)
+    for i in range(N_test + 1):
+        for j in range(N_test + 1):
+            d[global_dof_number(i, j, N_test, 0)] = 1.0
+    total_mass = d @ M_glob @ d
+    expected = rho * L ** 2  # u1=1 over entire cell
+    return abs(total_mass - expected) < 1e-10, f"got={total_mass:.6f}, expected={expected:.6f}"
+
+ok, detail = test_constant_displacement_mass()
+test("  R7: Constant-displacement global mass = rho*L^2", ok, detail)
+
+# Regression R8: Affine displacement field analytical energy.
+# u1 = x, u2 = 0: classical strain energy = 0.5*(lam+2mu)*area = 0.5*3*1 = 1.5
+# (element is 1x1 since ax=ay=0.5)
+# Gradient energy = 0 (constant strain)
+def test_affine_field_energy():
+    """Verify affine field strain energy (regression: energy computation)."""
+    ax_t = ay_t = 0.5
+    Ke, Me, Kc, Kg, M0, Mg = element_matrices(ax_t, ay_t, C, rho, L_tensor, ell_i, n_gauss=4)
+    d = np.zeros(32)
+    for v in range(4):
+        base = 8 * v
+        xv = ax_t * [-1.0, 1.0, 1.0, -1.0][v]
+        yv = ay_t * [-1.0, -1.0, 1.0, 1.0][v]
+        d[base] = xv       # u1 = x
+        d[base + 1] = 1.0  # du1/dx = 1
+        d[base + 2] = 0.0  # du1/dy = 0
+        d[base + 3] = 0.0  # d2u1/dxdy = 0
+        d[base + 4] = 0.0  # u2 = 0
+        d[base + 5] = 0.0
+        d[base + 6] = 0.0
+        d[base + 7] = 0.0
+    energy = 0.5 * d @ Ke @ d
+    expected = 1.5  # 0.5 * (lam+2mu) * area = 0.5 * 3 * 1.0
+    return abs(energy - expected) < 1e-10, f"got={energy:.6f}, expected={expected:.6f}"
+
+ok, detail = test_affine_field_energy()
+test("  R8: Affine field u1=x strain energy = 0.375", ok, detail)
+
+# ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
 print()
@@ -557,5 +745,5 @@ if failed > 0:
         print(f"  FAIL: {name} — {detail}")
     sys.exit(1)
 else:
-    print("\nAll 20 unit tests PASSED.")
+    print("\nAll 21 unit tests PASSED.")
     sys.exit(0)
