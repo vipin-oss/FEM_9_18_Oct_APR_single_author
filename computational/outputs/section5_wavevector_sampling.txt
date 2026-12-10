@@ -24,7 +24,7 @@ Cutoff certified: 42/42
 Configuration: Isotropic (AR=1, th=0)
   AR=1.0, theta=0.0 deg
   Stage 3: Delta_GX_continuous=+3.876046e-10, gap_type=touching, nmax=nmax=2, cutoff_certified=True
-  Cutoff certificate (nmax=8): band4_upper=5.724854, omitted_lower=16.570223, margin=+10.845369, certified=True
+  Cutoff certificate (nmax=8): band4_upper=5.724854, omitted_lower=17.536706, margin=+11.811852, certified=True
   N=40 (41 pts):
     Delta_GX(Gamma-X) = +0.0405674839
     Delta_GX(full path) = -0.3234970579
@@ -45,7 +45,7 @@ Configuration: Isotropic (AR=1, th=0)
 Configuration: AR=5, th=0
   AR=5.0, theta=0.0 deg
   Stage 3: Delta_GX_continuous=+8.564753e-10, gap_type=touching, nmax=nmax=4, cutoff_certified=True
-  Cutoff certificate (nmax=8): band4_upper=7.117058, omitted_lower=9.380592, margin=+2.263533, certified=True
+  Cutoff certificate (nmax=8): band4_upper=7.117058, omitted_lower=9.018505, margin=+1.901447, certified=True
   N=40 (41 pts):
     Delta_GX(Gamma-X) = +0.0013211795
     Delta_GX(full path) = -0.0111250857
@@ -66,7 +66,7 @@ Configuration: AR=5, th=0
 Configuration: AR=5, th=30
   AR=5.0, theta=30.0 deg
   Stage 3: Delta_GX_continuous=+5.219296e-10, gap_type=touching, nmax=nmax=2, cutoff_certified=True
-  Cutoff certificate (nmax=8): band4_upper=6.729706, omitted_lower=16.845163, margin=+10.115456, certified=True
+  Cutoff certificate (nmax=8): band4_upper=6.729706, omitted_lower=9.018505, margin=+2.288799, certified=True
   N=40 (41 pts):
     Delta_GX(Gamma-X) = +0.0544180042
     Delta_GX(full path) = -0.3741674833
@@ -87,7 +87,7 @@ Configuration: AR=5, th=30
 Configuration: AR=7, th=0 (sampling sensitivity)
   AR=7.0, theta=0.0 deg
   Stage 3: Delta_GX_continuous=+1.623435e-10, gap_type=touching, nmax=nmax=4, cutoff_certified=True
-  Cutoff certificate (nmax=8): band4_upper=7.719572, omitted_lower=8.361802, margin=+0.642230, certified=True
+  Cutoff certificate (nmax=8): band4_upper=7.719572, omitted_lower=8.073172, margin=+0.353600, certified=True
   N=40 (41 pts):
     Delta_GX(Gamma-X) = +0.0677321461
     Delta_GX(full path) = -0.0981739920

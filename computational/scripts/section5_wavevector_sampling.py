@@ -295,9 +295,19 @@ def compute_cutoff_certificate(AR, theta_deg, nmax_ret):
     """
     Conservative reciprocal-vector cutoff certificate over Gamma-X.
 
-    Uses endpoint bounds on the convex quadratic forms |q|^2 and q^T L q,
-    together with a conservative denominator bound. Four explicit retained
-    candidate modes bound the fourth ordered eigenfrequency.
+    Uses a global omitted-mode lower bound:
+      q_min = (2 * nmax_ret + 1) * pi / L
+      lambda_min = smallest eigenvalue of the positive-definite length tensor
+      omega_T^2 >= cT^2 * q_min^2 * (1 + lambda_min * q_min^2 / 10) /
+                      (1 + ell_i^2 * q_min^2)
+
+    The radial function is monotonically increasing for the adopted
+    positive material parameters, so q_min gives a rigorous lower bound
+    on every omitted mode's frequency over Gamma-X.
+
+    Four explicit retained candidate modes bound the fourth ordered
+    eigenfrequency (retained modes have |m|,|n| <= nmax_ret, so omitted
+    modes all have |q| >= q_min).
 
     Returns dict with:
       certified : bool  — True if band4_upper < omitted_lower
@@ -307,6 +317,20 @@ def compute_cutoff_certificate(AR, theta_deg, nmax_ret):
     """
     Lm = length_tensor(AR, theta_deg)
 
+    # Smallest eigenvalue of the positive-definite length tensor
+    eigvals = np.linalg.eigvalsh(Lm)
+    lambda_min = float(eigvals[0])
+
+    # Global omitted-mode lower bound over Gamma-X
+    q_min = (2 * nmax_ret + 1) * math.pi / L
+    q_min_sq = q_min * q_min
+
+    # omega_T^2 >= cT^2 * q_min^2 * (1 + lambda_min * q_min^2 / 10) /
+    #                              (1 + ell_i^2 * q_min^2)
+    omega_min_sq = (cT**2 * q_min_sq * (1.0 + lambda_min * q_min_sq / 10.0) /
+                    (1.0 + ell_i**2 * q_min_sq))
+    omitted_lower = math.sqrt(max(omega_min_sq, 0.0))
+
     # Four explicit retained candidate modes (lowest at Gamma for Case H)
     candidates = [
         ('T', 0, 0),
@@ -315,43 +339,13 @@ def compute_cutoff_certificate(AR, theta_deg, nmax_ret):
         ('T', 0, -1),
     ]
 
-    # Upper bound on each candidate mode over Gamma-X
+    # Upper bound on each candidate mode over Gamma-X (endpoint bounds)
     candidate_max_freqs = []
     for alpha, m, n in candidates:
         candidate_max_freqs.append(mode_freq_upper_bound(alpha, m, n, Lm))
 
     candidate_max_freqs.sort()
     band4_upper = candidate_max_freqs[3]  # 4th of 4 = largest
-
-    # Lower bound on all omitted modes over Gamma-X
-    # Omitted: |m| > nmax_ret or |n| > nmax_ret.
-    # Check candidates with smallest |q|: m = +/- (nmax_ret+1), n = 0;
-    # m = 0, n = +/- (nmax_ret+1); m = +/- (nmax_ret+1), n = +/- (nmax_ret+1).
-    n1 = nmax_ret + 1
-    omitted_candidates = []
-    for dm in (n1, -n1):
-        omitted_candidates.append((dm, 0))
-    for dn in (n1, -n1):
-        omitted_candidates.append((0, dn))
-    for dm in (n1, -n1):
-        for dn in (n1, -n1):
-            omitted_candidates.append((dm, dn))
-
-    omitted_lower = math.inf
-    for m, n in omitted_candidates:
-        q2_min = q2_min_on_gamma_x(m, n)
-        qLq_min = qLq_min_on_gamma_x(m, n, Lm)
-        q2_max = q2_max_on_gamma_x(m, n)
-
-        # Conservative lower bound:
-        # omega_T(q)^2 >= |q|_min^2 (1 + (q^T L q)_min / 10) /
-        #                 (W0^2 (1 + ell_i^2 |q|_max^2))
-        numer = q2_min * (1.0 + qLq_min / 10.0)
-        denom = W0**2 * (1.0 + ell_i**2 * q2_max)
-        omega_min = math.sqrt(max(numer / denom, 0.0))
-
-        # Longitudinal branch is higher; transverse gives the lower bound
-        omitted_lower = min(omitted_lower, omega_min)
 
     margin = omitted_lower - band4_upper
     certified = omitted_lower > band4_upper
@@ -416,10 +410,10 @@ def run_wavevector_sampling():
 
         for N in SAMPLING_DENSITIES:
             # Delta_GX on Gamma-X segment only
-            delta_gx, b2max, b3min = delta_GX_on_path(AR, theta, N, nmax=4, path='Gamma-X')
+            delta_gx, b2max, b3min = delta_GX_on_path(AR, theta, N, nmax=8, path='Gamma-X')
             # Delta_GX on full Gamma-X-M-Gamma path
             delta_path, b2max_path, b3min_path = delta_GX_on_path(
-                AR, theta, N, nmax=4, path='Gamma-X-M-Gamma')
+                AR, theta, N, nmax=8, path='Gamma-X-M-Gamma')
 
             config_results[f"N={N}"] = {
                 'delta_GX_GammaX': delta_gx,
@@ -441,9 +435,8 @@ def run_wavevector_sampling():
               f"gap_type = {s3_type}, nmax = {s3_nmax}, "
               f"cutoff_certified = {s3_certified}")
 
-        # Cutoff certificate at nmax=8 (Stage 3 certification nmax;
-        # sampling uses nmax=4).  A higher nmax is needed for the
-        # exclusion bound because omitted modes start farther out.
+        # Cutoff certificate at nmax=8; sampling also uses nmax=8
+        # (certified cutoff, not the smaller uncertified nmax=4).
         cert = compute_cutoff_certificate(AR, theta, 8)
         print(f"    Cutoff certificate (nmax=8): band4_upper={cert['band4_upper']:.6f}, "
               f"omitted_lower={cert['omitted_lower']:.6f}, "

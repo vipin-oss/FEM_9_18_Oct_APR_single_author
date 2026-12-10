@@ -89,8 +89,8 @@
         "nmax": 8,
         "certified": true,
         "band4_upper": 5.724854497910764,
-        "omitted_lower": 16.570223104866564,
-        "margin": 10.8453686069558
+        "omitted_lower": 17.536706431910204,
+        "margin": 11.81185193399944
       }
     },
     {
@@ -146,8 +146,8 @@
         "nmax": 8,
         "certified": true,
         "band4_upper": 7.117058046777801,
-        "omitted_lower": 9.380591523672402,
-        "margin": 2.263533476894601
+        "omitted_lower": 9.018505498032292,
+        "margin": 1.9014474512544908
       }
     },
     {
@@ -203,8 +203,8 @@
         "nmax": 8,
         "certified": true,
         "band4_upper": 6.729706410796684,
-        "omitted_lower": 16.84516264017029,
-        "margin": 10.115456229373606
+        "omitted_lower": 9.018505498032289,
+        "margin": 2.2887990872356045
       }
     },
     {
@@ -260,8 +260,8 @@
         "nmax": 8,
         "certified": true,
         "band4_upper": 7.719572096345912,
-        "omitted_lower": 8.361802157375795,
-        "margin": 0.642230061029883
+        "omitted_lower": 8.073172277857692,
+        "margin": 0.35360018151177997
       }
     }
   ]
