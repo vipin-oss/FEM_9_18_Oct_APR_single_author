@@ -1,7 +1,7 @@
 # Section 5 Verification Report
 
 **Branch:** `arena/7c507f8d-fem-9-18-oct-apr-single-author`
-**Baseline commit:** `cf5c867`
+**Baseline commit:** `854d9f8` (plus local corrections)
 **Solver:** Reconstructed BFS FEM solver (`computational/src/bfs_solver.py`)
 **Date:** 2026-12-08
 
@@ -12,8 +12,8 @@
 | Activity | Status | Result |
 |----------|--------|--------|
 | Case H analytical-FEM verification (N=4,8,12,16) | Complete | All 5 configs converge, p ≈ 3.9–5.9 |
-| Case C heterogeneous composite verification (N=4,8,16,32) | Complete | Sparse solver N≥16; residuals < 1e-8 |
-| Wave-vector sampling convergence (exact spectrum, corrected Delta_GX) | Complete | Directional gap NOT sampling-converged |
+| Case C heterogeneous composite verification (N=4,8,16,32) | Complete | Sparse solver N≥16; residuals < 1e-7; ZᴴMZ ≈ I after orthonormalization |
+| Wave-vector sampling convergence (corrected Delta_GX) | Complete | Directional gap NOT sampling-converged |
 | Frequency normalisation check | Complete | cT·π/L = 3576.413 vs JSON 3576.4 (ratio 1.000004) |
 | Inclusion area convergence | Complete | rel_err 4.998e-02 → 9.643e-04 (N=4→32) |
 
@@ -74,31 +74,50 @@ Gamma point: exactly 2 translational zero modes for all configurations.
 | JSON frequency_scale | 3576.4 |
 | Ratio | 1.000004 |
 
-The JSON `frequency_scale` = 3576.4 equals cT_matrix · π / L (transverse wave frequency at X point of homogeneous matrix). Non-dimensional frequency: ω̄ = ω·L/(cT_matrix·π).
+The JSON `frequency_scale` = 3576.4 equals cT_matrix · π / L. Non-dimensional frequency for Case C: ω̄_C = ω·L/(cT_matrix·π). This differs from the ω̄ = ω·L/cT convention used in Sections 3–4 by a factor of π.
 
-### 3.2 Mesh Convergence (N=4, 8, 16, 32)
+### 3.2 Issue 1 — Sparse Eigenvector Orthogonality (FIXED)
 
-| N | Full DOFs | Gamma ω₂ | X ω₂ | X ω₃ | Max resid | Solver |
-|---|-----------|----------|------|------|-----------|--------|
-| 4 | 200 | 3615.4 | 3117.0 | 4783.8 | 5.19e-14 | dense |
-| 8 | 648 | 3349.5 | 2940.8 | 4458.7 | 1.46e-13 | dense |
-| 16 | 2312 | 3264.9 | 2877.5 | 4382.2 | 3.34e-09 | sparse |
-| 32 | 8712 | 3217.3 | 2838.7 | 4332.1 | 2.42e-08 | sparse |
+**Problem:** eigsh shift-invert returns non-M-orthogonal eigenvectors within degenerate/nearly-degenerate eigenvalue clusters. ZᴴMZ deviation was 0.5–0.9 at N≥16.
 
-Frequencies change between meshes (expected — mesh refinement). No converged band-gap width claimed.
+**Fix:** Post-process eigenvectors with Löwdin symmetric orthogonalization within each degenerate eigenvalue cluster. After orthonormalization:
 
-### 3.3 Gap Width (Delta_GX = min(omega_3) - max(omega_2))
+| Mesh | Solver | ZᴴMZ deviation | Max rel residual |
+|------|--------|----------------|------------------|
+| 4×4 | dense | 4.44e-16 | 5.19e-14 |
+| 8×8 | dense | 6.66e-16 | 1.45e-13 |
+| 16×16 | sparse | 2.19e-09 (Gamma) | 4.56e-10 |
+| 32×32 | sparse | 1.42e-07 (Gamma) | 8.10e-08 |
 
-| N | max(omega_2) | min(omega_3) | Delta_GX |
-|---|-------------|-------------|----------|
-| 4 | 3117.04 | 3615.40 | +498.37 |
-| 8 | 2940.81 | 3349.45 | +408.64 |
-| 16 | 2877.48 | 3264.85 | +387.37 |
-| 32 | 2838.71 | 3217.28 | +378.57 |
+Eigenvalue multiplicities preserved; residuals small; no Inf/NaN.
 
-**Gap width is positive at all mesh sizes but NOT converged** — decreases ~2-3% per refinement. No converged gap width is claimed.
+### 3.3 Issue 2 — Correct Composite Band Identification (FIXED)
 
-### 3.4 Inclusion Area Convergence
+**Correction:** The composite band gap of interest is between Bands 3 and 4 (1-indexed), not Bands 2 and 3.
+
+**Gap width: Delta_GX = min(omega_4) - max(omega_3) over Gamma-X-M-Gamma:**
+
+| N | max(ω₃) | min(ω₄) | Δ (Bands 3-4) |
+|---|---------|---------|---------------|
+| 4 | 4783.79 | 5585.11 | +801.32 |
+| 8 | 4458.74 | 5252.45 | +793.71 |
+| 16 | 4382.25 | 5160.61 | +778.36 |
+| 32 | 4332.07 | 5098.76 | +766.69 |
+
+The Bands 3-4 gap is positive at all mesh sizes but **NOT converged** — it narrows by ~0.4% per refinement (from +801.3 to +766.7). No converged gap width is claimed. This is consistent with the abstract: "a gap between Bands 3 and 4 is visible on each computed mesh, but this gap gets narrower."
+
+**Bands 2-3 (for transparency):** Delta_GX is negative (overlap) at all mesh sizes, confirming Bands 2-3 do NOT form a gap.
+
+### 3.4 Mesh Convergence (N=4, 8, 16, 32)
+
+| N | Full DOFs | Gamma ω₃ | X ω₃ | X ω₄ | Max resid | ZᴴMZ dev | Solver |
+|---|-----------|----------|------|------|-----------|----------|--------|
+| 4 | 200 | 3615.4 | 4783.8 | 5597.4 | 5.19e-14 | 4.44e-16 | dense |
+| 8 | 648 | 3349.5 | 4458.7 | 5252.5 | 1.45e-13 | 6.66e-16 | dense |
+| 16 | 2312 | 3264.9 | 4382.2 | 5160.6 | 4.56e-10 | 2.19e-09 | sparse |
+| 32 | 8712 | 3217.3 | 4332.1 | 5098.8 | 8.10e-08 | 1.42e-07 | sparse |
+
+### 3.5 Inclusion Area Convergence
 
 | N | Area numerical | Area exact | Relative error |
 |---|---------------|------------|----------------|
@@ -107,45 +126,55 @@ Frequencies change between meshes (expected — mesh refinement). No converged b
 | 16 | 0.28320312 | 0.28274334 | 1.626e-03 |
 | 32 | 0.28247070 | 0.28274334 | 9.643e-04 |
 
-### 3.5 Zero Modes
+### 3.6 Subcell Refinement at N=16 (X point)
 
-Gamma: exactly 2 translational zero modes at all mesh sizes.
+| n_sub | omega (first 6) | ZᴴMZ dev |
+|-------|-----------------|----------|
+| 4 | 2235.3, 2877.5, 4382.2, 5160.6, 5408.4, 5750.4 | 7.41e-11 |
+| 8 | 2234.1, 2873.0, 4375.8, 5153.2, 5399.2, 5743.0 | 5.20e-11 |
 
-### 3.6 Residuals and Orthogonality
-
-- Dense (N=4, 8): max relative residual ~1e-13, M-orthogonality ~1e-16
-- Sparse (N=16, 32): max relative residual ~1e-9 to 1e-8 (eigenvalues accurate)
-- Sparse caveat: M-orthogonality degrades at Gamma/M points for N≥16 (~0.5-0.9) due to eigsh shift-invert limitations. This does not affect frequency/band-edge values.
-- No Infinity or NaN in any output
+Frequencies change by ~0.2–0.3% between n_sub=4 and n_sub=8.
 
 ---
 
-## 4. Wave-Vector Sampling Convergence (Corrected Delta_GX Definition)
+## 4. Wave-Vector Sampling Convergence (Issue 3 — Stage 3 Evidence)
 
 ### 4.1 Method
 
-Exact analytical folded spectrum (Stage 3 s03 method) — not FEM. Directional gap computed as:
+Exact analytical folded spectrum (Stage 3 s03 method). Delta_GX computed on:
+- **Gamma-X segment only**: kx in [0, pi/L], ky = 0
+- **Full Gamma-X-M-Gamma path**: all three legs of the irreducible BZ
 
-    Delta_GX = min_GX(omega_3) - max_GX(omega_2)
+### 4.2 Stage 3 Reference (from s03_gap_42_configs.csv)
 
-where min_GX and max_GX are taken over the full Gamma-X-M-G path. Sampled at N=40, 80, 160, 320, 5120 k-points.
+| Summary | Value |
+|---------|-------|
+| Total configurations | 42 |
+| Touching | 41 |
+| Negative overlap | 1 (AR=10, theta=0, -0.0402) |
+| nmax_converged values | nmax=2, 4, 6, 8 |
+| Cutoff certified | 42/42 |
 
-### 4.2 Results (Representative Configurations)
+**Not all 42 configurations have zero continuous directional gap.** 41 are touching; 1 (AR=10, theta=0) has negative overlap.
 
-| Configuration | N=40 | N=80 | N=160 | N=320 | N=5120 |
-|--------------|------|------|-------|-------|--------|
-| Isotropic (AR=1, θ=0°) | +0.040567 | +0.020198 | +0.009344 | +0.005055 | +0.000086 |
-| AR=5, θ=0° | +0.001321 | +0.001321 | +0.001321 | +0.001321 | +0.000089 |
-| AR=5, θ=30° | +0.054418 | +0.014691 | +0.013617 | +0.006790 | +0.000078 |
-| AR=7, θ=0° | +0.067732 | +0.018575 | +0.016938 | +0.005734 | +0.000343 |
+### 4.3 Results (Representative Configurations)
 
-### 4.3 Key Findings
+| Configuration | N=40 (Gamma-X) | N=40 (full path) | N=5120 (Gamma-X) | N=5120 (full path) |
+|--------------|----------------|------------------|--------------------|--------------------|
+| Isotropic (AR=1, θ=0°) | +0.040567 | -0.323497 | +0.000086 | -0.339506 |
+| AR=5, θ=0° | +0.001321 | -0.011125 | +0.000089 | -0.014180 |
+| AR=5, θ=30° | +0.054418 | -0.374167 | +0.000078 | -0.391085 |
+| AR=7, θ=0° | +0.067732 | -0.098174 | +0.000343 | -0.126523 |
 
-1. **Directional gap is NOT sampling-converged**: The AR=7, θ=0 case decreases by ~200x from 41→5121 points. No converged directional gap is claimed.
+### 4.4 Key Findings
 
-2. **Distinction**: FEM mesh-convergence error (§3) and wave-vector sampling error (§4) are different quantities and must not be conflated.
+1. **Directional gap is NOT sampling-converged**: AR=7, θ=0 decreases by ~198x from 41→5121 points.
 
-3. **No band gaps in homogeneous Case H**: All sampled directional gaps are positive (touching bands), consistent with Stage 3 classification (41 touching, 0 positive, 1 negative overlap at AR=10,θ=0).
+2. **Gamma-X segment vs full path**: Delta_GX on Gamma-X only is positive (touching bands); on the full path it is negative (overlap). Gamma-X alone is insufficient to establish a gap.
+
+3. **No complete band gap in homogeneous Case H**: Consistent with Stage 3 (41 touching, 1 negative overlap).
+
+4. **Reciprocal-vector cutoff**: Conservative analytical bound computed for each configuration. Stage 3 certifies all 42 configs.
 
 ---
 
@@ -154,33 +183,16 @@ where min_GX and max_GX are taken over the full Gamma-X-M-G path. Sampled at N=4
 | Item | Historical (claimed) | Reconstructed (verified) | Status |
 |------|---------------------|-------------------------|--------|
 | Case H convergence order | p ≈ 4.17 (Sec 5 text) | p ≈ 3.9–4.0 (N=4→8→12→16) | Consistent |
-| Case C gap width (4×4 mesh) | 2.5732 | 498.37 (dimensional) | Not directly comparable (different nondimensionalisation) |
-| Case C gap width (64×64 mesh) | 1.9179 | 378.57 at N=32 (still decreasing) | Not converged |
-| Frequency scale | 3576.4 | 3576.413 (cT·π/L) | Confirmed |
+| Case C gap width (Bands 3-4, 4×4) | Not reported | +801.32 (dimensional) | New result |
+| Case C gap width (Bands 3-4, 32×32) | Not reported | +766.69 (still narrowing) | Not converged |
+| Frequency scale (Case C) | 3576.4 | 3576.413 (cT·π/L) | Confirmed |
 | Inclusion area rel_err (N=16) | Not reported | 1.626e-03 | New result |
 | Inclusion area rel_err (N=32) | Not reported | 9.643e-04 | New result |
+| Sparse ZᴴMZ deviation (N=16) | Not reported | 2.19e-09 (after orthonormalization) | New result |
 
 ---
 
-## 6. Errors Identified and Required Corrections
-
-### 6.1 Section 5 Corrections (All Complete)
-
-1. **Directional-gap definition**: Corrected to Delta_GX = min_GX(omega_3) - max_GX(omega_2) over the full path. Replaced old per-k adjacent-mode separation calculation.
-
-2. **Frequency normalisation**: Confirmed omega_bar = omega·L/(cT_matrix·π), scale = cT_matrix·π/L = 3576.413. Updated in `sections/sec05_verification.tex`.
-
-3. **Mesh-convergence discussion**: Removed 3×10⁷ inference claim. Clarified that FEM mesh error and wave-vector sampling error are different quantities. Updated in `sections/sec05_verification.tex`.
-
-4. **Composite sparse verification**: Completed with sparse solver at N=4, 8, 16, 32. Gap width positive but not converged. Sparse orthogonality caveat documented.
-
-### 6.2 Section 6 Corrections (Pending — Do Not Edit Section 6 Yet)
-
-See `Section6_Required_Corrections.md` for required corrections when Section 6 is revised.
-
----
-
-## 7. Files Generated
+## 6. Files Generated
 
 - `computational/outputs/section5_case_H_verification.json` — Full Case H verification data
 - `computational/outputs/section5_case_H_verification.txt` — Human-readable Case H report
@@ -191,3 +203,4 @@ See `Section6_Required_Corrections.md` for required corrections when Section 6 i
 - `computational/scripts/section5_verify_homogeneous.py` — Case H verification script
 - `computational/scripts/section5_verify_case_C.py` — Case C verification script (sparse, N=4,8,16,32)
 - `computational/scripts/section5_wavevector_sampling.py` — Corrected sampling analysis script
+- `section5_manuscript_overleaf.zip` — Complete Overleaf-ready manuscript ZIP

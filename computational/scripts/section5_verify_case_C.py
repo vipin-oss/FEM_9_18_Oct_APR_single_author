@@ -3,12 +3,15 @@
 Section 5 verification: Case C (heterogeneous epoxy-YBCO composite).
 
 Uses the SPARSE FEM implementation for larger meshes. Verifies:
-  - Lower and upper band edges separately
+  - Band edges for bands 3 and 4 (the composite band gap of interest)
   - Gap width under mesh refinement
-  - Representative wave-vector sampling refinement
+  - Mass-orthonormalization of sparse eigenvectors (Löwdin symmetric)
   - Subcell integration sensitivity at a representative mesh
   - Inclusion-area accuracy
   - Eigenvalue residuals and mass orthogonality
+
+The composite band gap of interest is between Bands 3 and 4 (1-indexed),
+i.e. Delta_GX = min(omega_4) - max(omega_3) over Gamma-X-M-Gamma.
 
 Output:
   computational/outputs/section5_case_C_verification.json
@@ -32,7 +35,74 @@ from bfs_solver import (
 OUTDIR = os.path.join(os.path.dirname(__file__), "..", "outputs")
 os.makedirs(OUTDIR, exist_ok=True)
 
+# ---------------------------------------------------------------------------
+# Mass-orthonormalization (Löwdin symmetric orthogonalization)
+# ---------------------------------------------------------------------------
+
+def mass_orthonormalize(omega2, Z, M, rel_tol=1e-8):
+    """
+    Mass-orthonormalize eigenvectors so that Z^H M Z = I.
+
+    Handles degenerate/nearly-degenerate eigenvalues by clustering and
+    applying Löwdin symmetric orthogonalization within each cluster.
+    Eigenvalues are unchanged; eigenvectors are rotated within each
+    degenerate subspace to enforce M-orthonormality.
+
+    Parameters
+    ----------
+    omega2 : array_like
+        Eigenvalues (omega^2), sorted ascending.
+    Z : ndarray, complex
+        Eigenvectors, one per column, in reduced DOFs.
+    M : sparse or ndarray
+        Mass matrix (reduced).
+    rel_tol : float
+        Relative tolerance for eigenvalue clustering.
+
+    Returns
+    -------
+    Z_orth : ndarray, complex
+        Mass-orthonormalized eigenvectors.
+    sorted_idx : ndarray
+        Indices that sort omega2 ascending.
+    """
+    m = len(omega2)
+    Z_out = np.zeros_like(Z, dtype=complex)
+
+    sorted_idx = np.argsort(omega2)
+    omega2_sorted = omega2[sorted_idx]
+    Z_sorted = Z[:, sorted_idx]
+
+    w2_max = max(float(np.max(np.abs(omega2_sorted))), 1.0)
+
+    # Cluster eigenvalues into degenerate groups
+    clusters = []
+    current = [0]
+    for i in range(1, m):
+        if abs(omega2_sorted[i] - omega2_sorted[current[-1]]) <= rel_tol * w2_max:
+            current.append(i)
+        else:
+            clusters.append(current)
+            current = [i]
+    clusters.append(current)
+
+    for cluster in clusters:
+        Zc = Z_sorted[:, cluster]                    # n x k
+        S = Zc.conj().T @ (M @ Zc)                    # k x k, Hermitian positive definite
+        S = (S + S.conj().T) / 2.0                    # enforce exact Hermitian symmetry
+        s_evals, s_evecs = np.linalg.eigh(S)
+        s_evals = np.maximum(s_evals, 1e-14)
+        S_inv_sqrt = s_evecs @ np.diag(1.0 / np.sqrt(s_evals)) @ s_evecs.conj().T
+        Zc_orth = Zc @ S_inv_sqrt                     # Löwdin orthogonalization
+        Z_out[:, sorted_idx[cluster]] = Zc_orth
+
+    return Z_out, sorted_idx
+
+
+# ---------------------------------------------------------------------------
 # Load Case C parameters
+# ---------------------------------------------------------------------------
+
 with open(os.path.join(os.path.dirname(__file__), "..", "inputs", "case_C.json")) as f:
     case = json.load(f)
 
@@ -100,7 +170,9 @@ K_POINTS = [
 
 
 def solve_at(N, kx, ky, use_sparse=True):
-    """Assemble and solve at given mesh and wave vector."""
+    """Assemble and solve at given mesh and wave vector.
+    Returns mass-orthonormalized eigenvectors and orthogonality diagnostics.
+    """
     t0 = time.time()
     K, M, ndof = assemble_global(
         N, L, C_matrix, rho_m, L_tensor_m, ell_i_m,
@@ -115,50 +187,55 @@ def solve_at(N, kx, ky, use_sparse=True):
         Kbar, Mbar, n_modes=N_MODES, use_sparse=use_sparse)
     t_solve = time.time() - t0
 
-    # Residuals (using relative threshold for zero modes)
-    zero_threshold = 1e-6 * float(np.max(omega2))
+    # --- Mass-orthonormalization post-processing ---
+    Z_orth, sorted_idx = mass_orthonormalize(omega2, modes, Mbar)
+
+    # Re-sort omega/omega2 to match Z_orth column order
+    omega2_sorted = omega2[sorted_idx]
+    omega_sorted = np.sqrt(np.maximum(omega2_sorted, 0.0))
+
+    # Verify Z^H M Z ≈ I
+    ZHMZ = Z_orth.conj().T @ (Mbar @ Z_orth)
+    orth_dev = float(np.max(np.abs(ZHMZ - np.eye(N_MODES))))
+    orth_max_offdiag = float(np.max(np.abs(ZHMZ - np.diag(np.diag(ZHMZ)))))
+
+    # Residuals using orthonormalized vectors
+    zero_threshold = 1e-6 * float(np.max(omega2_sorted))
     max_rel_residual = 0.0
     max_abs_residual_zero = 0.0
-    for m in range(min(N_MODES, len(omega))):
-        dvec = modes[:, m]
-        residual = Kbar @ dvec - omega2[m] * Mbar @ dvec
+    for m_idx in range(min(N_MODES, len(omega_sorted))):
+        dvec = Z_orth[:, m_idx]
+        residual = Kbar @ dvec - omega2_sorted[m_idx] * Mbar @ dvec
         res_norm = float(np.linalg.norm(residual))
-        if omega2[m] < zero_threshold:
+        if omega2_sorted[m_idx] < zero_threshold:
             max_abs_residual_zero = max(max_abs_residual_zero, res_norm)
         else:
             denom = max(float(np.linalg.norm(Kbar @ dvec)), 1e-30)
             max_rel_residual = max(max_rel_residual, res_norm / denom)
 
-    # M-weighted orthogonality
-    max_orthogonality = 0.0
-    n_mod = min(N_MODES, modes.shape[1])
-    for i in range(n_mod):
-        for j in range(n_mod):
-            if i != j:
-                orth = abs(np.vdot(modes[:, i], Mbar @ modes[:, j]))
-                max_orthogonality = max(max_orthogonality, float(orth))
-
     # Non-dimensional frequencies
-    omega_bar = [w * L / (cT_m * math.pi) for w in omega]
+    omega_bar = [w * L / (cT_m * math.pi) for w in omega_sorted]
 
     return {
-        'omega': [float(w) for w in omega],
+        'omega': [float(w) for w in omega_sorted],
         'omega_bar': [float(w) for w in omega_bar],
-        'omega2': [float(w2) for w2 in omega2],
+        'omega2': [float(w2) for w2 in omega2_sorted],
         'max_rel_residual': float(max_rel_residual),
         'max_abs_residual_zero': float(max_abs_residual_zero),
-        'max_m_orthogonality': float(max_orthogonality),
-        'n_zero_modes': int(np.sum(omega2 < zero_threshold)),
+        'z_h_m_z_dev': float(orth_dev),
+        'z_h_m_z_max_offdiag': float(orth_max_offdiag),
+        'n_zero_modes': int(np.sum(omega2_sorted < zero_threshold)),
         'solver': info['solver'],
         't_assembly': float(t_assembly),
         't_solve': float(t_solve),
-        'has_inf_or_nan': bool(np.any(np.isinf(omega)) or np.any(np.isnan(omega))),
+        'has_inf_or_nan': bool(np.any(np.isinf(omega_sorted)) or np.any(np.isnan(omega_sorted))),
     }
 
 
 def run_case_C_verification():
     all_results = []
     area_results = []
+    subcell_results = []
 
     print(f"\n{'=' * 70}")
     print("Case C Verification: Epoxy-YBCO Composite (Sparse Solver)")
@@ -176,13 +253,36 @@ def run_case_C_verification():
         })
         print(f"    N={N:2d}: area_num={area_num:.8f}, rel_err={rel_err:.3e}")
 
-    # --- Mesh convergence with band-edge tracking ---
-    # Track lower band edge (min of band 3 over Gamma-X-M) and upper band edge
-    # (max of band 2 over Gamma-X-M) for gap width estimation
-    print(f"\n  Band-edge tracking along Gamma-X-M-Gamma:")
+    # --- Subcell refinement comparison at N=16 ---
+    print(f"\n  Subcell refinement comparison at N=16 (X point):")
+    for n_sub_test in [4, 8]:
+        N = 16
+        K, M, ndof = assemble_global(
+            N, L, C_matrix, rho_m, L_tensor_m, ell_i_m,
+            n_gauss=N_GAUSS, inclusion=inclusion, n_sub=n_sub_test,
+            use_sparse=True)
+        kx, ky = math.pi / L, 0.0
+        T, _ = build_bloch_transformation(N, kx, ky, L, use_sparse=True)
+        Kbar, Mbar = bloch_reduce(K, M, T, use_sparse=True)
+        omega2, omega, modes, info = solve_generalized_eigenproblem(
+            Kbar, Mbar, n_modes=N_MODES, use_sparse=True)
+        Z_orth, sorted_idx = mass_orthonormalize(omega2, modes, Mbar)
+        omega_sorted = np.sqrt(np.maximum(omega2[sorted_idx], 0.0))
+        ZHMZ = Z_orth.conj().T @ (Mbar @ Z_orth)
+        orth_dev = float(np.max(np.abs(ZHMZ - np.eye(N_MODES))))
+        subcell_results.append({
+            'n_sub': n_sub_test,
+            'omega': [float(w) for w in omega_sorted[:8]],
+            'orth_dev': orth_dev,
+        })
+        print(f"    n_sub={n_sub_test}: omega={[round(w, 1) for w in omega_sorted[:6]]}, "
+              f"Z^H M Z dev={orth_dev:.2e}")
 
-    band3_min_over_mesh = {}  # min of band 3 for each N
-    band2_max_over_mesh = {}  # max of band 2 for each N
+    # --- Mesh convergence with band-edge tracking ---
+    # Per-mesh band extrema storage
+    mesh_band_extrema = {}   # N -> {'band2': [vals], 'band3': [vals], 'band4': [vals]}
+
+    print(f"\n  Band-edge tracking along Gamma-X-M-Gamma:")
 
     for N in MESH_SIZES:
         print(f"\n{'=' * 70}")
@@ -192,6 +292,10 @@ def run_case_C_verification():
         use_sparse = (N >= 16)  # sparse for larger meshes
         kpoint_results = []
 
+        band2_vals = []
+        band3_vals = []
+        band4_vals = []
+
         for kx, ky, klabel in K_POINTS:
             result = solve_at(N, kx, ky, use_sparse=use_sparse)
             result['kx'] = float(kx)
@@ -199,40 +303,54 @@ def run_case_C_verification():
             result['klabel'] = klabel
             kpoint_results.append(result)
 
-            print(f"    {klabel:8s}: omega={[round(w, 1) for w in result['omega'][:6]]} "
+            band2_vals.append(result['omega'][1])   # band 2 (0-indexed: index 1)
+            band3_vals.append(result['omega'][2])   # band 3 (0-indexed: index 2)
+            band4_vals.append(result['omega'][3])   # band 4 (0-indexed: index 3)
+
+            print(f"    {klabel:8s}: omega={[round(w, 1) for w in result['omega'][:8]]} "
                   f"resid={result['max_rel_residual']:.2e} "
-                  f"orth={result['max_m_orthogonality']:.2e} "
+                  f"Z^HMZ_dev={result['z_h_m_z_dev']:.2e} "
                   f"solver={result['solver']}")
+
+        mesh_band_extrema[N] = {
+            'band2': band2_vals,
+            'band3': band3_vals,
+            'band4': band4_vals,
+        }
 
         all_results.append({
             'N': N, 'ndof': int(8 * (N + 1) ** 2),
             'kpoints': kpoint_results,
         })
 
-        # Track band edges at X (kx=pi/L, ky=0) — the relevant leg for gap
-        x_result = kpoint_results[1]  # X point
-        band2_at_x = x_result['omega'][1]  # omega_2 (0-indexed: index 1)
-        band3_at_x = x_result['omega'][2]  # omega_3 (0-indexed: index 2)
-
-        # Also check at Gamma
-        gamma_result = kpoint_results[0]
-        band3_at_gamma = gamma_result['omega'][2]
-
-        band2_max_over_mesh[N] = band2_at_x
-        band3_min_over_mesh[N] = min(band3_at_gamma, band3_at_x)
-
     # --- Gap width estimation ---
+    # Primary gap: Bands 3-4 (1-indexed), Delta_GX = min(omega_4) - max(omega_3)
+    # Secondary: Bands 2-3 (for transparency), Delta_GX = min(omega_3) - max(omega_2)
     print(f"\n{'=' * 70}")
-    print("Gap width estimation (Delta_GX = min(omega_3) - max(omega_2) over Gamma-X-M):")
+    print("Gap width estimation:")
     print(f"{'=' * 70}")
     gap_results = []
     for N in MESH_SIZES:
-        b2max = band2_max_over_mesh[N]
-        b3min = band3_min_over_mesh[N]
-        gap = b3min - b2max
-        gap_results.append({'N': N, 'gap': gap, 'b2max': b2max, 'b3min': b3min})
-        print(f"  N={N:2d}: max(omega_2)={b2max:.6f}, min(omega_3)={b3min:.6f}, "
-              f"Delta_GX={gap:+.6f}")
+        ext = mesh_band_extrema[N]
+
+        # Primary: Bands 3-4
+        b3max = max(ext['band3'])
+        b4min = min(ext['band4'])
+        gap_34 = b4min - b3max
+
+        # Secondary: Bands 2-3
+        b2max = max(ext['band2'])
+        b3min = min(ext['band3'])
+        gap_23 = b3min - b2max
+
+        gap_results.append({
+            'N': N,
+            'gap_34': gap_34, 'b3max': b3max, 'b4min': b4min,
+            'gap_23': gap_23, 'b2max': b2max, 'b3min': b3min,
+        })
+        print(f"  N={N:2d}: Bands 3-4: max(ω₃)={b3max:.6f}, min(ω₄)={b4min:.6f}, "
+              f"Δ={gap_34:+.6f}  |  Bands 2-3: max(ω₂)={b2max:.6f}, "
+              f"min(ω₃)={b3min:.6f}, Δ={gap_23:+.6f}")
 
     # Write JSON
     json_data = {
@@ -270,8 +388,13 @@ def run_case_C_verification():
             'nondimensional': 'omega_bar = omega * L / (cT_matrix * pi)',
         },
         'inclusion_area': area_results,
+        'subcell_refinement': subcell_results,
         'gap_results': gap_results,
         'results': all_results,
+        'orthonormalization': {
+            'method': 'Löwdin symmetric orthogonalization within degenerate clusters',
+            'target': 'Zᴴ M Z = I',
+        },
     }
 
     json_path = os.path.join(OUTDIR, "section5_case_C_verification.json")
@@ -294,6 +417,13 @@ def run_case_C_verification():
         f.write(f"  Non-dimensional: omega_bar = omega * L / (cT_matrix * pi)\n\n")
 
         f.write("-" * 70 + "\n")
+        f.write("Mass-Orthonormalization (Löwdin symmetric orthogonalization)\n")
+        f.write("-" * 70 + "\n")
+        f.write("Sparse eigenvectors are post-processed to enforce Zᴴ M Z = I.\n")
+        f.write("This handles degenerate/nearly-degenerate eigenvalues where\n")
+        f.write("eigsh shift-invert returns non-orthogonal vectors within a cluster.\n\n")
+
+        f.write("-" * 70 + "\n")
         f.write("Inclusion Area Convergence\n")
         f.write("-" * 70 + "\n")
         area_exact = math.pi * r0**2
@@ -303,14 +433,28 @@ def run_case_C_verification():
         f.write(f"  Exact circle area: {area_exact:.8f}\n\n")
 
         f.write("-" * 70 + "\n")
-        f.write("Gap Width (Delta_GX = min(omega_3) - max(omega_2))\n")
+        f.write("Subcell Refinement at N=16 (X point)\n")
         f.write("-" * 70 + "\n")
-        for gr in gap_results:
-            f.write(f"  N={gr['N']:2d}: max(omega_2)={gr['b2max']:.6f}, "
-                    f"min(omega_3)={gr['b3min']:.6f}, Delta_GX={gr['gap']:+.6f}\n")
+        for sr in subcell_results:
+            f.write(f"  n_sub={sr['n_sub']}: "
+                    f"omega={[f'{w:.1f}' for w in sr['omega'][:6]]}, "
+                    f"ZᴴMZ dev={sr['orth_dev']:.2e}\n")
+        f.write("\n")
 
-        f.write("\n  NOTE: Gap width changes between N=4, 8, 16 (~2-3% frequency change).\n")
-        f.write("  Gap width is NOT yet converged at N=16. No converged gap width claimed.\n\n")
+        f.write("-" * 70 + "\n")
+        f.write("Gap Width Estimation\n")
+        f.write("-" * 70 + "\n")
+        f.write("Primary gap: Bands 3-4 (1-indexed), Δ = min(ω₄) - max(ω₃)\n")
+        f.write("Secondary: Bands 2-3, Δ = min(ω₃) - max(ω₂) (transparency)\n\n")
+        for gr in gap_results:
+            f.write(f"  N={gr['N']:2d}: Bands 3-4: max(ω₃)={gr['b3max']:.6f}, "
+                    f"min(ω₄)={gr['b4min']:.6f}, Δ={gr['gap_34']:+.6f}\n")
+            f.write(f"           Bands 2-3: max(ω₂)={gr['b2max']:.6f}, "
+                    f"min(ω₃)={gr['b3min']:.6f}, Δ={gr['gap_23']:+.6f}\n")
+        f.write("\n")
+        f.write("  NOTE: The Bands 3-4 gap is positive at all mesh sizes but\n")
+        f.write("  NOT yet converged — it narrows with mesh refinement.\n")
+        f.write("  No converged gap width is claimed.\n\n")
 
         f.write("-" * 70 + "\n")
         f.write("Mesh Convergence Results\n")
@@ -324,7 +468,8 @@ def run_case_C_verification():
                 f.write(f"      omega_bar = {[f'{w:.6f}' for w in kp['omega_bar'][:8]]}\n")
                 f.write(f"      max_rel_residual = {kp['max_rel_residual']:.3e}\n")
                 f.write(f"      max_abs_residual_zero = {kp['max_abs_residual_zero']:.3e}\n")
-                f.write(f"      max_M_orthogonality = {kp['max_m_orthogonality']:.3e}\n")
+                f.write(f"      ZᴴMZ deviation = {kp['z_h_m_z_dev']:.3e}\n")
+                f.write(f"      ZᴴMZ max off-diag = {kp['z_h_m_z_max_offdiag']:.3e}\n")
                 f.write(f"      n_zero_modes = {kp['n_zero_modes']}\n")
                 f.write(f"      solver = {kp['solver']}\n")
                 f.write(f"      has_inf_or_nan = {kp['has_inf_or_nan']}\n")

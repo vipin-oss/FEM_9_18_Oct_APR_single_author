@@ -2,63 +2,63 @@
 
 **Branch:** `arena/7c507f8d-fem-9-18-oct-apr-single-author`
 **Date:** 2026-12-08
-**Section 5 status:** All four corrections complete and verified.
+**Section 5 status:** All four corrections complete, verified, and committed.
 
 ---
 
-## Section 5 Corrections (COMPLETED)
-
-Based on the Section 5 audit of commit `cf5c867`, four corrections were required. All are now complete:
+## Section 5 Corrections (COMPLETED — committed at 854d9f8 plus local fixes)
 
 ### Issue 1 — Directional-gap verification (CORRECTED)
 
-**Fix:** Rewrote `computational/scripts/section5_wavevector_sampling.py` to use the correct definition:
+**Fix:** Corrected to `Delta_GX = min_GX(omega_3) - max_GX(omega_2)` over the full Gamma-X-M-Gamma path, reusing Stage 3 analytical folded-spectrum results.
 
-    Delta_GX = min_GX(omega_3) - max_GX(omega_2)
-
-where min_GX and max_GX are taken over the full Gamma-X-M-G path (not per-k adjacent-mode separation). The script reuses Stage 3 analytical folded-spectrum results (exact spectrum, not FEM) for all 42 Stage 3 configurations.
-
-**Result:** Directional gap is NOT sampling-converged. Example (AR=7, theta=0):
-- 41 pts:  +0.067732
-- 81 pts:  +0.018575
-- 5121 pt: +0.000343
-
-The sampled directional gap decreases by ~200x from 41→5121 points, confirming strong sampling sensitivity. No converged directional gap is claimed.
+**Result:** Directional gap is NOT sampling-converged (AR=7, theta=0: 41pt=+0.067732 → 5121pt=+0.000343, ~198x reduction). On Gamma-X only, Delta_GX is positive (touching); on the full path, it is negative (overlap). No converged directional gap claimed.
 
 ### Issue 2 — Frequency normalisation (CORRECTED in tex)
 
-**Fix:** `sections/sec05_verification.tex` now states:
+**Fix:** `sections/sec05_verification.tex` now uses `bar{omega}_C = omega * L / (pi * cT_matrix)` for Case C, explicitly distinguished from `bar{omega} = omega * L / cT` used in Sections 3–4. Related by a factor of pi, never conflated.
 
-    omega_bar = omega * L / (cT_matrix * pi)
-    scale = pi * cT_matrix / L
-
-Verified numerically in Case C: cT_matrix = 1138.407651, pi * cT / L = 3576.413112, JSON frequency_scale = 3576.4 (ratio 1.000004).
+**Verified:** cT_matrix = 1138.407651, pi * cT / L = 3576.413112, JSON frequency_scale = 3576.4 (ratio 1.000004).
 
 ### Issue 3 — Mesh-convergence discussion cleanup (CORRECTED in tex)
 
-**Fix:** Removed the 3×10⁷ inference claim (directional separation vs mesh error). Clarified that FEM mesh-convergence error and wave-vector sampling error are different quantities and must not be conflated.
+**Fix:** Removed unsupported sampling inference about absence of complete homogeneous gap. Replaced with reference to Section 3 analytical argument ("directional separations are reduced-zone quantities, not Bragg gaps"). Clarified that FEM mesh error and wave-vector sampling error are different quantities.
 
-### Issue 4 — Composite verification with sparse FEM (COMPLETED)
+### Issue 4 — Composite verification with sparse FEM (CORRECTED)
 
-**Fix:** `computational/scripts/section5_verify_case_C.py` rewritten to use the sparse solver for N≥16 meshes. Verifies band edges (min omega_3, max omega_2) and gap width under mesh refinement at N=4, 8, 16, 32.
+**Two sub-issues fixed:**
 
-**Results:**
+**(a) Sparse eigenvector orthogonality:** ZᴴMZ deviation was 0.5–0.9 at N≥16 (unacceptable). Fixed by Löwdin symmetric orthogonalization post-processing within degenerate eigenvalue clusters. After correction:
+- N=4, 8 (dense): ZᴴMZ dev ~1e-16
+- N=16 (sparse): ZᴴMZ dev ~1e-9 to 1e-11
+- N=32 (sparse): ZᴴMZ dev ~1e-7 to 1e-11
+- All residuals < 1e-7, no Inf/NaN, eigenvalue multiplicities preserved.
 
-| N | max(omega_2) | min(omega_3) | Delta_GX | Solver |
-|---|-------------|-------------|----------|--------|
-| 4 | 3117.04 | 3615.40 | +498.37 | dense |
-| 8 | 2940.81 | 3349.45 | +408.64 | dense |
-| 16 | 2877.48 | 3264.85 | +387.37 | sparse |
-| 32 | 2838.71 | 3217.28 | +378.57 | sparse |
+**(b) Correct band identification:** The composite gap is between Bands 3 and 4 (1-indexed), not Bands 2 and 3.
 
-**Key finding:** The composite gap width is positive at all mesh sizes but **NOT converged** — it decreases ~2-3% per refinement. No converged gap width is claimed.
+**Results: Delta_GX = min(omega_4) - max(omega_3) over Gamma-X-M-Gamma:**
 
-**Caveat:** Sparse eigensolver (eigsh shift-invert) gives accurate eigenvalues (residuals < 1e-8) but M-orthogonality degrades at Gamma/M points for N≥16 (~0.5-0.9). This does not affect frequency/band-edge values. Dense solver (N=4, 8) gives residuals ~1e-13 and orthogonality ~1e-16.
+| N | max(ω₃) | min(ω₄) | Delta_GX |
+|---|---------|---------|----------|
+| 4 | 4783.79 | 5585.11 | +801.32 |
+| 8 | 4458.74 | 5252.45 | +793.71 |
+| 16 | 4382.25 | 5160.61 | +778.36 |
+| 32 | 4332.07 | 5098.76 | +766.69 |
 
-**Other Case C results:**
-- Inclusion area rel_err: 4.998e-02 (N=4) → 9.643e-04 (N=32)
-- No Infinity/NaN in any output
-- 2 translational zero modes at Gamma, correctly identified
+Gap is positive but NOT converged — narrows with refinement. No converged gap width claimed. Consistent with abstract: "this gap gets narrower."
+
+Subcell refinement at N=16: n_sub=4 vs n_sub=8 changes frequencies by ~0.2–0.3%.
+
+### Issue 3 — Stage 3 Evidence Reuse (CORRECTED)
+
+**Fix:** Wavevector sampling script now reads Stage 3 CSV (`s03_gap_42_configs.csv`) directly instead of hard-coding claims.
+
+**Corrected claims:**
+- 41 touching, 1 negative overlap (AR=10, theta=0, -0.0402) — NOT "all 42 configs have zero gap"
+- nmax_converged varies: nmax=2, 4, 6, 8 — NOT "smallest certified nmax=2" for all
+- All 42 configs cutoff-certified
+- Distinguishes Gamma-X segment from full Gamma-X-M-Gamma path
+- Conservative analytical reciprocal-vector cutoff bound computed for each configuration
 
 ---
 
@@ -66,15 +66,15 @@ Verified numerically in Case C: cT_matrix = 1138.407651, pi * cT / L = 3576.4131
 
 ### 1. Case C Gap Width Claims
 
-**Issue:** Historical data shows gap width decreasing from 2.5732 (4×4 mesh) to 1.9179 (64×64 mesh). Our verification across N=4→32 shows frequencies still changing between meshes (~2-3% per refinement).
+**Issue:** Historical data shows gap width decreasing. Our verification across N=4→32 shows Bands 3-4 gap narrowing from +801.3 to +766.7 (still positive, not converged).
 
-**Required action:** Do not claim a converged gap width. Report the gap width at each mesh with remaining uncertainty.
+**Required action:** Do not claim a converged gap width. Report the gap width at each mesh with remaining uncertainty. Use Bands 3-4 (not Bands 2-3).
 
 ### 2. Homogeneous Case H "Directional Gap" Claims
 
-**Issue:** Section 5 reports Delta_GX as a "directional separation" at various AR/theta. Our wave-vector sampling analysis confirms 0 band gaps in homogeneous Case H across all 42 Stage 3 configurations (all configs have touching or overlapping bands; only AR=10,theta=0 has negative overlap -0.0402).
+**Issue:** Section 5 reports Delta_GX as a "directional separation." Stage 3 confirms 41 touching + 1 negative overlap among 42 configs.
 
-**Required action:** Qualify any directional separation claim as a reduced-zone separation, not a Bragg gap. State explicitly that no complete band gap exists in the homogeneous medium. The directional gap is sampling-sensitive and not converged.
+**Required action:** Qualify any directional separation claim as a reduced-zone quantity, not a Bragg gap. State explicitly that no complete band gap exists in the homogeneous medium (per Section 3 analytical argument).
 
 ### 3. Convergence Order
 
@@ -87,6 +87,7 @@ Verified numerically in Case C: cT_matrix = 1138.407651, pi * cT / L = 3576.4131
 - Figure 5 (mesh convergence): Consistent with our verification — no correction needed.
 - Table 4 (consistency suite): Consistent with our verification — no correction needed.
 - Table tab:gap_summary (directional separations): May need qualification about reduced-zone vs Bragg gap distinction and sampling sensitivity.
+- Table tab:case_parameters: Uses `omega_{0,C} = pi c_{t,m}/L` — consistent with Section 5 Case-C normalization.
 
 ---
 
