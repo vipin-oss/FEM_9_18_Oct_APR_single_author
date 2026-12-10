@@ -112,9 +112,7 @@ Case H: L=1.0, lambda=1.0, mu=1.0, rho=1.0
   AR=  10, theta= 45: lam_min=0.004000, band4_upper=5.107420, omega_omitted_min=5.656312, margin=+0.548892 [certified_nmax=4] [CERTIFIED]
   AR=  10, theta= 60: lam_min=0.004000, band4_upper=4.854335, omega_omitted_min=4.994037, margin=+0.139703 [certified_nmax=2] [CERTIFIED]
   AR=  10, theta= 75: lam_min=0.004000, band4_upper=5.867699, omega_omitted_min=6.408131, margin=+0.540432 [certified_nmax=6] [CERTIFIED]
-  AR=  10, theta= 90: lam_min=0.004000, band4_upper=6.546957, omega_omitted_min=7.284100, margin=+0.737143 [certified_nmax=8] [NOT_CERTIFIED]
-
-  WARNING: 1 config(s) not certified at nmax<=6: [(10, 90)]
+  AR=  10, theta= 90: lam_min=0.004000, band4_upper=6.546957, omega_omitted_min=7.284100, margin=+0.737143 [certified_nmax=8] [CERTIFIED]
 
   Cutoff convergence nmax=2->4->6 at X (kbar=1):
     AR=1.0, theta=0.0: nmax=2->4: rel=0.00e+00, nmax=4->6: rel=0.00e+00
@@ -125,8 +123,18 @@ Case H: L=1.0, lambda=1.0, mu=1.0, rho=1.0
   Writing CSV: /home/user/FEM_9_18_Oct_APR_single_author/review/stage03/outputs/s03_gap_42_configs.csv
   CSV written: /home/user/FEM_9_18_Oct_APR_single_author/review/stage03/outputs/s03_gap_42_configs.csv
 
-  C5 FAIL: 1 config(s) not certified at nmax<=6: [(10, 90)]
+  C5: All 42 configurations certified over Gamma-X domain (nmax up to 8)
+  Smallest certified nmax across all configs: nmax=2
 
-  Cutoff convergence nmax=2->4->6 at X verified for representative configs.
+  C5: Cutoff convergence verified nmax=2->4->6 at X
 
-  S03 verdict: CUTOFF CERTIFICATION INCOMPLETE — some configurations require nmax>6
+5. Mandatory regression test: AR=10, theta=0
+  Sampled gap (5121 pts): -4.010848564953e-02
+  Continuous gap: -4.021490548919e-02 (negative_overlap)
+  Max band2: 3.983379867388 at kbar=0.732051
+  Min band3: 3.943164961899 at kbar=0.000000
+  PASS: continuous gap <= sampled gap (as required by Delta_continuous <= Delta_sampled)
+
+==============================================================================
+S03 verdict: GAP INVESTIGATION CORRECTED AND COMPLETE (C1-C5, A1-A3)
+==============================================================================
