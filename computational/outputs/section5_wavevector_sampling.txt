@@ -1,0 +1,178 @@
+Section 5 Verification: Wave-Vector Sampling Convergence
+======================================================================
+
+Method: Exact analytical folded spectrum (not FEM)
+Case H parameters: L=1.0, l_iso=0.2, ell_i=0.2
+Sampling densities: [11, 21, 41]
+
+
+----------------------------------------------------------------------
+Configuration: Isotropic (AR=1, th=0)
+
+  density_11 (31 k-points):
+    Max separation at any k: 4.209987
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.449791, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.611913, min(omega_2)=3.427776, gap_exists=False
+    gap_2_3: max(omega_n)=4.457469, min(omega_3)=3.449791, gap_exists=False
+    gap_3_4: max(omega_n)=4.457469, min(omega_4)=4.187706, gap_exists=False
+    gap_4_5: max(omega_n)=5.274672, min(omega_5)=4.209987, gap_exists=False
+    gap_5_6: max(omega_n)=5.274672, min(omega_6)=4.503497, gap_exists=False
+    gap_6_7: max(omega_n)=5.274672, min(omega_7)=4.697478, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.500730
+    gap_1_2 (per-k): min=0.000000, max=4.209987
+    gap_2_3 (per-k): min=0.000000, max=0.877444
+    gap_3_4 (per-k): min=0.000000, max=1.824881
+    gap_4_5 (per-k): min=0.000000, max=0.672642
+    gap_5_6 (per-k): min=0.000000, max=0.788491
+    gap_6_7 (per-k): min=0.000000, max=0.536664
+
+  density_21 (61 k-points):
+    Max separation at any k: 4.209987
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.449791, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.651295, min(omega_2)=3.348655, gap_exists=False
+    gap_2_3: max(omega_n)=4.457469, min(omega_3)=3.449791, gap_exists=False
+    gap_3_4: max(omega_n)=4.457469, min(omega_4)=4.187706, gap_exists=False
+    gap_4_5: max(omega_n)=5.274672, min(omega_5)=4.209987, gap_exists=False
+    gap_5_6: max(omega_n)=5.274672, min(omega_6)=4.503497, gap_exists=False
+    gap_6_7: max(omega_n)=5.274672, min(omega_7)=4.697478, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.500730
+    gap_1_2 (per-k): min=0.000000, max=4.209987
+    gap_2_3 (per-k): min=0.000000, max=0.972328
+    gap_3_4 (per-k): min=0.000000, max=1.824881
+    gap_4_5 (per-k): min=0.000000, max=0.672642
+    gap_5_6 (per-k): min=0.000000, max=0.788491
+    gap_6_7 (per-k): min=0.000000, max=0.536664
+
+  density_41 (121 k-points):
+    Max separation at any k: 4.209987
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.449791, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.672152, min(omega_2)=3.348655, gap_exists=False
+    gap_2_3: max(omega_n)=4.457469, min(omega_3)=3.449791, gap_exists=False
+    gap_3_4: max(omega_n)=4.457469, min(omega_4)=4.187706, gap_exists=False
+    gap_4_5: max(omega_n)=5.274672, min(omega_5)=4.209987, gap_exists=False
+    gap_5_6: max(omega_n)=5.274672, min(omega_6)=4.491744, gap_exists=False
+    gap_6_7: max(omega_n)=5.274672, min(omega_7)=4.697478, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.535458
+    gap_1_2 (per-k): min=0.000000, max=4.209987
+    gap_2_3 (per-k): min=0.000000, max=0.972328
+    gap_3_4 (per-k): min=0.000000, max=1.824881
+    gap_4_5 (per-k): min=0.000000, max=0.672642
+    gap_5_6 (per-k): min=0.000000, max=0.788491
+    gap_6_7 (per-k): min=0.000000, max=0.536664
+
+----------------------------------------------------------------------
+Configuration: Anisotropic unrotated (AR=5, th=0)
+
+  density_11 (31 k-points):
+    Max separation at any k: 3.973697
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.646163, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.651369, min(omega_2)=3.640244, gap_exists=False
+    gap_2_3: max(omega_n)=4.515872, min(omega_3)=3.646163, gap_exists=False
+    gap_3_4: max(omega_n)=4.515872, min(omega_4)=4.121100, gap_exists=False
+    gap_4_5: max(omega_n)=5.030130, min(omega_5)=4.515872, gap_exists=False
+    gap_5_6: max(omega_n)=5.042643, min(omega_6)=4.622834, gap_exists=False
+    gap_6_7: max(omega_n)=5.244299, min(omega_7)=5.030130, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.543250
+    gap_1_2 (per-k): min=0.000000, max=3.973697
+    gap_2_3 (per-k): min=0.000000, max=0.652646
+    gap_3_4 (per-k): min=0.000000, max=1.383967
+    gap_4_5 (per-k): min=0.000000, max=0.921543
+    gap_5_6 (per-k): min=0.000000, max=0.525807
+    gap_6_7 (per-k): min=0.000000, max=0.663432
+
+  density_21 (61 k-points):
+    Max separation at any k: 3.973697
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.646163, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.651369, min(omega_2)=3.640244, gap_exists=False
+    gap_2_3: max(omega_n)=4.515872, min(omega_3)=3.646163, gap_exists=False
+    gap_3_4: max(omega_n)=4.515872, min(omega_4)=4.121100, gap_exists=False
+    gap_4_5: max(omega_n)=5.030130, min(omega_5)=4.515872, gap_exists=False
+    gap_5_6: max(omega_n)=5.055377, min(omega_6)=4.622834, gap_exists=False
+    gap_6_7: max(omega_n)=5.253421, min(omega_7)=5.030130, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.543250
+    gap_1_2 (per-k): min=0.000000, max=3.973697
+    gap_2_3 (per-k): min=0.000000, max=0.661452
+    gap_3_4 (per-k): min=0.000000, max=1.383967
+    gap_4_5 (per-k): min=0.000000, max=0.921543
+    gap_5_6 (per-k): min=0.000000, max=0.526206
+    gap_6_7 (per-k): min=0.000000, max=0.663432
+
+  density_41 (121 k-points):
+    Max separation at any k: 3.973697
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.646163, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.651369, min(omega_2)=3.640244, gap_exists=False
+    gap_2_3: max(omega_n)=4.515872, min(omega_3)=3.646163, gap_exists=False
+    gap_3_4: max(omega_n)=4.515872, min(omega_4)=4.121100, gap_exists=False
+    gap_4_5: max(omega_n)=5.030130, min(omega_5)=4.515872, gap_exists=False
+    gap_5_6: max(omega_n)=5.055377, min(omega_6)=4.622834, gap_exists=False
+    gap_6_7: max(omega_n)=5.253421, min(omega_7)=5.030130, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.543250
+    gap_1_2 (per-k): min=0.000000, max=3.973697
+    gap_2_3 (per-k): min=0.000000, max=0.691519
+    gap_3_4 (per-k): min=0.000000, max=1.383967
+    gap_4_5 (per-k): min=0.000000, max=0.924949
+    gap_5_6 (per-k): min=0.000000, max=0.526206
+    gap_6_7 (per-k): min=0.000000, max=0.663432
+
+----------------------------------------------------------------------
+Configuration: Anisotropic rotated (AR=5, th=30)
+
+  density_11 (31 k-points):
+    Max separation at any k: 4.323292
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.388859, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.941943, min(omega_2)=3.596714, gap_exists=False
+    gap_2_3: max(omega_n)=4.323292, min(omega_3)=3.886470, gap_exists=False
+    gap_3_4: max(omega_n)=4.483877, min(omega_4)=4.165417, gap_exists=False
+    gap_4_5: max(omega_n)=4.943369, min(omega_5)=4.535466, gap_exists=False
+    gap_5_6: max(omega_n)=5.179173, min(omega_6)=4.788424, gap_exists=False
+    gap_6_7: max(omega_n)=5.436453, min(omega_7)=4.948943, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.572274
+    gap_1_2 (per-k): min=0.008224, max=4.323292
+    gap_2_3 (per-k): min=0.000000, max=0.754922
+    gap_3_4 (per-k): min=0.061030, max=0.913688
+    gap_4_5 (per-k): min=0.000000, max=0.835861
+    gap_5_6 (per-k): min=0.019915, max=0.636296
+    gap_6_7 (per-k): min=0.000000, max=0.367544
+
+  density_21 (61 k-points):
+    Max separation at any k: 4.323292
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.388859, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.941943, min(omega_2)=3.596714, gap_exists=False
+    gap_2_3: max(omega_n)=4.323292, min(omega_3)=3.886470, gap_exists=False
+    gap_3_4: max(omega_n)=4.515458, min(omega_4)=4.165417, gap_exists=False
+    gap_4_5: max(omega_n)=4.965386, min(omega_5)=4.511465, gap_exists=False
+    gap_5_6: max(omega_n)=5.179173, min(omega_6)=4.788424, gap_exists=False
+    gap_6_7: max(omega_n)=5.436453, min(omega_7)=4.948943, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.617144
+    gap_1_2 (per-k): min=0.008224, max=4.323292
+    gap_2_3 (per-k): min=0.000000, max=0.754922
+    gap_3_4 (per-k): min=0.012116, max=0.913688
+    gap_4_5 (per-k): min=0.000000, max=0.835861
+    gap_5_6 (per-k): min=0.019915, max=0.636296
+    gap_6_7 (per-k): min=0.000000, max=0.419450
+
+  density_41 (121 k-points):
+    Max separation at any k: 4.323292
+    Band gaps found: 0/7
+    gap_0_1: max(omega_n)=3.388859, min(omega_1)=0.000000, gap_exists=False
+    gap_1_2: max(omega_n)=3.954113, min(omega_2)=3.579946, gap_exists=False
+    gap_2_3: max(omega_n)=4.323292, min(omega_3)=3.886470, gap_exists=False
+    gap_3_4: max(omega_n)=4.515458, min(omega_4)=4.165417, gap_exists=False
+    gap_4_5: max(omega_n)=4.965386, min(omega_5)=4.511465, gap_exists=False
+    gap_5_6: max(omega_n)=5.211365, min(omega_6)=4.788424, gap_exists=False
+    gap_6_7: max(omega_n)=5.436453, min(omega_7)=4.948943, gap_exists=False
+    gap_0_1 (per-k): min=0.000000, max=1.663758
+    gap_1_2 (per-k): min=0.008224, max=4.323292
+    gap_2_3 (per-k): min=0.000000, max=0.771467
+    gap_3_4 (per-k): min=0.012116, max=0.913688
+    gap_4_5 (per-k): min=0.000000, max=0.875276
+    gap_5_6 (per-k): min=0.005745, max=0.636296
+    gap_6_7 (per-k): min=0.000000, max=0.419450

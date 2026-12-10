@@ -1,0 +1,138 @@
+Section 5 Verification: Case C (Epoxy-YBCO Composite)
+======================================================================
+
+Description: Epoxy-YBCO composite (Case C)
+Unit cell size L = 1.0
+
+Frequency scale verification:
+  cT_matrix = 1138.407651
+  cT * pi / L = 3576.413112
+  JSON frequency_scale = 3576.4
+  Ratio = 1.000004
+  Non-dimensional: omega_bar = omega * L / cT_matrix
+
+----------------------------------------------------------------------
+Inclusion Area Convergence
+----------------------------------------------------------------------
+  N= 4: area_num=0.29687500, area_exact=0.28274334, rel_err=4.998e-02
+  N= 8: area_num=0.27734375, area_exact=0.28274334, rel_err=1.910e-02
+  N=16: area_num=0.28320312, area_exact=0.28274334, rel_err=1.626e-03
+  Exact circle area: 0.28274334
+
+----------------------------------------------------------------------
+Mesh Convergence Results
+----------------------------------------------------------------------
+
+  Mesh 4x4 (full DOFs = 200)
+    Gamma    (kx=0.0000, ky=0.0000):
+      omega = ['0.000161', '0.000848', '3615.401810', '5628.692656', '5934.933347', '5934.933347', '6516.130148', '6592.948694']
+      omega_bar = ['0.000000', '0.000001', '3.175841', '4.944356', '5.213364', '5.213364', '5.723899', '5.791378']
+      max_rel_residual = 5.187e-14
+      max_abs_residual_zero = 8.642e-06
+      max_M_orthogonality = 4.088e-16
+      n_zero_modes = 2
+      solver = dense
+      has_inf_or_nan = False
+    X        (kx=3.1416, ky=0.0000):
+      omega = ['2359.305186', '3117.036359', '4783.791081', '5597.377202', '5878.718637', '5999.212420', '6542.107658', '6630.904369']
+      omega_bar = ['2.072461', '2.738067', '4.202178', '4.916848', '5.163984', '5.269828', '5.746718', '5.824719']
+      max_rel_residual = 1.044e-13
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 3.264e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    M        (kx=3.1416, ky=3.1416):
+      omega = ['2725.599369', '3710.190308', '3710.190308', '5585.113376', '6106.695614', '6106.695614', '6552.141688', '6564.192701']
+      omega_bar = ['2.394221', '3.259105', '3.259105', '4.906075', '5.364243', '5.364243', '5.755532', '5.766118']
+      max_rel_residual = 8.655e-14
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 7.390e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    Generic  (kx=1.1624, ky=0.6597):
+      omega = ['1491.352475', '2830.553975', '3517.739603', '5615.675324', '5918.726795', '5964.091119', '6526.585737', '6540.203253']
+      omega_bar = ['1.310034', '2.486415', '3.090053', '4.932921', '5.199128', '5.238977', '5.733083', '5.745045']
+      max_rel_residual = 2.606e-13
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 1.015e-15
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+
+  Mesh 8x8 (full DOFs = 648)
+    Gamma    (kx=0.0000, ky=0.0000):
+      omega = ['0.000634', '0.001017', '3349.451845', '5294.155024', '5294.155024', '5461.318584', '5907.490138', '5907.490138']
+      omega_bar = ['0.000001', '0.000001', '2.942225', '4.650491', '4.650491', '4.797331', '5.189257', '5.189257']
+      max_rel_residual = 1.460e-13
+      max_abs_residual_zero = 2.806e-05
+      max_M_orthogonality = 4.565e-16
+      n_zero_modes = 2
+      solver = dense
+      has_inf_or_nan = False
+    X        (kx=3.1416, ky=0.0000):
+      omega = ['2268.157404', '2940.808493', '4458.740087', '5252.451812', '5434.601826', '5778.737172', '5944.099017', '5965.836642']
+      omega_bar = ['1.992395', '2.583265', '3.916646', '4.613858', '4.773863', '5.076158', '5.221415', '5.240510']
+      max_rel_residual = 4.635e-13
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 5.802e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    M        (kx=3.1416, ky=3.1416):
+      omega = ['2685.142520', '3449.565481', '3449.565481', '5416.952047', '5587.105371', '5860.813080', '5860.813080', '6062.378812']
+      omega_bar = ['2.358683', '3.030167', '3.030167', '4.758359', '4.907825', '5.148255', '5.148255', '5.325315']
+      max_rel_residual = 2.744e-13
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 8.011e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    Generic  (kx=1.1624, ky=0.6597):
+      omega = ['1400.575235', '2719.810127', '3279.541005', '5314.111563', '5374.545991', '5450.714036', '5893.519530', '5916.729838']
+      omega_bar = ['1.230293', '2.389135', '2.880814', '4.668022', '4.721108', '4.788016', '5.176985', '5.197374']
+      max_rel_residual = 1.933e-12
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 6.933e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+
+  Mesh 16x16 (full DOFs = 2312)
+    Gamma    (kx=0.0000, ky=0.0000):
+      omega = ['0.000000', '0.000000', '3264.852385', '5207.864693', '5207.864693', '5431.514139', '5870.390949', '5870.390949']
+      omega_bar = ['0.000000', '0.000000', '2.867911', '4.574692', '4.574692', '4.771150', '5.156669', '5.156669']
+      max_rel_residual = 1.575e-12
+      max_abs_residual_zero = 1.516e-04
+      max_M_orthogonality = 5.969e-16
+      n_zero_modes = 2
+      solver = dense
+      has_inf_or_nan = False
+    X        (kx=3.1416, ky=0.0000):
+      omega = ['2235.326984', '2877.478557', '4382.249307', '5160.609529', '5408.402769', '5750.427101', '5899.709241', '5906.076630']
+      omega_bar = ['1.963556', '2.527635', '3.849455', '4.533182', '4.750849', '5.051290', '5.182422', '5.188016']
+      max_rel_residual = 6.362e-12
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 5.339e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    M        (kx=3.1416, ky=3.1416):
+      omega = ['2645.627975', '3394.927014', '3394.927014', '5390.642555', '5484.853484', '5829.578473', '5829.578473', '6017.012640']
+      omega_bar = ['2.323972', '2.982172', '2.982172', '4.735248', '4.818005', '5.120818', '5.120818', '5.285464']
+      max_rel_residual = 2.536e-12
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 9.912e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    Generic  (kx=1.1624, ky=0.6597):
+      omega = ['1377.217462', '2681.998865', '3201.796379', '5229.741169', '5292.653957', '5422.042861', '5855.974043', '5878.025465']
+      omega_bar = ['1.209775', '2.355921', '2.812522', '4.593909', '4.649173', '4.762831', '5.144004', '5.163375']
+      max_rel_residual = 1.856e-11
+      max_abs_residual_zero = 0.000e+00
+      max_M_orthogonality = 1.551e-15
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
