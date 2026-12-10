@@ -67,6 +67,9 @@ def run_case_C():
     cT_m = math.sqrt(mu_m / rho_m)
     cL_m = math.sqrt((lam_m + 2.0 * mu_m) / rho_m)
     freq_scale = float(case.get('frequency_scale', 3576.4))
+    # Frequency scale = cT * pi / L = transverse wave frequency at X point
+    # of the homogeneous matrix.  Non-dimensional frequency: omega_bar =
+    # omega * L / cT.  At X point for homogeneous matrix, omega_bar = pi.
 
     results = {
         'case': 'C',
@@ -97,6 +100,8 @@ def run_case_C():
             'integration': case['mesh']['integration'],
         },
         'frequency_scale': freq_scale,
+        'frequency_scale_definition': 'cT_matrix * pi / L (transverse wave frequency at X point of homogeneous matrix)',
+        'nondimensional_frequency': 'omega_bar = omega * L / cT_matrix',
     }
 
     # ------------------------------------------------------------------

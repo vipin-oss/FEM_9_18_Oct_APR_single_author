@@ -33,7 +33,7 @@ The engineering strain vector $\bm\varepsilon = [\varepsilon_{11}, \varepsilon_{
 \end{split}
 \label{eq:strain_matrices}
 \end{equation}
-The vector displacement interpolation matrix $\bmN(\mathbf{x})$ maps the 32 element DOFs to the displacement vector $[u_1, u_2]^{\mathsf{T}}$ at any point $\mathbf{x} \in \Omega_e$. Each entry of $\bmN$ is dimensionless; it contains the tensor-product cubic Hermite shape functions and their first derivatives with respect to the local element coordinates, scaled so that derivatives carry the correct inverse-length dimension when acting on derivative DOFs:
+The vector displacement interpolation matrix $\bmN(\mathbf{x})$ maps the 32 element DOFs to the displacement vector $[u_1, u_2]^{\mathsf{T}}$ at any point $\mathbf{x} \in \Omega_e$. Entries of $\bmN$ associated with displacement, first-derivative and mixed-derivative DOFs carry different physical dimensions; $\bmN$ contains the scaled shape-function values themselves, not their spatial derivatives.  The nodal DOF vector $\bm{d}^e$ in Eq.~(\ref{eq:nodal_dof_vector}) contains displacement values and their derivatives, so the product $\bmN(\mathbf{x})\bm{d}^e$ yields a displacement.
 \begin{equation}
 \begin{bmatrix} u_1(\mathbf{x}) \\ u_2(\mathbf{x}) \end{bmatrix} = \bmN(\mathbf{x}) \bm{d}^e,
 \label{eq:N_interp}
@@ -47,12 +47,12 @@ The stiffness matrix for the element, $\bmK^e$ is divided into a classical part 
 \end{equation}
 The classical stiffness matrix is:
 \begin{equation}
-\bmK^c = \int_{\Omega_e} (\bmB^c)^{\mathsf{T}} \bmC \bmB^c \,\dif\Omega,
+\bmK^c = \int_{\Omega_e} (\bmB^c)^{\mathsf{T}} \bmC(\mathbf{x}) \bmB^c \,\dif\Omega,
 \label{eq:Kc_int}
 \end{equation}
 The anisotropic gradient stiffness matrix is:
 \begin{equation}
-\bmK^g(\theta, \mathrm{AR}) = \frac{1}{10} \sum_{k=1}^2 \sum_{l=1}^2 L_{kl}(\theta) \int_{\Omega_e} (\bmB^g_k)^{\mathsf{T}} \bmC \bmB^g_l \,\dif\Omega.
+\bmK^g(\theta, \mathrm{AR}) = \frac{1}{10} \sum_{k=1}^2 \sum_{l=1}^2 \int_{\Omega_e} L_{kl}(\mathbf{x}) (\bmB^g_k)^{\mathsf{T}} \bmC(\mathbf{x}) \bmB^g_l \,\dif\Omega.
 \label{eq:Kg_int}
 \end{equation}
 For rotated anisotropic length tensors, both off-diagonal contributions $L_{12}$ and $L_{21}$ are retained in the double sum. Omitting either term would break rotational covariance and violate the approved constitutive model. For heterogeneous elements, the length tensor $L_{kl}(\mathbf{x})$ and the constitutive matrix $\bmC(\mathbf{x})$ are phase-dependent and are evaluated inside the integral at each integration point.
@@ -68,8 +68,8 @@ The kinetic energy gives the classical and micro-inertia mass contributions:
 with:
 \begin{equation}
 \begin{split}
-\bmM_0 &= \rho \int_{\Omega_e} \bmN^{\mathsf{T}} \bmN \,\dif\Omega, \\
-\bmM^g &= \rho \sum_{k=1}^2 \int_{\Omega_e} \left(\frac{\partial \bmN}{\partial x_k}\right)^{\mathsf{T}} \left(\frac{\partial \bmN}{\partial x_k}\right) \,\dif\Omega.
+\bmM_0 &= \int_{\Omega_e} \rho(\mathbf{x}) \bmN^{\mathsf{T}} \bmN \,\dif\Omega, \\
+\bmM^g &= \sum_{k=1}^2 \int_{\Omega_e} \rho(\mathbf{x}) \left(\frac{\partial \bmN}{\partial x_k}\right)^{\mathsf{T}} \left(\frac{\partial \bmN}{\partial x_k}\right) \,\dif\Omega.
 \end{split}
 \label{eq:Mg_int}
 \end{equation}

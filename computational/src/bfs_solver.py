@@ -1030,9 +1030,6 @@ def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False,
     if n_modes is None:
         n_modes = n
 
-    if n_modes >= n:
-        n_modes = n - 1  # eigsh requires k < n
-
     solver_info = {'solver': 'dense', 'n_modes': n_modes,
                    'converged': True, 'shift': None}
 
@@ -1042,6 +1039,10 @@ def solve_generalized_eigenproblem(Kbar, Mbar, n_modes=None, use_sparse=False,
                    and sp.issparse(Kbar) and sp.issparse(Mbar))
 
     if sparse_path:
+        # eigsh requires k < n; dense eigh has no such restriction.
+        if n_modes >= n:
+            n_modes = n - 1
+
         # Sparse path: attempt eigsh with shift-invert.
         # Strategy:
         #   1. Try sigma=0 first (works when Kbar is positive definite,
@@ -1239,28 +1240,21 @@ def compute_inclusion_area_from_quadrature(N, L, inclusion, n_sub=4, n_gauss=4):
                 area_num += h * h
                 continue
 
-            # Cut element: integrate over subcells using subcell-center material
-            # classification (same as FEM assembly)
+            # Cut element: classify at subcell centres (same as FEM assembly)
+            # and add full subcell area when the centre lies inside the circle.
             x_el = (x0 + x1) / 2.0
             y_el = (y0 + y1) / 2.0
+            subcell_area = sub_hx * sub_hy
 
             for si in range(n_sub):
                 for sj in range(n_sub):
-                    for gi in range(n_gauss):
-                        for gj in range(n_gauss):
-                            xi = gx[gi]
-                            eta = gx[gj]
-                            w = gw[gi] * gw[gj]
-                            # Map to physical coordinates within subcell
-                            sx = x_el - h / 2 + si * sub_hx + (xi + 1) * sub_hx / 2
-                            sy = y_el - h / 2 + sj * sub_hy + (eta + 1) * sub_hy / 2
-                            # Quadrature weight for this point (scaled to physical area)
-                            # Mapping from [-1,1] to physical: dx = sub_hx/2 * dxi
-                            w_phys = w * (sub_hx / 2.0) * (sub_hy / 2.0)
-                            n_points_total += 1
-                            if point_in_circle(sx, sy, inc_center[0], inc_center[1], inc_radius):
-                                area_num += w_phys
-                                n_points_in += 1
+                    # Subcell centre (same classification point as assemble_global)
+                    sx = x_el - h / 2 + si * sub_hx + sub_hx / 2
+                    sy = y_el - h / 2 + sj * sub_hy + sub_hy / 2
+                    n_points_total += 1
+                    if point_in_circle(sx, sy, inc_center[0], inc_center[1], inc_radius):
+                        area_num += subcell_area
+                        n_points_in += 1
 
     area_exact = math.pi * inc_radius ** 2
     rel_error = abs(area_num - area_exact) / area_exact if area_exact > 0 else 0.0
