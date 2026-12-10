@@ -97,7 +97,26 @@
 
 ---
 
-## 7. Files NOT Modified (per constraints)
+---
+
+## 7. Release Corrections
+
+### Appendix B: Energy flux terminology
+**File:** `sections/appB_energy_flux.tex`
+- "mean stored energy" → "total cycle-averaged mechanical energy" (2 instances)
+
+### Appendix C: Historical gap qualification
+**File:** `sections/appC_extended_checks.tex`
+- Historical Case-C complete-gap estimates explicitly qualified as unrecovered historical data on a different dimensional scale from reconstructed results
+
+### Cover letter consistency
+**File:** `03_Cover_Letter_IJES.tex`
+- Steering maximum updated to 2.7940° continuous (AR=10) / 2.7846° 5°-sampled
+- "gap" → "band separation" for composite
+
+---
+
+## 8. Files NOT Modified (per constraints)
 
 - Sections 1–6: Not modified beyond explicitly authorised Figure 15 preservation
 - Section 9: Not started before this stage (now complete)

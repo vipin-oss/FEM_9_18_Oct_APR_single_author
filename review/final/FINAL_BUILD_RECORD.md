@@ -8,7 +8,7 @@
 
 ## 1. Final Commit
 
-**Hash:** `7c99fef` (baseline) → Final commit pending push
+**Hash:** `cfcfbca` → Release corrections committed and pushed
 **Branch:** `arena/7c507f8d-fem-9-18-oct-apr-single-author`
 **Not merged into:** `main`
 
@@ -31,7 +31,19 @@
 
 ---
 
-## 3. ZIP Packages
+---
+
+## 3. Release Corrections (Final Stage)
+
+| File | Change |
+|------|--------|
+| `sections/appB_energy_flux.tex` | "mean stored energy" → "total cycle-averaged mechanical energy" (2 instances) |
+| `sections/appC_extended_checks.tex` | Historical Case-C gap estimates explicitly qualified as unrecovered historical data |
+| `03_Cover_Letter_IJES.tex` | Steering maximum updated to 2.7940° continuous / 2.7846° 5°-sampled; "gap" → "band separation" for composite |
+
+---
+
+## 4. ZIP Packages
 
 | Package | Path | Contents |
 |---------|------|----------|
@@ -56,6 +68,21 @@
 
 ---
 
+
+
+---
+
+## 5. SHA-256 Checksums
+
+| Package | SHA-256 |
+|---------|---------|
+| `01_Manuscript_Overleaf.zip` | `b577959128294cd2d8ef276193a5da07f55e5e197eb1236f3c49bdcb94e700cb` |
+| `02_Complete_FEM_Source_Code.zip` | `7c52a4c7c3788f20e82a4726eb7a6343e8808e58bfbbbb34b063ab813fa46d4d` |
+| `03_Complete_Research_Backup.zip` | `dbe850cb9c8180d721050df4d0dcf843f4994347b1cffd1fc47f45f0c983d22f` |
+
+
+---
+
 ## 5. Git History
 
 - Branch: `arena/7c507f8d-fem-9-18-oct-apr-single-author`
@@ -65,7 +92,7 @@
 
 ---
 
-## 6. Untracked Files
+## 7. Untracked Files
 
 The following computational figure PDFs are untracked (present in working directory but not committed):
 - `computational/figures/fig06_caseH_dispersion.pdf`
