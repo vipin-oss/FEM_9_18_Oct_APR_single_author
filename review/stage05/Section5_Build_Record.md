@@ -21,8 +21,8 @@
 |--------|--------|---------|
 | `computational/tests/test_bfs_solver.py` | All 140 tests PASS | ~1.7s |
 | `computational/scripts/section5_verify_homogeneous.py` | Case H verification (N=4,8,12,16) | ~178s |
-| `computational/scripts/section5_verify_case_C.py` | Case C verification (N=4,8,16) | ~33s |
-| `computational/scripts/section5_wavevector_sampling.py` | Wave-vector sampling (11,21,41 densities) | ~1.3s |
+| `computational/scripts/section5_verify_case_C.py` | Case C verification (N=4,8,16,32; sparse N>=16) | ~8 min |
+| `computational/scripts/section5_wavevector_sampling.py` | Wave-vector sampling (40,80,160,320,5120 densities; corrected Delta_GX) | ~8.9s |
 
 ---
 
