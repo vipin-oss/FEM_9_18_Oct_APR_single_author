@@ -1,0 +1,45 @@
+Section 6 Investigation B: Band-Edge Mode Shapes
+==================================================
+
+Geometry: epoxy-YBCO composite, r0/L=0.30, L=1.0 m
+Mesh: 16x16, N_GAUSS=4, N_SUB=4, sparse solver
+Mass-orthonormalisation: Löwdin symmetric (Z^H M Z = I)
+
+
+X_point:
+----------------------------------------
+  Orthonormality deviation: 1.18e-10
+  Max off-diagonal: 1.18e-10
+  Max relative residual: 1.66e-09
+  Max abs residual (zero modes): 0.00e+00
+  Eigenvalue gaps: ['3.28e+06', '1.09e+07', '7.43e+06', '2.62e+06', '3.82e+06', '1.74e+06', '7.52e+04']
+  Bands 3-4 gap: +0.217637 omega_bar
+
+  Band  omega_bar   omega_dim   Residual   Participation
+     1   0.625019     2235.33   2.07e-04      0.0206
+     2   0.804571     2877.48   2.58e-04      0.0396
+     3   1.225320     4382.25   1.63e-04      0.0537
+     4   1.442957     5160.61   1.29e-04      0.0170
+     5   1.512242     5408.40   1.17e-04      0.0861
+     6   1.607876     5750.43   1.27e-04      0.0667
+     7   1.649616     5899.71   1.82e-01      0.0658
+     8   1.651397     5906.08   2.81e-01      0.0563
+
+Gamma_point:
+----------------------------------------
+  Orthonormality deviation: 5.72e-09
+  Max off-diagonal: 5.72e-09
+  Max relative residual: 3.58e-09
+  Max abs residual (zero modes): 1.01e-03
+  Eigenvalue gaps: ['0.00e+00', '1.07e+07', '1.65e+07', '2.51e-02', '2.38e+06', '4.96e+06', '6.09e-03']
+  Bands 3-4 gap: +0.543285 omega_bar
+
+  Band  omega_bar   omega_dim   Residual   Participation
+     1   0.000000        0.00   1.01e-03      0.1250
+     2   0.000000        0.00   3.87e-04      0.1250
+     3   0.912885     3264.85   4.96e-02      0.0384
+     4   1.456170     5207.86   4.52e-01      0.0229
+     5   1.456170     5207.86   2.73e-01      0.0229
+     6   1.518704     5431.51   4.75e-02      0.0852
+     7   1.641419     5870.39   3.31e-01      0.0914
+     8   1.641419     5870.39   2.91e-01      0.0914
