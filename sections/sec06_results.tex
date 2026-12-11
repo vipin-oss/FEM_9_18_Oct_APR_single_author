@@ -37,7 +37,7 @@ At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} change
 \end{figure*}
 
 \subsection{Directional spectral separation}
-No homogeneous configuration has a complete band gap. Table~\ref{tab:gap_summary} gives the directional and complete-gap measures, with mesh changes in Appendix~\ref{app:numerical_checks}. All directional separations are sampled, exploratory quantities from finite wave-vector sampling; they are not fully converged and are not Bragg gaps. The continuous-domain investigation (Section~\ref{sec:bloch}) found 41 touching configurations and one overlapping configuration (AR=10, theta=0) among the 42 sampled designs.
+No homogeneous configuration has a complete band gap. Table~\ref{tab:gap_summary} gives the directional and complete-gap measures, with mesh changes in Appendix~\ref{app:numerical_checks}. The directional separations depend on wave-vector resolution. The continuous-domain investigation (Section~\ref{sec:bloch}) found 41 touching configurations and one overlapping configuration ($\mathrm{AR}=10$, $\theta=0^\circ$) among the 42 sampled designs.
 
 \subsection{Design-map interpretation}
 The largest 41-point sampled $\Delta_{GX}$ among the 42 sampled designs is $0.0677$ at $(\theta,\mathrm{AR})=(0^\circ,7)$ (Figure~\ref{fig:design_map}). This value is sampling-dependent: refinement to 81 points reduces it to $0.0186$ and to 5121 points to $0.0003$; the continuous-domain result is touching. Its dependence on aspect ratio is not monotone. The plotted surface interpolates the sampled designs. Figure~\ref{fig:design_map} should be read as a sampling-resolution illustration, not as a converged physical gap or optimisation result. Figure~\ref{fig:polar_map} groups the samples by the sign of $\Delta_{GX}$. The orientation sensitivity of these sampled separations is not a measure of physical anisotropy.
@@ -93,12 +93,12 @@ The sampled Bands~3--4 separation at X is:
 Case C frequency normalization: $\bar\omega_C = \omega L/(\pi c_{T,m})$ where $c_{T,m} = 1138.4\,\mathrm{m/s}$ is the epoxy matrix transverse wave speed and $L=1.0\,\mathrm{m}$ is the cell period. Relative to the isotropic reference, the local Bands~3--4 separation at the $X$ point increases by approximately $7.08\%$ for $\theta=0^\circ$ and $1.15\%$ for $\theta=45^\circ$. These values represent local spectral separations rather than complete band-gap widths. The inclusion-phase anisotropy shifts both band edges, but the effect is modest at this moderate aspect ratio.
 
 \subsubsection{Representative displacement mode shapes at the X point}
-Representative displacement mode shapes for Case C Bands 3 and 4 at the X point were computed using the mass-orthonormalised sparse eigensolver (N=16). The displacement field is reconstructed from the BFS shape functions using all nodal degrees of freedom\textemdash displacement, first-derivative and mixed-derivative DOFs\textemdash through bicubic BFS interpolation. Derivative DOFs contribute through their associated physically scaled BFS shape functions, not through derivatives of the shape functions. For the computed eight-mode set, the maximum $Z^{\mathrm H}MZ$ deviation is $9.96\times10^{-11}$ and the maximum relative residual is $6.34\times10^{-11}$. Figure~\ref{fig:caseC_modes} shows the normalised displacement magnitude with quiver overlay. These are local X-point mode shapes, not proven global band-edge modes.
+Representative displacement mode shapes for Case C Bands 3 and 4 at the X point were computed using the mass-orthonormalised sparse eigensolver (N=16). The displacement field is reconstructed from the BFS shape functions using all nodal degrees of freedom\textemdash displacement, first-derivative and mixed-derivative DOFs\textemdash through bicubic BFS interpolation. Derivative DOFs contribute through their associated physically scaled BFS shape functions, not through derivatives of the shape functions. For the computed eight-mode set, the maximum $Z^{\mathrm H}MZ$ deviation is $9.96\times10^{-11}$ and the maximum relative residual is $6.34\times10^{-11}$. Figure~\ref{fig:caseC_modes} shows the normalised displacement magnitude with quiver overlay. 
 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig15_caseC_mode_shapes.pdf}
-\caption{Case C displacement mode shapes at the X point (N=16, mass-orthonormalised). (a) Band 3: $\bar{\omega}_C = 1.2253$. (b) Band 4: $\bar{\omega}_C = 1.4430$. Displacement magnitude normalised by its maximum; quiver shows in-plane direction using deterministic phase convention (largest component real and positive); approximately $15\times15$ arrows per panel. These are local mode shapes, not proven global band-edge modes.}
+\caption{Displacement modes of Case~C at $X$ on a $16\times16$ mesh. (a) Band 3: $\bar{\omega}_C = 1.2253$. (b) Band 4: $\bar{\omega}_C = 1.4430$. Contours show displacement magnitude normalised by its maximum. Arrows indicate the in-plane displacement with the largest modal component chosen real and positive.}
 \label{fig:caseC_modes}
 \end{figure*}
 
@@ -109,7 +109,7 @@ On the constant-wavenumber ring $\bar{k}=|\mathbf{k}|L/\pi=0.5$ anisotropy cause
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig12_ifc_wave_steering.pdf}
-\caption{Acoustic-branch group-velocity steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$ at $\theta=45^\circ$. (a) Absolute angular deviation for $\mathrm{AR}=1,5,10$: continuous maxima $0^\circ$, $1.4162^\circ$, $2.7940^\circ$; $5^\circ$-sampled maxima $0^\circ$, $1.4146^\circ$, $2.7846^\circ$. (b) Directional variation of group-velocity magnitude. Steering angles are nonnegative; ordinate shows absolute steering deviation.}
+\caption{Acoustic-branch group-velocity steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$ at $\theta=45^\circ$. (a) Absolute angular deviation for $\mathrm{AR}=1,5,10$: continuous maxima $0^\circ$, $1.4162^\circ$, $2.7940^\circ$; $5^\circ$-sampled maxima $0^\circ$, $1.4146^\circ$, $2.7846^\circ$. (b) Directional variation of group-velocity magnitude.}
 \label{fig:ifc_wave_steering}
 \end{figure*}
 
@@ -118,13 +118,13 @@ The orientation sweep uses $\theta=0^\circ,15^\circ,\ldots,90^\circ$ at $\mathrm
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig14_s7_steering_sweep.pdf}
-\caption{Orientation-dependent steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$. (a) Peak deviation and lobe direction for $\mathrm{AR}=5,10$. (b) Mirrored deviation fields at $\theta=0^\circ$ and $90^\circ$. Sampled peak values are resolution-dependent; continuous maxima differ slightly from sampled maxima.}
+\caption{Orientation-dependent steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$. (a) Peak deviation and lobe direction for $\mathrm{AR}=5,10$. (b) Mirrored deviation fields at $\theta=0^\circ$ and $90^\circ$. Angular sampling interval: $5^\circ$.}
 \label{fig:s7_steering_sweep}
 \end{figure*}
 
 \begin{table}[htbp]
 \centering
-\caption{Peak group-velocity deviation and principal steering direction across the sampled orientations at $\bar{k}=|\mathbf{k}|L/\pi=0.5$. Sampled maxima are resolution-dependent.}
+\caption{Peak group-velocity deviation and corresponding propagation direction at $\bar{k}=0.5$ (angular sampling interval $5^\circ$).}
 \label{tab:steering_sweep}
 \input{tables/tab07_steering_sweep.tex}
 \end{table}
