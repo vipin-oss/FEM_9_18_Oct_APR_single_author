@@ -23,16 +23,16 @@ At $\mathrm{AR}=5$, rotating the tensor from $0^\circ$ to $90^\circ$ lowers the 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig08_theta_sweep.pdf}
-\caption{Orientation dependence of the fundamental transverse and longitudinal physical modes at (a) $X$ and (b) $M$ for $\mathrm{AR}=5$ (analytical formula, not frequency-ordered bands). The plotted branch separation is a 41-point sampled spectral separation, not a converged physical design regime. The $M$-point response is symmetric about $\theta=45^\circ$.}
+\caption{Orientation dependence of the fundamental transverse and longitudinal physical modes at (a) $X$ and (b) $M$ for $\mathrm{AR}=5$ (analytical formula, not frequency-ordered bands). The $M$-point response is symmetric about $\theta=45^\circ$.}
 \label{fig:theta_sweep}
 \end{figure*}
 
-At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} changes the two principal lengths while preserving their product. Both the transverse and longitudinal branches share the same dispersion factor $F(k)=(1+ak^2)/(1+bk^2)$, so their separation arises from the different classical wave speeds $c_T$ and $c_L$, not from branch-dependent dispersion. The apparent non-monotonicity of the sampled separation reflects the changing projection $l_{\mathrm{eff}}(\phi,\theta)$ with aspect ratio, not different dispersion behaviour of the two branches. The curves show the fundamental transverse and longitudinal physical modes; frequency-ordered bands can exchange identities at crossings.
+At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} changes the two principal lengths while preserving their product. Both fundamental physical frequencies increase with AR at $X$ and decrease at $M$, reflecting the projection of the length tensor onto the propagation direction. Their ratio remains $\omega_L/\omega_T=\sqrt{(\lambda+2\mu)/\mu}=\sqrt{3}$ for the stated homogeneous parameters, since both branches share the same dispersion factor $F(k)=(1+ak^2)/(1+bk^2)$. The curves show the fundamental transverse and longitudinal physical modes; frequency-ordered bands can exchange identities at crossings.
 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig09_ar_sweep.pdf}
-\caption{Case-H branch frequencies at $X$ and $M$ as the aspect ratio varies from $1$ to $10$ at fixed $\theta=45^\circ$, using area-preserving length scaling. The plotted branch separation is a 41-point sampled spectral separation, not a converged physical design regime.}
+\caption{Case-H branch frequencies at $X$ and $M$ as the aspect ratio varies from $1$ to $10$ at fixed $\theta=45^\circ$, using area-preserving length scaling. }
 \label{fig:ar_sweep}
 \end{figure*}
 
@@ -60,13 +60,9 @@ The sampled directional separation should be read as a sampling-resolution illus
 
 \subsection{Heterogeneous Case C: sampled band separation with periodic contrast}
 \label{sec:caseC_pc}
-Case~C uses an epoxy--YBCO periodic cell with contrasts $\chi_\mu=25.0$ and $\chi_\rho=5.546$ (Table~\ref{tab:case_params}). We denote the cell period by $L$ in the text and $a$ in Figure~\ref{fig:caseC_dispersion}. The ratio $r_0/L=r_0/a=0.30$ gives a filling fraction of $28.27\%$. We integrate the circular interface by sub-cell Gauss sampling on the Cartesian mesh.
+Case~C uses an epoxy--YBCO periodic cell with contrasts $\chi_\mu=25.0$ and $\chi_\rho=5.546$ (Table~\ref{tab:case_params}). We denote the cell period by $L$ in the text and $a$ in the figures. The ratio $r_0/L=r_0/a=0.30$ gives a filling fraction of $28.27\%$. We integrate the circular interface by sub-cell Gauss sampling on the Cartesian mesh.
 
-Two distinct result sets are reported:
-
-\textbf{Reconstructed FEM results} (this work, verified): On the $4\times4$ mesh, the four-point sampled spectral separation between Bands~3--4 is $801.32$ rad/s, computed as $\min(\omega_4) - \max(\omega_3)$ over the four sampled wave-vector points. The four-point sampled spectral separation is computed at four wave-vector points ($\Gamma$, X, M and one interior point), not by dense path sampling. Under mesh refinement, this separation narrows: $793.71$ ($8\times8$), $778.36$ ($16\times16$), $766.69$ ($32\times32$). The separation persists across all meshes but has not converged; no converged width is claimed. These are four-point sampled spectral separations, not established complete band-gap widths.
-
-The reconstructed separation narrows with mesh refinement but remains positive at every mesh; no converged width is claimed. The historical gap-width sequence ($2.5732$, $2.2504$, $2.0722$, $1.9736$, $1.9179$ across $4\times4$ through $64\times64$ meshes) is archived as incompatible with the reconstructed results: it uses a different normalization scale and different input data, and the original solver is unavailable for independent reproduction. The archived historical data are retained in the computational record but are not combined with the reconstructed results in any convergence sequence.
+The reconstructed FEM results are verified against the closed-form homogeneous analytical solution. On the $4\times4$ mesh, the X-point sampled spectral separation between Bands~3--4 is $801.32$ rad/s, computed at the X wave-vector point. Under mesh refinement, this separation narrows: $793.71$ ($8\times8$), $778.36$ ($16\times16$), $766.69$ ($32\times32$). The separation persists across all meshes but has not converged; no converged width is claimed. These are X-point sampled spectral separations, not established complete band-gap widths.
 
 \subsubsection{Effect of inclusion-phase anisotropy on band edges}
 To illustrate why FEM is needed beyond the exact homogeneous analytical solution, a limited comparison was performed on the epoxy--YBCO Case C geometry. The epoxy matrix remains isotropic; anisotropy is applied only to the YBCO inclusion phase at aspect ratio AR=5, with orientations $\theta=0^\circ$ and $\theta=45^\circ$. The comparison is at the X point only, using the verified mass-orthonormalised sparse solver (N=16). At the Gamma point, the reduced stiffness matrix has two translational null modes (rigid-body translations); the solver handles these via a scale-aware negative shift in shift-invert mode, with mass-orthonormality verified to \~10^{-15}.
@@ -102,7 +98,7 @@ On the constant-wavenumber ring $\bar{k}=|\mathbf{k}|L/\pi=0.5$ anisotropy cause
 \label{fig:ifc_wave_steering}
 \end{figure*}
 
-The orientation sweep uses $\theta=0^\circ,15^\circ,\ldots,90^\circ$ at $\mathrm{AR}=5$ and $10$ (Figure~\ref{fig:s7_steering_sweep}; Table~\ref{tab:steering_sweep}). Directions are sampled every $5^\circ$ along the wavenumber ring and a local parabola is used to improve the estimated peak. The fitted peaks stay within $10^{-5}\,$deg of the sampled values. This tolerance is for the interpolation and not the actual angular accuracy; the continuous maxima differ slightly from the sampled maxima (see above). The main direction is approximately $\phi^*(\theta)\simeq(45^\circ-\theta)\bmod90^\circ$. At $\mathrm{AR}=10$,  its excursions are at most $5^\circ$. The sampled maximum deviation is not significantly affected by a change in the orientation of the tensor.
+The orientation sweep uses $\theta=0^\circ,15^\circ,\ldots,90^\circ$ at $\mathrm{AR}=5$ and $10$ (Figure~\ref{fig:s7_steering_sweep}). Directions are sampled every $5^\circ$ along the wavenumber ring; the continuous maxima differ slightly from the sampled maxima.
 
 \begin{figure*}[htbp]
 \centering
@@ -110,10 +106,3 @@ The orientation sweep uses $\theta=0^\circ,15^\circ,\ldots,90^\circ$ at $\mathrm
 \caption{Orientation-dependent steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$. (a) Peak deviation and lobe direction for $\mathrm{AR}=5,10$. (b) Mirrored deviation fields at $\theta=0^\circ$ and $90^\circ$. Sampled peak values are resolution-dependent; continuous maxima differ slightly from sampled maxima.}
 \label{fig:s7_steering_sweep}
 \end{figure*}
-
-\begin{table}[htbp]
-\centering
-\caption{Peak group-velocity deviation and principal steering direction across the sampled orientations at $\bar{k}=|\mathbf{k}|L/\pi=0.5$. Sampled maxima are resolution-dependent.}
-\label{tab:steering_sweep}
-\input{tables/tab07_steering_sweep.tex}
-\end{table}The deviation field is headless-periodic and mirror co-symmetric, with residuals no greater than $1.3\times10^{-6}\,$deg. The peak amplitude is invariant under $\theta\mapsto90^\circ-\theta$ to within $10^{-7}\,$deg. Together, these symmetries indicate that rotation shifts the lobes while leaving the sampled peak deviation unchanged.

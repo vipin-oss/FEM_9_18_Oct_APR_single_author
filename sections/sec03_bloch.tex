@@ -107,13 +107,6 @@ The three sets are nested, giving the inequality
 \end{equation}
 For any finite sample set $S$ contained in a continuous domain $D$, $\Delta_S\ge\Delta_D$; for nested samples $S_1\subset S_2\subset D$, $\Delta_{S_1}\ge\Delta_{S_2}\ge\Delta_D$. Coarse sampling can therefore create an apparent positive gap near an unresolved crossing. A positive gap, zero-width touching and negative signed overlap are distinct statements. A positive leg gap applies to that leg only. In homogeneous Case~H it reflects reduced-zone folding and does not imply physical attenuation. A complete band gap requires $\Delta_{\mathrm{complete}}>0$. \textbf{Analytical absence of complete gaps in homogeneous Case~H:} For positive directional gradient stiffness and nonnegative micro-inertia, the transverse frequency is continuous, starts at zero and grows without bound along any fixed physical propagation direction. The physical transverse spectrum therefore covers all nonnegative frequencies. Reciprocal-lattice folding preserves this union of frequencies, so homogeneous Case~H has no complete spectral band gap. This result assumes positive gradient stiffness and does not generalise to heterogeneous Case~C or degenerate constitutive limits.
 
-We measure the orientation sensitivity of a directional gap by
-\begin{equation}
-S_\theta=\frac{\max_\theta\left|\partial\Delta/\partial\theta\right|}{\max_\theta\Delta}\quad[\mathrm{rad}^{-1}],
-\label{eq:S_theta_def}
-\end{equation}
-defined only when $\max_\theta\Delta>0$. When all signed gap values are non-positive, or when the maximum is zero or negative, the ratio is not defined as a conventional positive sensitivity and is not reported. The angular derivative is evaluated with respect to $\theta$ measured in radians. On the sampled $15^\circ$ orientation grid $\theta\in\{0^\circ,15^\circ,\ldots,90^\circ\}$, angles are converted to radians before differentiation; a central difference is used at interior points and a one-sided difference at the endpoints. A sampled finite-difference estimate is not a continuous derivative maximum. The measure is ill-conditioned when $\max_\theta\Delta$ approaches zero: the denominator of $S_\theta$ becomes vanishingly small and the ratio is dominated by sampling noise rather than physical sensitivity. Such sampling-induced sensitivity is not a physical gap enhancement and must not be interpreted as one.
-
 The group velocity and its angular deviation from the wave vector are
 \begin{equation}
 \bmv_g=\nabla_{\bmk}\omega.
