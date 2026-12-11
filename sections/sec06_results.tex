@@ -3,9 +3,9 @@
 
 All directional and complete-gap measures ($\Delta_{GX}$, $\Delta_{XM}$, $\Delta_{MG}$, $\Delta_{\mathrm{path}}$, $\Delta_{\mathrm{complete}}$) are relative to Bands~2--3 for Case~H. The sweeps for the length-tensor are based on the isotropic material. Case~C is a case with periodic material contrast, which is treated separately. It has a number of inputs, all of which are listed in Appendix~\ref{app:parameter_summary}.
 \subsection{Homogeneous isotropic baseline}
-When the $\mathrm{AR}=1$, both the major and minor lengths are the same. The length tensor is then isotropic and the response is independent of $\theta$. This case is used for the anisotropic runs. The reference branches are plotted with Figure~\ref{fig:caseH_dispersion} next to the anisotropic branches. The reference $\Gamma$--$X$ directional width is $\Delta_{GX}=0.041$ at the coarsest 41-point sampling; this value is sampling-dependent and decreases with refinement (the continuous-domain result is touching, see Section~\ref{sec:bloch}).
+When $\mathrm{AR}=1$, both the major and minor lengths are the same. The length tensor is then isotropic and the response is independent of $\theta$. This case is used for the anisotropic runs. The reference branches are plotted with Figure~\ref{fig:caseH_dispersion} next to the anisotropic branches. The reference $\Gamma$--$X$ directional width is $\Delta_{GX}=0.041$ at the coarsest 41-point sampling; this value is sampling-dependent and decreases with refinement (the continuous-domain result is touching, see Section~\ref{sec:bloch}).
 
-\subsection{The Case-H branches are distorted by anisotropy.}
+\subsection{Effect of anisotropy on the homogeneous spectrum}
 The comparison of the isotropic reference vs the anisotropic tensor at two orientations is shown in Figure~\ref{fig:caseH_dispersion}. The plotted curves are frequency-ordered bands from the exact folded spectrum. Band identities (transverse vs longitudinal) can exchange at crossings, so the bands are not labeled as physical transverse/longitudinal branches. The two acoustic branches have a common origin at $\Gamma$ at zero frequency. The bands and the symmetry related degeneracies at the zone edge are affected by the change of aspect ratio and the orientation. At $\mathrm{AR}=10$ and $\theta=45^\circ$, a narrow reduced-zone spectral separation appears along $\Gamma$--$X$ at 41-point sampling, with $\Delta_{GX}=0.0043$. This value is sampling-dependent and should be read as a finite-sampling result, not a converged physical gap. This interval is not a complete gap as modes exist in other directions. The full-zone measure remains negative (overlap) for all sampled configurations; no complete gap exists.
 
 The direction changes are due to the projection of the rotated length tensor onto the propagation direction.
@@ -27,7 +27,7 @@ At $\mathrm{AR}=5$, rotating the tensor from $0^\circ$ to $90^\circ$ lowers the 
 \label{fig:theta_sweep}
 \end{figure*}
 
-At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} changes the two principal lengths while preserving their product. The two principal lengths change in opposite directions while preserving their product, so the transverse and longitudinal branch frequencies shift differently and their separation is non-monotone. The curves show the fundamental transverse and longitudinal physical modes; frequency-ordered bands can exchange identities at crossings.
+At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} changes the two principal lengths while preserving their product. Consequently, the transverse and longitudinal branch frequencies shift differently and their separation is non-monotone. The curves show the fundamental transverse and longitudinal physical modes; frequency-ordered bands can exchange identities at crossings.
 
 \begin{figure*}[htbp]
 \centering
@@ -40,7 +40,7 @@ At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} change
 No homogeneous configuration has a complete band gap. Table~\ref{tab:gap_summary} gives the directional and complete-gap measures, with mesh changes in Appendix~\ref{app:numerical_checks}. All directional separations are sampled, exploratory quantities from finite wave-vector sampling; they are not fully converged and are not Bragg gaps. The continuous-domain investigation (Section~\ref{sec:bloch}) found 41 touching configurations and one overlapping configuration (AR=10, theta=0) among the 42 sampled designs.
 
 \subsection{Design-map interpretation}
-The largest 41-point sampled $\Delta_{GX}$ among the 42 sampled designs is $0.0677$ at $(\theta,\mathrm{AR})=(0^\circ,7)$ (Figure~\ref{fig:design_map}). This value is sampling-dependent: refinement to 81 points reduces it to $0.0186$ and to 5121 points to $0.0003$; the continuous-domain result is touching. Its dependence on aspect ratio is not monotone. The plotted surface interpolates the sampled designs. Figure~\ref{fig:design_map} should be read as a sampling-resolution illustration, not as a converged physical gap or optimisation result. Figure~\ref{fig:polar_map} groups the samples by the sign of $\Delta_{GX}$. The orientation sensitivity $S_\theta$ varies across the sampled designs, but these values arise primarily from sampling artefacts and should not be interpreted as physical anisotropy measures.
+The largest 41-point sampled $\Delta_{GX}$ among the 42 sampled designs is $0.0677$ at $(\theta,\mathrm{AR})=(0^\circ,7)$ (Figure~\ref{fig:design_map}). This value is sampling-dependent: refinement to 81 points reduces it to $0.0186$ and to 5121 points to $0.0003$; the continuous-domain result is touching. Its dependence on aspect ratio is not monotone. The plotted surface interpolates the sampled designs. Figure~\ref{fig:design_map} should be read as a sampling-resolution illustration, not as a converged physical gap or optimisation result. Figure~\ref{fig:polar_map} groups the samples by the sign of $\Delta_{GX}$. The orientation sensitivity of these sampled separations is not a measure of physical anisotropy.
 
 \begin{figure*}[htbp]
 \centering
@@ -58,7 +58,7 @@ The largest 41-point sampled $\Delta_{GX}$ among the 42 sampled designs is $0.06
 
 \begin{table}[htbp]
 \centering
-\caption{Directional and complete-gap measures for representative Case-H configurations at 41-point wave-vector sampling. Values are sampled, exploratory, not fully converged. Values are reported at the precision retained between the $8\times8$ and $16\times16$ meshes.}
+\caption{Directional and complete-gap measures for representative Case-H configurations at 41-point wave-vector sampling. The values depend on wave-vector sampling; the displayed precision is retained between the $8\times8$ and $16\times16$ meshes.}
 \label{tab:gap_summary}
 \input{tables/tab05_gap_summary.tex}
 \end{table}
@@ -67,25 +67,20 @@ The largest 41-point sampled $\Delta_{GX}$ among the 42 sampled designs is $0.06
 \label{sec:caseC_pc}
 Case~C uses an epoxy--YBCO periodic cell with contrasts $\chi_\mu=25.0$ and $\chi_\rho=5.546$ (Table~\ref{tab:case_params}). We denote the cell period by $L$ in the text and $a$ in Figure~\ref{fig:caseC_dispersion}. The ratio $r_0/L=r_0/a=0.30$ gives a filling fraction of $28.27\%$. We integrate the circular interface by sub-cell Gauss sampling on the Cartesian mesh.
 
-Two distinct result sets are reported:
+ On the $4\times4$ mesh, the four-point sampled spectral separation between Bands~3--4 is $801.32$ rad/s, computed as $\min(\omega_4) - \max(\omega_3)$ over the four sampled wave-vector points. The sampling comprises $\Gamma$, $X$, $M$ and one interior point. Under mesh refinement, this separation narrows: $793.71$ ($8\times8$), $778.36$ ($16\times16$), $766.69$ ($32\times32$). The separation remains positive but neither mesh convergence nor a complete band gap is established.
 
-\textbf{Reconstructed FEM results} (this work, verified): On the $4\times4$ mesh, the four-point sampled spectral separation between Bands~3--4 is $801.32$ rad/s, computed as $\min(\omega_4) - \max(\omega_3)$ over the four sampled wave-vector points. The four-point sampled spectral separation is computed at four wave-vector points ($\Gamma$, X, M and one interior point), not by dense path sampling. Under mesh refinement, this separation narrows: $793.71$ ($8\times8$), $778.36$ ($16\times16$), $766.69$ ($32\times32$). The separation persists across all meshes but has not converged; no converged width is claimed. These are four-point sampled spectral separations, not established complete band-gap widths.
-
-\textbf{Historical results} (original solver unavailable, not independently reproduced): A gap-width sequence of $2.5732$, $2.2504$, $2.0722$, $1.9736$, $1.9179$ is reported in the historical data across $4\times4$ through $64\times64$ meshes. These values are historical results (original solver unavailable, not independently reproduced) and cannot be combined with the reconstructed results in a single convergence sequence.
-
-Figure~\ref{fig:caseC_dispersion} shows the historical Bands~3--4 dispersion plot (original solver, provenance not independently verified). The reconstructed $4\times4$ result gives a sampled Bands~3--4 spectral separation of $801.32$ rad/s. The gap width versus inclusion radius is not mesh-converged in either dataset.
+An earlier numerical dataset gives separations of $2.5732$, $2.2504$, $2.0722$, $1.9736$ and $1.9179$ on meshes from $4\times4$ to $64\times64$. The original implementation is unavailable, so these estimates cannot be independently reproduced or combined with the present convergence sequence. Figure~\ref{fig:caseC_dispersion} and Appendix~\ref{app:caseC_resolution} retain these results for comparison only.
 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig07_caseC_dispersion.pdf}
-\caption{Case-C dispersion on the $4\times4$ mesh (historical data, original solver unavailable, not independently reproduced). (a) Bands~3--4 separation at $r_0/L=0.30$ (historical label: "Complete Gap"). (b) Historical separation width versus inclusion radius (historical label: "Band Gap Tuning"). Original solver unavailable; reported complete-zone gap has not been independently reproduced. Values are historical sampled separations, not converged physical gaps.}
+\caption{Earlier Case-C numerical results on a $4\times4$ mesh. (a) Bands~3--4 at $r_0/L=0.30$. (b) Estimated spectral separation versus inclusion radius. The original gap labels do not establish a converged complete band gap.}
 \label{fig:caseC_dispersion}
 \end{figure*}
 
-The reconstructed separation narrows with mesh refinement but remains positive at every mesh; no converged width is claimed. The historical sequence uses different input data and cannot be directly compared with the reconstructed sequence mesh-by-mesh. Appendix~\ref{app:caseC_resolution} reports the mesh and Brillouin-zone sampling details.
 
-\subsubsection{Effect of inclusion-phase anisotropy on band edges}
-To illustrate why FEM is needed beyond the exact homogeneous analytical solution, a limited comparison was performed on the epoxy--YBCO Case C geometry. The epoxy matrix remains isotropic; anisotropy is applied only to the YBCO inclusion phase at aspect ratio AR=5, with orientations $\theta=0^\circ$ and $\theta=45^\circ$. The comparison is at the X point only, using the verified mass-orthonormalised sparse solver (N=16). Gamma-point results are excluded because the mass-orthogonality errors there (0.151 and 0.614) exceed acceptable thresholds.
+\subsubsection{Effect of inclusion-phase anisotropy at the X point}
+The effect of inclusion anisotropy is examined for the epoxy--YBCO cell. The epoxy matrix remains isotropic; anisotropy is applied only to the YBCO inclusion phase at aspect ratio AR=5, with orientations $\theta=0^\circ$ and $\theta=45^\circ$. The comparison is at the X point only, using the mass-orthonormalised sparse eigensolver (N=16). Gamma-point results are excluded because the mass-orthogonality errors there (0.151 and 0.614) indicate inadequate modal orthogonality.
 
 The sampled Bands~3--4 separation at X is:
 \begin{equation}
@@ -98,7 +93,7 @@ The sampled Bands~3--4 separation at X is:
 Case C frequency normalization: $\bar\omega_C = \omega L/(\pi c_{T,m})$ where $c_{T,m} = 1138.4\,\mathrm{m/s}$ is the epoxy matrix transverse wave speed and $L=1.0\,\mathrm{m}$ is the cell period. Relative to the isotropic reference, the local Bands~3--4 separation at the $X$ point increases by approximately $7.08\%$ for $\theta=0^\circ$ and $1.15\%$ for $\theta=45^\circ$. These values represent local spectral separations rather than complete band-gap widths. The inclusion-phase anisotropy shifts both band edges, but the effect is modest at this moderate aspect ratio.
 
 \subsubsection{Representative displacement mode shapes at the X point}
-Representative displacement mode shapes for Case C Bands 3 and 4 at the X point were computed using the verified mass-orthonormalised sparse solver (N=16). The displacement field is reconstructed from the BFS shape functions using all nodal degrees of freedom\textemdash displacement, first-derivative and mixed-derivative DOFs\textemdash through bicubic BFS interpolation. Derivative DOFs contribute through their associated physically scaled BFS shape functions, not through derivatives of the shape functions. For the computed eight-mode set, the maximum $Z^{\mathrm H}MZ$ deviation is $9.96\times10^{-11}$ and the maximum relative residual is $6.34\times10^{-11}$. Figure~\ref{fig:caseC_modes} shows the normalised displacement magnitude with quiver overlay. These are local X-point mode shapes, not proven global band-edge modes.
+Representative displacement mode shapes for Case C Bands 3 and 4 at the X point were computed using the mass-orthonormalised sparse eigensolver (N=16). The displacement field is reconstructed from the BFS shape functions using all nodal degrees of freedom\textemdash displacement, first-derivative and mixed-derivative DOFs\textemdash through bicubic BFS interpolation. Derivative DOFs contribute through their associated physically scaled BFS shape functions, not through derivatives of the shape functions. For the computed eight-mode set, the maximum $Z^{\mathrm H}MZ$ deviation is $9.96\times10^{-11}$ and the maximum relative residual is $6.34\times10^{-11}$. Figure~\ref{fig:caseC_modes} shows the normalised displacement magnitude with quiver overlay. These are local X-point mode shapes, not proven global band-edge modes.
 
 \begin{figure*}[htbp]
 \centering
