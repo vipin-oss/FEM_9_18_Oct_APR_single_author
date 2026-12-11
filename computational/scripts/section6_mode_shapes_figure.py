@@ -278,103 +278,64 @@ def test_interpolation_reproduction(N_test=4, n_eval_test=8):
     Manufactured-field tests for the BFS interpolation.
 
     Verifies exact reproduction of:
-      1. Constant displacement field
-      2. Linear displacement field
-      3. Bicubic polynomial displacement field
+      1. Constant displacement field (all DOFs zero except u1, u2)
+      2. Linear displacement field (all first derivatives, mixed derivatives zero)
+      3. Bicubic polynomial displacement field (all DOFs including mixed derivatives)
 
     Also checks exact nodal recovery and C0 continuity across element
-    boundaries.
+    boundaries. Uses globally monotonic coordinates with no duplicate
+    element-boundary coordinates.
     """
     h = L / N_test
     ax = ay = h / 2.0
 
     print("\n=== BFS Interpolation Reproduction Tests ===")
 
-    # Build a mock modes_full array for a single mode at Gamma (k=0)
-    # We construct nodal DOFs from manufactured fields and verify the
-    # interpolation recovers them exactly.
     ndof = 8 * (N_test + 1) ** 2
-    modes_mock = np.zeros((ndof, 1), dtype=complex)
+    all_passed = True
 
-    # Manufactured field 1: constant u1 = 2.0, u2 = -1.0
-    # Manufactured field 2: linear u1 = x + y, u2 = x - y
-    # Manufactured field 3: bicubic u1 = x^2*y, u2 = x*y^2
+    for field_id, field_name in [(0, "constant"), (1, "linear"), (2, "bicubic")]:
+        modes_mock = np.zeros((ndof, 1), dtype=complex)
 
-    for field_id in range(3):
         for ei in range(N_test):
             for ej in range(N_test):
-                x0 = ei * h
-                y0 = ej * h
-                x_c = x0 + h / 2.0
-                y_c = y0 + h / 2.0
-
                 nodes = [(ei, ej), (ei + 1, ej), (ei + 1, ej + 1), (ei, ej + 1)]
                 elem_dofs = np.zeros((4, 8), dtype=complex)
 
                 for v, (gi, gj) in enumerate(nodes):
                     x_node = gi * h
                     y_node = gj * h
+
                     if field_id == 0:
                         # Constant: u1=2, u2=-1, all derivatives zero
-                        elem_dofs[v, 0] = 2.0      # u1
-                        elem_dofs[v, 4] = -1.0     # u2
+                        elem_dofs[v, 0] = 2.0       # u1
+                        elem_dofs[v, 1] = 0.0       # du1/dx
+                        elem_dofs[v, 2] = 0.0       # du1/dy
+                        elem_dofs[v, 3] = 0.0       # d2u1/dxdy
+                        elem_dofs[v, 4] = -1.0      # u2
+                        elem_dofs[v, 5] = 0.0       # du2/dx
+                        elem_dofs[v, 6] = 0.0       # du2/dy
+                        elem_dofs[v, 7] = 0.0       # d2u2/dxdy
                     elif field_id == 1:
                         # Linear: u1 = x + y, u2 = x - y
                         elem_dofs[v, 0] = x_node + y_node   # u1
                         elem_dofs[v, 1] = 1.0               # du1/dx
                         elem_dofs[v, 2] = 1.0               # du1/dy
+                        elem_dofs[v, 3] = 0.0               # d2u1/dxdy
                         elem_dofs[v, 4] = x_node - y_node   # u2
                         elem_dofs[v, 5] = 1.0               # du2/dx
                         elem_dofs[v, 6] = -1.0              # du2/dy
+                        elem_dofs[v, 7] = 0.0               # d2u2/dxdy
                     elif field_id == 2:
                         # Bicubic: u1 = x^2*y, u2 = x*y^2
                         elem_dofs[v, 0] = x_node ** 2 * y_node      # u1
                         elem_dofs[v, 1] = 2 * x_node * y_node       # du1/dx
                         elem_dofs[v, 2] = x_node ** 2               # du1/dy
+                        elem_dofs[v, 3] = 2 * x_node                # d2u1/dxdy = d/dx(x^2) = 2x
                         elem_dofs[v, 4] = x_node * y_node ** 2      # u2
                         elem_dofs[v, 5] = y_node ** 2               # du2/dx
                         elem_dofs[v, 6] = 2 * x_node * y_node       # du2/dy
-
-                # Scatter into modes_mock
-                for v, (gi, gj) in enumerate(nodes):
-                    for cp in range(8):
-                        gdof = global_dof_number(gi, gj, N_test, cp)
-                        modes_mock[gdof, 0] = elem_dofs[v, cp]
-
-    # Now test by calling extract_displacement_bicubic on the mock modes
-    # We need to call it once per field. Let's restructure: test each field
-    # separately by building modes_mock fresh each time.
-
-    all_passed = True
-    for field_id, field_name in [(0, "constant"), (1, "linear"), (2, "bicubic")]:
-        modes_mock = np.zeros((ndof, 1), dtype=complex)
-        for ei in range(N_test):
-            for ej in range(N_test):
-                x0 = ei * h
-                y0 = ej * h
-                nodes = [(ei, ej), (ei + 1, ej), (ei + 1, ej + 1), (ei, ej + 1)]
-                elem_dofs = np.zeros((4, 8), dtype=complex)
-
-                for v, (gi, gj) in enumerate(nodes):
-                    x_node = gi * h
-                    y_node = gj * h
-                    if field_id == 0:
-                        elem_dofs[v, 0] = 2.0
-                        elem_dofs[v, 4] = -1.0
-                    elif field_id == 1:
-                        elem_dofs[v, 0] = x_node + y_node
-                        elem_dofs[v, 1] = 1.0
-                        elem_dofs[v, 2] = 1.0
-                        elem_dofs[v, 4] = x_node - y_node
-                        elem_dofs[v, 5] = 1.0
-                        elem_dofs[v, 6] = -1.0
-                    elif field_id == 2:
-                        elem_dofs[v, 0] = x_node ** 2 * y_node
-                        elem_dofs[v, 1] = 2 * x_node * y_node
-                        elem_dofs[v, 2] = x_node ** 2
-                        elem_dofs[v, 4] = x_node * y_node ** 2
-                        elem_dofs[v, 5] = y_node ** 2
-                        elem_dofs[v, 6] = 2 * x_node * y_node
+                        elem_dofs[v, 7] = 2 * y_node                # d2u2/dxdy = d/dx(2*x*y) = 2y
 
                 for v, (gi, gj) in enumerate(nodes):
                     for cp in range(8):
@@ -384,17 +345,18 @@ def test_interpolation_reproduction(N_test=4, n_eval_test=8):
         X, Y, U1, U2 = extract_displacement_bicubic(modes_mock, N_test, 0,
                                                      n_eval=n_eval_test)
 
-        # Check exact nodal recovery
-        n_total = n_eval_test * N_test
+        # Check exact nodal recovery at unique nodes only
+        # Node (ei, ej) at grid position: right/top boundaries map to last grid col/row
+        # This checks each unique node exactly once (no duplicate boundary coords)
         max_err = 0.0
-        for ei in range(N_test):
-            for ej in range(N_test):
+        n_grid = n_eval_test * N_test
+        for ei in range(N_test + 1):
+            for ej in range(N_test + 1):
                 x_node = ei * h
                 y_node = ej * h
-                # Find the grid point closest to this node
-                # Node (ei,ej) maps to grid position (ei*n_eval_test, ej*n_eval_test)
-                gi = ei * n_eval_test
-                gj = ej * n_eval_test
+                # Map node to grid: boundary nodes at x=L or y=L use last grid index
+                gi = min(ei * n_eval_test, n_grid - 1)
+                gj = min(ej * n_eval_test, n_grid - 1)
                 if field_id == 0:
                     expected_u1 = 2.0
                     expected_u2 = -1.0
@@ -408,19 +370,29 @@ def test_interpolation_reproduction(N_test=4, n_eval_test=8):
                           abs(U2[gi, gj] - expected_u2))
                 max_err = max(max_err, err)
 
-        # Check C0 continuity across element boundaries (interior nodes shared)
+        # Check C0 continuity across element boundaries
+        # Compare values at shared boundary nodes from adjacent elements.
+        # Use min() to clamp boundary indices to valid grid range.
         continuity_err = 0.0
+        n_grid = n_eval_test * N_test
+        # Vertical shared boundaries (x = ei*h, for ei = 1..N_test-1)
         for ei in range(1, N_test):
-            for ej in range(N_test):
-                # Node at x = ei*h, shared between element ei-1 and ei
-                x_node = ei * h
-                y_node = ej * h
+            for ej in range(N_test + 1):
+                gj = min(ej * n_eval_test, n_grid - 1)
                 gi_left = (ei - 1) * n_eval_test + n_eval_test - 1  # right edge of left element
                 gi_right = ei * n_eval_test                          # left edge of right element
-                gj = ej * n_eval_test
                 continuity_err = max(continuity_err,
                                      abs(U1[gi_left, gj] - U1[gi_right, gj]),
                                      abs(U2[gi_left, gj] - U2[gi_right, gj]))
+        # Horizontal shared boundaries (y = ej*h, for ej = 1..N_test-1)
+        for ej in range(1, N_test):
+            for ei in range(N_test + 1):
+                gi = min(ei * n_eval_test, n_grid - 1)
+                gj_left = (ej - 1) * n_eval_test + n_eval_test - 1  # top edge of bottom element
+                gj_right = ej * n_eval_test                          # bottom edge of top element
+                continuity_err = max(continuity_err,
+                                     abs(U1[gi, gj_left] - U1[gi, gj_right]),
+                                     abs(U2[gi, gj_left] - U2[gi, gj_right]))
 
         passed = max_err < 1e-12 and continuity_err < 1e-12
         status = "PASS" if passed else "FAIL"
@@ -481,31 +453,35 @@ def make_mode_shapes_figure():
         # Plot displacement magnitude as contour
         cf = ax.contourf(X, Y, mag_norm, levels=20, cmap='viridis')
         # Quiver: subsample for readability, normalize arrows consistently
-        step = 4
+        step = 13  # ~15x15 arrows per panel on 192x192 grid
         Uq = np.real(U1[::step, ::step])
         Vq = np.real(U2[::step, ::step])
         qmag = np.sqrt(Uq**2 + Vq**2)
         qmag[qmag == 0] = 1.0
         ax.quiver(X[::step, ::step], Y[::step, ::step],
                   Uq / qmag, Vq / qmag,
-                  scale=25, color='white', alpha=0.7, width=0.003)
+                  scale=25, color='white', alpha=0.8, width=0.004)
+        # Arrows use deterministic phase convention (largest component real+)
 
         # Draw circular inclusion boundary
         circ = Circle((0.5, 0.5), r0, fill=False, color='red',
                       linewidth=1.5, linestyle='--')
         ax.add_patch(circ)
 
-        ax.set_xlabel('$x/L$', fontsize=9)
-        ax.set_ylabel('$y/L$', fontsize=9)
+        ax.set_xlabel('$x/L$', fontsize=11)
+        ax.set_ylabel('$y/L$', fontsize=11)
         ax.set_title(f'{band_label}: $\\bar{{\\omega}}_C$ = {res["omega_bar"][band_idx]:.4f}',
-                     fontsize=9)
+                     fontsize=11)
         ax.set_aspect('equal')
         ax.set_xlim(0, L)
         ax.set_ylim(0, L)
-        plt.colorbar(cf, ax=ax, label='$|\\mathbf{u}|/\\max|\\mathbf{u}|$',
-                     fraction=0.046, pad=0.04)
+        ax.tick_params(labelsize=10)
+        cbar = plt.colorbar(cf, ax=ax, fraction=0.046, pad=0.04)
+        cbar.set_label('$|\\mathbf{u}|/\\max|\\mathbf{u}|$', fontsize=10)
+        cbar.ax.tick_params(labelsize=10)
 
-    fig.suptitle(f'Case C displacement mode shapes at the X point (N={N}, mass-orthonormalised)',
+    fig.suptitle(f'Case C displacement mode shapes at the X point (N={N}, mass-orthonormalised)\n'
+                 f'Arrows use deterministic phase convention: largest component real and positive',
                  fontsize=10)
     plt.tight_layout()
 

@@ -13,7 +13,7 @@ The direction changes are due to the projection of the rotated length tensor ont
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig06_caseH_dispersion.pdf}
-\caption{Case-H Bloch bands along $\Gamma$--$X$--$M$--$\Gamma$. (a) Isotropic reference ($\mathrm{AR}=1$) and aligned anisotropy ($\mathrm{AR}=10$, $\theta=0^\circ$). (b) Isotropic reference and diagonal anisotropy ($\mathrm{AR}=10$, $\theta=45^\circ$), which shows a narrow $\Gamma$--$X$ reduced-zone spectral separation at 41-point sampling but no complete gap; the separation is sampling-dependent, not a converged physical gap.}
+\caption{Case-H Bloch bands along $\Gamma$--$X$--$M$--$\Gamma$. (a) Isotropic reference ($\mathrm{AR}=1$). (b) Aligned anisotropy ($\mathrm{AR}=10$, $\theta=0^\circ$). Both panels show frequency-ordered bands from the exact folded spectrum; band identities exchange at crossings.}
 \label{fig:caseH_dispersion}
 \end{figure*}
 
@@ -23,7 +23,7 @@ At $\mathrm{AR}=5$, rotating the tensor from $0^\circ$ to $90^\circ$ lowers the 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig08_theta_sweep.pdf}
-\caption{Orientation dependence of the fundamental transverse and longitudinal physical modes at (a) $X$ and (b) $M$ for $\mathrm{AR}=5$ (analytical formula, not frequency-ordered bands). The $M$-point response is symmetric about $\theta=45^\circ$.}
+\caption{Orientation dependence of the fundamental transverse and longitudinal physical modes at (a) $X$ and (b) $M$ for $\mathrm{AR}=5$ (analytical formula, not frequency-ordered bands). The plotted branch separation is a 41-point sampled spectral separation, not a converged physical design regime. The $M$-point response is symmetric about $\theta=45^\circ$.}
 \label{fig:theta_sweep}
 \end{figure*}
 
@@ -32,7 +32,7 @@ At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} change
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig09_ar_sweep.pdf}
-\caption{Case-H branch frequencies at $X$ and $M$ as the aspect ratio varies from $1$ to $10$ at fixed $\theta=45^\circ$, using area-preserving length scaling.}
+\caption{Case-H branch frequencies at $X$ and $M$ as the aspect ratio varies from $1$ to $10$ at fixed $\theta=45^\circ$, using area-preserving length scaling. The plotted branch separation is a 41-point sampled spectral separation, not a converged physical design regime.}
 \label{fig:ar_sweep}
 \end{figure*}
 
@@ -98,12 +98,12 @@ The sampled Bands~3--4 separation at X is:
 Case C frequency normalization: $\bar\omega_C = \omega L/(\pi c_{T,m})$ where $c_{T,m} = 1138.4\,\mathrm{m/s}$ is the epoxy matrix transverse wave speed and $L=1.0\,\mathrm{m}$ is the cell period. Relative to the isotropic reference, the local Bands~3--4 separation at the $X$ point increases by approximately $7.08\%$ for $\theta=0^\circ$ and $1.15\%$ for $\theta=45^\circ$. These values represent local spectral separations rather than complete band-gap widths. The inclusion-phase anisotropy shifts both band edges, but the effect is modest at this moderate aspect ratio.
 
 \subsubsection{Representative displacement mode shapes at the X point}
-Representative displacement mode shapes for Case C Bands 3 and 4 at the X point were computed using the verified mass-orthonormalised sparse solver (N=16). The displacement field is reconstructed from the BFS shape functions using all nodal degrees of freedom\textemdash displacement, first-derivative and mixed-derivative DOFs\textemdash through bicubic BFS interpolation. Derivative DOFs contribute through their associated physically scaled BFS shape functions, not through derivatives of the shape functions. For the computed eight-mode set, the maximum $Z^{\mathrm H}MZ$ deviation is $7.00\times10^{-11}$ and the maximum relative residual is $4.87\times10^{-09}$. Figure~\ref{fig:caseC_modes} shows the normalised displacement magnitude with quiver overlay. These are local X-point mode shapes, not proven global band-edge modes.
+Representative displacement mode shapes for Case C Bands 3 and 4 at the X point were computed using the verified mass-orthonormalised sparse solver (N=16). The displacement field is reconstructed from the BFS shape functions using all nodal degrees of freedom\textemdash displacement, first-derivative and mixed-derivative DOFs\textemdash through bicubic BFS interpolation. Derivative DOFs contribute through their associated physically scaled BFS shape functions, not through derivatives of the shape functions. For the computed eight-mode set, the maximum $Z^{\mathrm H}MZ$ deviation is $9.96\times10^{-11}$ and the maximum relative residual is $6.34\times10^{-11}$. Figure~\ref{fig:caseC_modes} shows the normalised displacement magnitude with quiver overlay. These are local X-point mode shapes, not proven global band-edge modes.
 
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig15_caseC_mode_shapes.pdf}
-\caption{Case C displacement mode shapes at the X point (N=16, mass-orthonormalised). (a) Band 3: $\bar{\omega}_C = 1.2253$. (b) Band 4: $\bar{\omega}_C = 1.4430$. Displacement magnitude normalised by its maximum; quiver shows in-plane direction. These are local mode shapes, not proven global band-edge modes.}
+\caption{Case C displacement mode shapes at the X point (N=16, mass-orthonormalised). (a) Band 3: $\bar{\omega}_C = 1.2253$. (b) Band 4: $\bar{\omega}_C = 1.4430$. Displacement magnitude normalised by its maximum; quiver shows in-plane direction using deterministic phase convention (largest component real and positive); quiver density reduced to ~15x15 arrows per panel. These are local mode shapes, not proven global band-edge modes.}
 \label{fig:caseC_modes}
 \end{figure*}
 
@@ -114,7 +114,7 @@ On the constant-wavenumber ring $\bar{k}=|\mathbf{k}|L/\pi=0.5$ anisotropy cause
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig12_ifc_wave_steering.pdf}
-\caption{Acoustic-branch group-velocity steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$ at $\theta=45^\circ$. (a) Angular deviation for $\mathrm{AR}=1,5,10$: continuous maxima $0^\circ$, $1.4162^\circ$, $2.7940^\circ$; $5^\circ$-sampled maxima $0^\circ$, $1.4146^\circ$, $2.7846^\circ$. (b) Directional variation of group-velocity magnitude.}
+\caption{Acoustic-branch group-velocity steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$ at $\theta=45^\circ$. (a) Absolute angular deviation for $\mathrm{AR}=1,5,10$: continuous maxima $0^\circ$, $1.4162^\circ$, $2.7940^\circ$; $5^\circ$-sampled maxima $0^\circ$, $1.4146^\circ$, $2.7846^\circ$. (b) Directional variation of group-velocity magnitude. Steering angles are nonnegative; ordinate shows absolute steering deviation.}
 \label{fig:ifc_wave_steering}
 \end{figure*}
 

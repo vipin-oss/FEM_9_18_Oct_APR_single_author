@@ -182,7 +182,7 @@ def make_fig8():
     ax.plot(thetas, wL_X, 'r-', linewidth=2, label='Longitudinal (fundamental)')
     ax.set_xlabel(r'$\theta$ (deg)', fontsize=10)
     ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
-    ax.set_title(r'AR=5, X point ($\bar{k}=0.5$)', fontsize=10)
+    ax.set_title(r'AR=5, X point ($\bar{k}=1$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
     # Mark endpoint values
@@ -199,7 +199,7 @@ def make_fig8():
     ax.plot(thetas, wL_M, 'r-', linewidth=2, label='Longitudinal (fundamental)')
     ax.set_xlabel(r'$\theta$ (deg)', fontsize=10)
     ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
-    ax.set_title(r'AR=5, M point ($\bar{k}=\sqrt{2}/2$)', fontsize=10)
+    ax.set_title(r'AR=5, M point ($\bar{k}=\sqrt{2}$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
 
@@ -236,7 +236,7 @@ def make_fig9():
     ax.plot(ARs, wL_X, 'r-', linewidth=2, label='Longitudinal')
     ax.set_xlabel('Aspect ratio AR', fontsize=10)
     ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
-    ax.set_title(r'theta=45°, X point ($\bar{k}=0.5$)', fontsize=10)
+    ax.set_title(r'theta=45°, X point ($\bar{k}=1$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
 
@@ -246,7 +246,7 @@ def make_fig9():
     ax.plot(ARs, wL_M, 'r-', linewidth=2, label='Longitudinal')
     ax.set_xlabel('Aspect ratio AR', fontsize=10)
     ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
-    ax.set_title(r'theta=45°, M point ($\bar{k}=\sqrt{2}/2$)', fontsize=10)
+    ax.set_title(r'theta=45°, M point ($\bar{k}=\sqrt{2}$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
 
