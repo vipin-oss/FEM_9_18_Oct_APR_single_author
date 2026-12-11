@@ -1,0 +1,64 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{url}
+\begin{document}
+\section*{Stage 2 key results --- exact figures carried into the stage records}
+
+\subsection*{Section 2 revision (targeted corrections C1--C7)}
+
+\texttt{sections/sec02\_continuum.tex}: 635 $\rightarrow$ ~1,550 prose words; 139 $\rightarrow$ ~300 lines; 3 new citation keys (\texttt{mindlineshel1968}, \texttt{GuptaKumawatYadavMaruyamaAlmohsen2027}, \texttt{RezkKumawatLotfyYadavGupta2027}).
+
+No label renamed; no cross-reference outside Section 2 affected.
+
+New subsection 2.4 "Homogeneous plane-wave dispersion and energy-flow direction" added with exact analytical dispersion relation, limits, cancellation, phase-velocity monotonicity, and group-velocity/steering derivation.
+
+C1: Sign error in eq:elastic\_boundary\_work corrected (negative sign before bulk integral; "two integrations by parts" wording). Independent regression test added.
+
+C2: Branch index b $\rightarrow$ $\alpha\in\{T,L\}$ in $\omega_\alpha$, $c_\alpha$, $v_{\alpha,\infty}$. Mathematical content unchanged.
+
+C3: $\rho>0$ and $\ell_{\mathrm{i}}\ge0$ explicitly stated. "Four useful physical limits" $\rightarrow$ "five limiting cases and symmetry relation".
+
+C4: 1/10 as adopted constitutive normalisation; Gupta/Rezk as background only; $l_i^2/5$ and 1/10 distinct; $\mathbf{L}_0$ = in-plane principal tensor, $\mathbf{L}(\theta)$ = rotated representation.
+
+C5: Added $v_p = c_\alpha\sqrt{(1+ak^2)/(1+bk^2)}$ and $dv_p/dk$ formula; monotonicity conditions for $k>0$.
+
+C6: Steering/energy-flow wording clarified; FEM discretisation attribution removed; "not to a different constitutive law" removed; energy-velocity equivalence stated.
+
+C7: Redundant phrase removed; no general rewrite.
+
+\subsection*{Scripts S01--S03 (Section 2 verification)}
+
+S01 (3.887 s): $\mathbf{L} = \mathbf{R}^T\mathbf{L}_0\mathbf{R}$ with $L_{11} = l_1^2c^2 + l_2^2s^2$, $L_{22} = l_1^2s^2 + l_2^2c^2$, $L_{12} = (l_2^2 - l_1^2)cs$; $\det L = l_{\mathrm{iso}}^4$; $\mathrm{tr} L = l_{\mathrm{iso}}^2(\mathrm{AR} + 1/\mathrm{AR})$; $l_{\mathrm{eff}}^2 = l_1^2\cos^2(\phi+\theta) + l_2^2\sin^2(\phi+\theta)$.
+
+S02 (32 checks): plane-strain $C$ eigenvalues $\{2(\lambda+\mu), 2\mu, \mu\}$; sharp plane-strain positivity $\mu>0$, $\lambda+\mu>0$; $W_g = (1/20)L_{kl}C_{ijmn}\eta_{ijl}\eta_{mnk}$; $\tau = (1/10)L_{kl}\sigma_{ij,l}$.
+
+S03 (20 checks, ~18 s): $R_i = n_jn_k\tau_{ijk}$, $M_{il} = \tau_{ijk}n_kP_{jl}$, corner forces $e_i = \ll M_{il}t_l \gg$, weak form Eq. \texttt{eq:weak\_form}, interface conditions $[[p_{\mathrm{dyn}}]] = [[R]] = 0$ with $[[\tilde{u}]] = [[\partial \tilde{u}/\partial n]] = 0$.
+
+\subsection*{Scripts S04--S06 (dispersion / micro-inertia / folded spectrum)}
+
+S04 (44 checks): exact $\bar{\omega}_{\mathrm{T}} = 1.164855389328913$ (16$\times$16 FEM error 4.64e-11). X-point (AR 5, $\bar{k} = 1$): T 2.91081 / 2.67057, L 5.04168 / 4.62556 at $\theta = 0^\circ/90^\circ$.
+
+S05 (24 checks): $\ell_{\mathrm{i}} = 0 \rightarrow v_p \propto k$; $v_p(200\pi) = 0.3163179$.
+
+S06 (24 checks, ~8 s): homogeneous cell --- five lowest eigenvalues match sorted plane-wave $\omega(k + G_n)$ to 5.80e-7 (N=64).
+
+\subsection*{Figure 8 (S07, rc=0, 10 checks, 3 findings)}
+
+Data reproduced by the Section 2 relation; max deviations 3.7e-6 (blue), 3.8e-5 (red), 7.8e-6 (green), 6.3e-6 (magenta); tolerance 1e-4.
+
+\begin{enumerate}
+\item $\theta = 0^\circ$ markers of both M-point series lie under panel (b)'s legend box.
+\item Panel (a) red series is branch 3 at X, not $L(X)$. Legend label "L(X)" inconsistent with plotted data.
+\item sec06 l. 21 quotes T(X) 2.915 $\rightarrow$ 2.672 and L(X) 5.050 $\rightarrow$ 4.628 vs exact 2.9108 $\rightarrow$ 2.6706 and 5.0417 $\rightarrow$ 4.6256.
+\end{enumerate}
+
+\subsection*{Downstream items found by S07/S08 (recorded, not patched in Stage 2)}
+
+See \texttt{S02\_Downstream\_Items.md}.
+
+\end{document}

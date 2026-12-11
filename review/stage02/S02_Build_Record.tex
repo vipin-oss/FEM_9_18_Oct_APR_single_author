@@ -1,0 +1,57 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{url}
+\begin{document}
+\section*{Stage 2 build record}
+
+\subsection*{Ten PDFs produced}
+
+\begin{tabular}{lp{0.6\textwidth}}
+\# & PDF \& Source \\
+\hline
+1 & \texttt{Manuscript\_OLD\_Stage2.pdf} --- Full manuscript at approved Stage 1 commit \texttt{ba08d1e} \\
+2 & \texttt{Manuscript\_NEW\_Stage2.pdf} --- Full manuscript, ONLY \texttt{sections/sec02\_continuum.tex} changed (working tree at \texttt{94a8a76}) \\
+3 & \texttt{Section2\_OLD.pdf} --- Standalone Section 2 from \texttt{ba08d1e} \\
+4 & \texttt{Section2\_NEW.pdf} --- Standalone Section 2 from working tree at \texttt{94a8a76} (C1--C7 corrections applied) \\
+5 & \texttt{Section2\_COMPARE.pdf} --- Old vs new Section 2 side-by-side comparison \\
+6 & \texttt{S02\_Section2\_Revision.pdf} --- \texttt{review/stage02/S02\_Section2\_Revision.md} \\
+7 & \texttt{S02\_Dependency\_Map.pdf} --- \texttt{review/stage02/S02\_Dependency\_Map.md} \\
+8 & \texttt{S02\_Key\_Results.pdf} --- \texttt{review/stage02/S02\_Key\_Results.md} \\
+9 & \texttt{S02\_Downstream\_Items.pdf} --- \texttt{review/stage02/S02\_Downstream\_Items.md} \\
+10 & \texttt{S02\_Build\_Record.pdf} --- \texttt{review/stage02/S02\_Build\_Record.md} \\
+\end{tabular}
+
+\subsection*{Build steps}
+
+\begin{enumerate}
+\item \texttt{compile()} helper: \texttt{pdflatex -interaction=nonstopmode}, then \texttt{bibtex} if \texttt{\textbackslash bibdata} is present in the aux, then two more \texttt{pdflatex} passes; all passes run unconditionally; judged by log content only.
+\item Manuscripts: copy \texttt{sections/}, \texttt{figures/}, \texttt{tables/}, \texttt{references\_IJES.bib}, \texttt{02\_Blinded\_Manuscript\_IJES.tex} into scratch trees under \texttt{review/stage02/build/} and compile.
+\item Section 2 standalone: extract \texttt{sections/sec02\_continuum.tex} from OLD (git archive at \texttt{ba08d1e}) and NEW (working tree); wrap in standalone preamble with \texttt{bm}, \texttt{graphicx}, \texttt{enumitem}, manuscript macros, bibliography support, and \texttt{\textbackslash label\{app:asymptotics\}} dummy; compile.
+\item Comparison: diff-based side-by-side of OLD and NEW Section 2 source.
+\item Records: compiled from pre-written \texttt{.tex} files.
+\item Verification: every PDF must compile with rc=0, zero \texttt{exclamation-bang errors} errors, zero undefined citations, zero undefined references.
+\end{enumerate}
+
+\subsection*{Status}
+
+Overall PASS. All ten PDFs compile with zero LaTeX errors, zero undefined citations and zero undefined references, built with TinyTeX at fixed \texttt{SOURCE\_DATE\_EPOCH=1796749520}.
+
+\textbf{Section 2 standalone builds:}
+\begin{itemize}
+\item \texttt{Section2\_OLD.pdf}: 3 pages, rc=0, 0 errors, 0 undefined citations, 0 undefined references
+\item \texttt{Section2\_NEW.pdf}: 7 pages, rc=0, 0 errors, 0 undefined citations, 0 undefined references
+\item \texttt{Section2\_COMPARE.pdf}: 9 pages, rc=0, 0 errors, 0 undefined citations, 0 undefined references
+\end{itemize}
+
+\textbf{Manuscript builds:}
+\begin{itemize}
+\item \texttt{Manuscript\_OLD\_Stage2.pdf}: 34 pages, rc=0
+\item \texttt{Manuscript\_NEW\_Stage2.pdf}: 37 pages, rc=0
+\end{itemize}
+
+\end{document}

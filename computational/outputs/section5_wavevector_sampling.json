@@ -1,0 +1,268 @@
+{
+  "case": "H",
+  "parameters": {
+    "L": 1.0,
+    "lambda": 1.0,
+    "mu": 1.0,
+    "rho": 1.0,
+    "l_iso": 0.2,
+    "ell_i": 0.2,
+    "cT": 1.0,
+    "cL": 1.7320508075688772
+  },
+  "method": "Delta_GX = min_GX(omega_3) - max_GX(omega_2)",
+  "sampling_densities": [
+    40,
+    80,
+    160,
+    320,
+    5120
+  ],
+  "stage3_summary": {
+    "total_configs": 42,
+    "gap_types": {
+      "touching": 41,
+      "negative_overlap": 1
+    },
+    "n_touching": 41,
+    "n_overlap": 1,
+    "nmax_converged_values": [
+      "nmax=2",
+      "nmax=4",
+      "nmax=6",
+      "nmax=8"
+    ],
+    "cutoff_certified_count": 42,
+    "note": "41 touching, 1 negative overlap (AR=10, theta=0). Not all 42 configs have zero continuous directional gap."
+  },
+  "results": [
+    {
+      "config_name": "Isotropic (AR=1, th=0)",
+      "AR": 1.0,
+      "theta": 0.0,
+      "sampling_results": {
+        "N=40": {
+          "delta_GX_GammaX": 0.0405674839218757,
+          "delta_GX_fullpath": -0.32349705791508443,
+          "max_omega_2_GammaX": 3.30808773583287,
+          "min_omega_3_GammaX": 3.348655219754746,
+          "n_points": 41
+        },
+        "N=80": {
+          "delta_GX_GammaX": 0.020198149297143697,
+          "delta_GX_fullpath": -0.32349705791508443,
+          "max_omega_2_GammaX": 3.328457070457602,
+          "min_omega_3_GammaX": 3.348655219754746,
+          "n_points": 81
+        },
+        "N=160": {
+          "delta_GX_GammaX": 0.00934448048718517,
+          "delta_GX_fullpath": -0.3335748584549383,
+          "max_omega_2_GammaX": 3.329232938727707,
+          "min_omega_3_GammaX": 3.338577419214892,
+          "n_points": 161
+        },
+        "N=320": {
+          "delta_GX_GammaX": 0.005054840341367495,
+          "delta_GX_fullpath": -0.33623299681187246,
+          "max_omega_2_GammaX": 3.3335225788735245,
+          "min_omega_3_GammaX": 3.338577419214892,
+          "n_points": 321
+        },
+        "N=5120": {
+          "delta_GX_GammaX": 8.591699182813883e-05,
+          "delta_GX_fullpath": -0.33950610129845593,
+          "max_omega_2_GammaX": 3.336051330614902,
+          "min_omega_3_GammaX": 3.33613724760673,
+          "n_points": 5121
+        }
+      },
+      "stage3": {
+        "Delta_GX_continuous": 3.876046150708e-10,
+        "gap_type": "touching",
+        "nmax_converged": "nmax=2",
+        "cutoff_certified": true,
+        "band4_upper_bound": 4.697477759223,
+        "cutoff_margin": 2.018474776705
+      },
+      "cutoff_certificate": {
+        "nmax": 8,
+        "certified": true,
+        "band4_upper": 5.724854497910764,
+        "omitted_lower": 17.536706431910204,
+        "margin": 11.81185193399944
+      }
+    },
+    {
+      "config_name": "AR=5, th=0",
+      "AR": 5.0,
+      "theta": 0.0,
+      "sampling_results": {
+        "N=40": {
+          "delta_GX_GammaX": 0.0013211794833170032,
+          "delta_GX_fullpath": -0.01112508574568638,
+          "max_omega_2_GammaX": 3.6513694249655866,
+          "min_omega_3_GammaX": 3.6526906044489036,
+          "n_points": 41
+        },
+        "N=80": {
+          "delta_GX_GammaX": 0.0013211794833170032,
+          "delta_GX_fullpath": -0.01112508574568638,
+          "max_omega_2_GammaX": 3.6513694249655866,
+          "min_omega_3_GammaX": 3.6526906044489036,
+          "n_points": 81
+        },
+        "N=160": {
+          "delta_GX_GammaX": 0.0013211794833170032,
+          "delta_GX_fullpath": -0.01112508574568638,
+          "max_omega_2_GammaX": 3.6513694249655866,
+          "min_omega_3_GammaX": 3.6526906044489036,
+          "n_points": 161
+        },
+        "N=320": {
+          "delta_GX_GammaX": 0.0013211794833170032,
+          "delta_GX_fullpath": -0.01248296805734217,
+          "max_omega_2_GammaX": 3.6513694249655866,
+          "min_omega_3_GammaX": 3.6526906044489036,
+          "n_points": 321
+        },
+        "N=5120": {
+          "delta_GX_GammaX": 8.875778740469187e-05,
+          "delta_GX_fullpath": -0.01417992348698105,
+          "max_omega_2_GammaX": 3.652224152865471,
+          "min_omega_3_GammaX": 3.6523129106528756,
+          "n_points": 5121
+        }
+      },
+      "stage3": {
+        "Delta_GX_continuous": 8.564753350981e-10,
+        "gap_type": "touching",
+        "nmax_converged": "nmax=4",
+        "cutoff_certified": true,
+        "band4_upper_bound": 5.233796503776,
+        "cutoff_margin": 1.070632792757
+      },
+      "cutoff_certificate": {
+        "nmax": 8,
+        "certified": true,
+        "band4_upper": 7.117058046777801,
+        "omitted_lower": 9.018505498032292,
+        "margin": 1.9014474512544908
+      }
+    },
+    {
+      "config_name": "AR=5, th=30",
+      "AR": 5.0,
+      "theta": 30.0,
+      "sampling_results": {
+        "N=40": {
+          "delta_GX_GammaX": 0.054418004248593554,
+          "delta_GX_fullpath": -0.3741674832658357,
+          "max_omega_2_GammaX": 3.5413490061255595,
+          "min_omega_3_GammaX": 3.595767010374153,
+          "n_points": 41
+        },
+        "N=80": {
+          "delta_GX_GammaX": 0.01469097486651183,
+          "delta_GX_fullpath": -0.38550425928938736,
+          "max_omega_2_GammaX": 3.5539180386980833,
+          "min_omega_3_GammaX": 3.568609013564595,
+          "n_points": 81
+        },
+        "N=160": {
+          "delta_GX_GammaX": 0.013617158800119267,
+          "delta_GX_fullpath": -0.38550425928938736,
+          "max_omega_2_GammaX": 3.554991854764476,
+          "min_omega_3_GammaX": 3.568609013564595,
+          "n_points": 161
+        },
+        "N=320": {
+          "delta_GX_GammaX": 0.006789639296718608,
+          "delta_GX_fullpath": -0.3855199998680616,
+          "max_omega_2_GammaX": 3.5618036336892023,
+          "min_omega_3_GammaX": 3.568593272985921,
+          "n_points": 321
+        },
+        "N=5120": {
+          "delta_GX_GammaX": 7.802949137003523e-05,
+          "delta_GX_fullpath": -0.39108496447064045,
+          "max_omega_2_GammaX": 3.5639310011982865,
+          "min_omega_3_GammaX": 3.5640090306896566,
+          "n_points": 5121
+        }
+      },
+      "stage3": {
+        "Delta_GX_continuous": 5.219296106418e-10,
+        "gap_type": "touching",
+        "nmax_converged": "nmax=2",
+        "cutoff_certified": true,
+        "band4_upper_bound": 4.948942899266,
+        "cutoff_margin": 0.2645789742814
+      },
+      "cutoff_certificate": {
+        "nmax": 8,
+        "certified": true,
+        "band4_upper": 6.729706410796684,
+        "omitted_lower": 9.018505498032289,
+        "margin": 2.2887990872356045
+      }
+    },
+    {
+      "config_name": "AR=7, th=0 (sampling sensitivity)",
+      "AR": 7.0,
+      "theta": 0.0,
+      "sampling_results": {
+        "N=40": {
+          "delta_GX_GammaX": 0.0677321460697824,
+          "delta_GX_fullpath": -0.09817399203783994,
+          "max_omega_2_GammaX": 3.7633436514359238,
+          "min_omega_3_GammaX": 3.831075797505706,
+          "n_points": 41
+        },
+        "N=80": {
+          "delta_GX_GammaX": 0.01857490807841833,
+          "delta_GX_fullpath": -0.11348699223414682,
+          "max_omega_2_GammaX": 3.7786566516322306,
+          "min_omega_3_GammaX": 3.797231559710649,
+          "n_points": 81
+        },
+        "N=160": {
+          "delta_GX_GammaX": 0.016938449058494065,
+          "delta_GX_fullpath": -0.11512345125407109,
+          "max_omega_2_GammaX": 3.780293110652155,
+          "min_omega_3_GammaX": 3.797231559710649,
+          "n_points": 161
+        },
+        "N=320": {
+          "delta_GX_GammaX": 0.005734250139886932,
+          "delta_GX_fullpath": -0.12451923940046683,
+          "max_omega_2_GammaX": 3.788763705659983,
+          "min_omega_3_GammaX": 3.79449795579987,
+          "n_points": 321
+        },
+        "N=5120": {
+          "delta_GX_GammaX": 0.0003425848239282381,
+          "delta_GX_fullpath": -0.12652292562345746,
+          "max_omega_2_GammaX": 3.7905383408613926,
+          "min_omega_3_GammaX": 3.790880925685321,
+          "n_points": 5121
+        }
+      },
+      "stage3": {
+        "Delta_GX_continuous": 1.623434719988e-10,
+        "gap_type": "touching",
+        "nmax_converged": "nmax=4",
+        "cutoff_certified": true,
+        "band4_upper_bound": 5.676877887317,
+        "cutoff_margin": 0.2658602903317
+      },
+      "cutoff_certificate": {
+        "nmax": 8,
+        "certified": true,
+        "band4_upper": 7.719572096345912,
+        "omitted_lower": 8.073172277857692,
+        "margin": 0.35360018151177997
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+==============================================================================
+S06  Folded spectrum q = k + G and interface conditions
+==============================================================================
+  python 3.11.2, sympy 1.14.0, numpy 2.4.6
+
+1. Continuum folding (symbolic)
+  [PASS] U is L-periodic
+  [PASS] V(x) = exp(-iGx) U(x) is L-periodic: V(x + L) = V(x)
+  [PASS] exp(iqL) = exp(ikL) for q = k + G, G = 2 pi m/L
+  [PASS] u_k(x + L) = exp(ikL) u_k(x) and u_q(x + L) = exp(iqL) u_q(x) = exp(ikL) u_q(x) for q = k + G: the same Bloch condition
+  [PASS] the residual of Eq. (eq:strong_form) written with (q, V) equals the residual written with (k, U)
+  [PASS] the two representations are the same function: exp(iqx) V = exp(ikx) U for q = k + G
+
+2. Plane-wave folding in a homogeneous cell
+  [PASS] homogeneous cell, kbar = 0.3: the five lowest discrete eigenvalues equal the five lowest plane-wave frequencies omega(k + G_n), n = -4..4   max relative deviation 5.80e-07; discrete [0.927812 3.852641 4.520588 5.700737 6.167492]; plane-wave [0.927812 3.852641 4.520588 5.700736 6.167488]
+  [PASS] the deviation of the folded plane-wave spectrum decreases at fourth order under refinement   max rel. deviation 1.44e-04 (16), 9.23e-06 (32), 5.80e-07 (64)
+
+3. Discrete folding in the real-basis Bloch reduction
+  [PASS] kbar = 0.3: K(k + G) = K(k), M(k + G) = M(k) and identical spectra for G = 2 pi m/L, m = 1, 2, -3   max rel. matrix change 5.9e-16, 5.5e-16; max rel. spectrum change 6.3e-14
+  [PASS] kbar = 0.7: K(k + G) = K(k), M(k + G) = M(k) and identical spectra for G = 2 pi m/L, m = 1, 2, -3   max rel. matrix change 4.9e-16, 5.4e-16; max rel. spectrum change 1.2e-14
+  [PASS] kbar = 1.0: K(k + G) = K(k), M(k + G) = M(k) and identical spectra for G = 2 pi m/L, m = 1, 2, -3   max rel. matrix change 3.7e-16, 3.7e-16; max rel. spectrum change 7.0e-15
+  [PASS] the reduced matrices are Hermitian (Eq. eq:hermiticity)
+  [PASS] two-phase cell, kbar = 0.6: K(k + G) = K(k) and identical spectra
+
+4. Two-phase cell: global-matrix spectrum and finite-element convergence
+  [PASS] two-phase cell, kbar = 0.3: lowest band of the Hermite FEM converges to the global-matrix value 0.74132300   rel. errors 1.40e-03, 1.42e-04, 1.05e-05, 6.84e-07, 4.38e-08; order 3.97
+  [PASS] two-phase cell, kbar = 0.3: second band 4.84446548 reproduced on the 160-element mesh   rel. error 4.26e-08
+  [PASS] two-phase cell, kbar = 0.6: lowest band of the Hermite FEM converges to the global-matrix value 1.37467970   rel. errors 1.24e-03, 1.25e-04, 9.21e-06, 6.02e-07, 3.81e-08; order 3.98
+  [PASS] two-phase cell, kbar = 0.6: second band 4.60525633 reproduced on the 160-element mesh   rel. error 4.89e-08
+  [PASS] two-phase cell, kbar = 0.9: lowest band of the Hermite FEM converges to the global-matrix value 1.73892690   rel. errors 1.08e-03, 1.08e-04, 7.95e-06, 5.19e-07, 3.29e-08; order 3.98
+  [PASS] two-phase cell, kbar = 0.9: second band 4.41372956 reproduced on the 160-element mesh   rel. error 5.48e-08
+  [PASS] replacing [[R]] = 0 by continuity of u_xx changes the lowest band (so the double-traction condition is active)   broken 1.287711 vs correct 1.374680
+  [PASS] replacing [[p^dyn]] = 0 by continuity of the elastic traction changes the lowest band (so the micro-inertia part of the interface traction is active)   broken 1.365770 vs correct 1.374680
+
+5. Interface conditions on the discrete eigenfunction (kbar = 0.6)
+    N =  10: |[[R]]|/max|R| = 2.501e-01, |[[p^dyn]]|/max|E u'| = 6.350e-01, |F_left + F_right|/max|F| = 1.60e-14
+    N =  20: |[[R]]|/max|R| = 9.702e-02, |[[p^dyn]]|/max|E u'| = 4.364e-01, |F_left + F_right|/max|F| = 1.44e-12
+    N =  40: |[[R]]|/max|R| = 3.153e-02, |[[p^dyn]]|/max|E u'| = 2.626e-01, |F_left + F_right|/max|F| = 3.53e-12
+    N =  80: |[[R]]|/max|R| = 9.137e-03, |[[p^dyn]]|/max|E u'| = 1.452e-01, |F_left + F_right|/max|F| = 2.50e-11
+  [PASS] jump of the double traction [[R]] across the interface decreases with refinement (pointwise, O(h^2))   observed order 1.59
+  [PASS] jump of the dynamic traction [[p^dyn]] across the interface decreases with refinement (pointwise, O(h))   observed order 0.71
+  [PASS] weak interface equilibrium: the nodal forces of the two elements meeting at the interface cancel (discrete form of [[p^dyn]] = 0 and [[R]] = 0)   largest relative imbalance 2.50e-11
+
+==============================================================================
+S06 verdict: ALL CHECKS PASS
+==============================================================================

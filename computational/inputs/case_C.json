@@ -1,0 +1,37 @@
+{
+  "case": "C",
+  "description": "Epoxy-YBCO composite (Case C)",
+  "L": 1.0,
+  "matrix": {
+    "rho": 1142.0,
+    "mu": 1.48e9,
+    "lambda": 4.57e9,
+    "l_iso": 0.10,
+    "ell_i": 0.20,
+    "AR": 1.0,
+    "theta_deg": 0.0
+  },
+  "inclusion": {
+    "rho": 6333.0,
+    "mu": 37.0e9,
+    "lambda": 95.0e9,
+    "l_iso": 0.10,
+    "ell_i": 0.20,
+    "AR": 1.0,
+    "theta_deg": 0.0
+  },
+  "geometry": {
+    "r0_over_L": 0.30,
+    "inclusion_type": "circular",
+    "center": [0.5, 0.5]
+  },
+  "mesh": {
+    "nx": 4,
+    "ny": 4,
+    "zone_grid": [21, 21],
+    "integration": "subcell"
+  },
+  "frequency_scale": 3576.4,
+  "c_t_matrix": 1138.4,
+  "notes": "Two-phase composite with circular YBCO inclusion in epoxy matrix. Subcell integration required for cut elements."
+}

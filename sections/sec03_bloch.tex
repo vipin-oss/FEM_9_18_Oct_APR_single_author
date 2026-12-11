@@ -14,7 +14,7 @@ The corresponding reciprocal vectors satisfy $\bm{a}_i\cdot\bm{b}_j=2\pi\delta_{
 \bm{b}_2=\frac{2\pi}{L}\begin{bmatrix}0\\1\end{bmatrix}.
 \label{eq:reciprocal_vectors}
 \end{equation}
-The first Brillouin zone is $\mathcal{B}=[-\pi/L,\pi/L]^2$. For the isotropic square lattice, $C_{4v}$ symmetry permits the path $\Gamma(0,0)$--$X(\pi/L,0)$--$M(\pi/L,\pi/L)$--$\Gamma$. For the orientations considered, the symmetry reduces to $C_{2v}$ at $\theta=0^\circ$ and $90^\circ$ and to $C_2$ otherwise. Complete-gap measures use the full Brillouin zone. Figure~\ref{fig:lattice_ibz} shows the periodic square lattice and this high-symmetry $\Gamma$--$X$--$M$--$\Gamma$ contour.
+The first Brillouin zone is $\mathcal{B}=[-\pi/L,\pi/L]^2$. For the homogeneous square cell, the point-group symmetry depends on the length-tensor orientation: $C_{4v}$ for $\mathrm{AR}=1$, $C_{2v}$ with axial reflection symmetries for $\mathrm{AR}>1$ at $\theta=0^\circ$ and $90^\circ$, $C_{2v}$ with diagonal reflection symmetries for $\mathrm{AR}>1$ at $\theta=45^\circ$, and $C_2$ at generic orientations. Complete-gap measures use the full Brillouin zone. The $\Gamma$--$X$--$M$--$\Gamma$ path is a conventional comparison contour; even when $C_{4v}$ symmetry applies, sampling only this path does not establish full-zone extrema. Complete-gap extrema require scanning the full Brillouin zone.  Figure~\ref{fig:lattice_ibz} shows the periodic square lattice and this high-symmetry contour. Case~C symmetry is verified separately for the existing isotropic phase-tensor configuration: the circular inclusion with isotropic phase tensors preserves $C_{4v}$ symmetry of the cell geometry and does not inherit Case~H's orientation-dependent reduction. This statement applies to the specific Case~C parameters in Table~\ref{tab:case_params}; other inclusion shapes or anisotropic phase tensors would require separate verification.
 
 \begin{figure*}[htbp]
 \centering
@@ -23,20 +23,44 @@ The first Brillouin zone is $\mathcal{B}=[-\pi/L,\pi/L]^2$. For the isotropic sq
 \label{fig:lattice_ibz}
 \end{figure*}
 
-For a time-harmonic displacement $\bmu(\bmx,t)=\tilde{\bmu}(\bmx)e^{\iu(\bmk\cdot\bmx-\omega t)}$, Bloch periodicity gives
+The exact homogeneous folded spectrum (Section~\ref{sec:continuum}) provides the reference for homogeneous Case~H only. For heterogeneous Case~C, ordered bands are obtained from the corresponding Bloch eigenproblem, not from the homogeneous folded formula. For a reciprocal-lattice vector
+$\bm{G}_{mn}=(2\pi/L)(m,n)$ and $\bm{q}_{mn}=\bmk+\bm{G}_{mn}$, both branches $\alpha\in\{T,L\}$ give
+\begin{equation}
+\omega_{\alpha,mn}^2(\bmk)
+= c_\alpha^2\,|\bm{q}_{mn}|^2\,
+\frac{1+\bm{q}_{mn}^{\mathsf{T}}\mathbf{L}\bm{q}_{mn}/10}
+     {1+\ell_{\mathrm{i}}^2|\bm{q}_{mn}|^2}.
+\label{eq:folded_spectrum}
+\end{equation}
+Shifting $\bmk$ by any $\bm{G}_{mn}$ reindexes the reciprocal-lattice vectors and leaves the spectrum unchanged; the spectrum is also even in $\bmk$ for a real conservative system. Frequency-ordered bands are obtained by sorting all folded frequencies at each $\bmk$, retaining multiplicities. These ordered bands are distinct from individually tracked physical modes $(\alpha,m,n)$, which may cross.
+
+The dimensionless folded spectrum follows from $K=\bmk L/\pi$, $\bm{Q}_{mn}=\bmK+2(m,n)$, $\bar{\mathbf{L}}=\mathbf{L}/L^2$ and $\bar{\ell}_{\mathrm{i}}=\ell_{\mathrm{i}}/L$:
+\begin{equation}
+\bar{\omega}_{\alpha,mn}^2(\bmK)
+= (c_\alpha/c_{\mathrm{ref}})^2\,\pi^2\,\|\bm{Q}_{mn}\|^2\,
+\frac{1+\pi^2\,\bm{Q}_{mn}^{\mathsf{T}}\bar{\mathbf{L}}\bm{Q}_{mn}/10}
+     {1+\pi^2\,\bar{\ell}_{\mathrm{i}}^2\|\bm{Q}_{mn}\|^2}.
+\label{eq:folded_spectrum_dimless}
+\end{equation}
+The dimensionless group-velocity conversion is
+\begin{equation}
+\bmv_g/c_{\mathrm{ref}} = (1/\pi)\,\nabla_{\bmK}\bar{\omega}.
+\label{eq:group_velocity_dimless}
+\end{equation}
+
+For a time-harmonic displacement $\bmu(\bmx,t)=\tilde{\bmu}(\bmx)e^{\iu(\bmk\cdot\bmx-\omega t)}$ with periodic Bloch amplitude $\tilde{\bmu}(\bmx+\bm{a}_\alpha)=\tilde{\bmu}(\bmx)$, Bloch periodicity gives
 \begin{equation}
 \bmu(\bmx+\bm{a}_\alpha)=\bmu(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha},\qquad \alpha\in\{1,2\}.
 \label{eq:bloch_displacement}
 \end{equation}
-Because the approximation is $C^1$-conforming, differentiating the displacement relation gives:
+The combined corner translation by $\bm{a}_1+\bm{a}_2$ carries the phase $e^{\iu\bmk\cdot(\bm{a}_1+\bm{a}_2)}$. Differentiating the Bloch displacement relation gives the same phase multiplier for displacement and for first Cartesian derivatives wherever those derivatives exist:
 \begin{equation}
 \begin{split}
-\frac{\partial\bmu}{\partial x_\beta}(\bmx+\bm{a}_\alpha)&=\frac{\partial\bmu}{\partial x_\beta}(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha},\\
-\frac{\partial^2\bmu}{\partial x_1\partial x_2}(\bmx+\bm{a}_\alpha)&=\frac{\partial^2\bmu}{\partial x_1\partial x_2}(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha}.
+\frac{\partial\bmu}{\partial x_\beta}(\bmx+\bm{a}_\alpha)&=\frac{\partial\bmu}{\partial x_\beta}(\bmx)e^{\iu\bmk\cdot\bm{a}_\alpha}.
 \end{split}
 \label{eq:bloch_derivatives}
 \end{equation}
-The phase multiplier is the same for displacement, first derivatives and mixed derivatives. Using a different multiplier for derivative degrees of freedom would violate $C^1$ continuity at the cell boundary.
+The mixed second derivative $\partial^2\bmu/\partial x_1\partial x_2$ is a BFS nodal degree of freedom. Its Bloch phase constraint is part of the discrete Bloch representation, not a consequence of $C^1$ continuity alone: $C^1$ continuity does not by itself guarantee the existence or continuity of second derivatives. The same phase multiplier is assigned to the mixed-derivative DOFs on paired cell boundaries as part of the discrete formulation (Section~\ref{sec:fem}).
 
 \subsection{Nondimensionalisation}
 For Case~H, we scale length, frequency, and velocity with the cell length $L$, shear modulus $\mu$, and density $\rho$:
@@ -48,7 +72,7 @@ For Case~H, we scale length, frequency, and velocity with the cell length $L$, s
 \end{split}
 \label{eq:nondim_defs}
 \end{equation}
-This gives $c_T=1$ and $c_L=\sqrt{(\lambda+2\mu)/\mu}=\sqrt{3}$ for $\lambda/\mu=1$ ($\nu=0.25$). Case~C uses the matrix shear speed and frequency scale specified in Table~\ref{tab:case_params}.
+This gives the normalised transverse speed $c_T/c_{\mathrm{ref}}=1$ and the normalised longitudinal speed $c_L/c_{\mathrm{ref}}=\sqrt{(\lambda+2\mu)/\mu}=\sqrt{3}$ for $\lambda/\mu=1$ ($\nu=0.25$), where $c_{\mathrm{ref}}=\sqrt{\mu/\rho}$ is the reference shear speed. The dimensional speeds are $c_T=\sqrt{\mu/\rho}$ and $c_L=\sqrt{(\lambda+2\mu)/\rho}$. Case~C uses the matrix shear speed and frequency scale specified in Table~\ref{tab:case_params}.
 
 \begin{table*}[htbp]
 \begin{center}
@@ -62,7 +86,7 @@ This gives $c_T=1$ and $c_L=\sqrt{(\lambda+2\mu)/\mu}=\sqrt{3}$ for $\lambda/\mu
 \end{table*}
 
 \subsection{Gap and steering measures}
-At each wave vector, we order the eigenfrequencies as $\barw_1(\bmk)\le\barw_2(\bmk)\le\cdots$. We distinguish gaps evaluated on one path leg, on the complete high-symmetry path, and on the full Brillouin zone:
+At each wave vector, we order the eigenfrequencies as $\barw_1(\bmk)\le\barw_2(\bmk)\le\cdots$ from the full folded spectrum. We distinguish gaps evaluated on one path leg, on the complete high-symmetry path, and on the full Brillouin zone:
 \begin{enumerate}[label=(\alph*)]
   \item \textbf{Leg gap:} for bands $n$ and $n+1$, $\Delta[\mathrm{leg}]=\min_{\bmk\in\mathrm{leg}}\barw_{n+1}(\bmk)-\max_{\bmk\in\mathrm{leg}}\barw_n(\bmk)$. Here $\Delta_{GX}$ denotes the $\Gamma$--$X$ leg.
   \item \textbf{Path gap:}
@@ -81,14 +105,14 @@ The three sets are nested, giving the inequality
 \Delta[\mathrm{leg}]\ge\Delta[\mathrm{path}]\ge\Delta[\mathrm{complete}].
 \label{eq:gap_hierarchy}
 \end{equation}
-A positive leg gap applies to that leg only. In homogeneous Case~H it reflects reduced-zone folding and does not imply physical attenuation. A complete band gap requires $\Delta_{\mathrm{complete}}>0$.
+For any finite sample set $S$ contained in a continuous domain $D$, $\Delta_S\ge\Delta_D$; for nested samples $S_1\subset S_2\subset D$, $\Delta_{S_1}\ge\Delta_{S_2}\ge\Delta_D$. Coarse sampling can therefore create an apparent positive gap near an unresolved crossing. A positive gap, zero-width touching and negative signed overlap are distinct statements. A positive leg gap applies to that leg only. In homogeneous Case~H it reflects reduced-zone folding and does not imply physical attenuation. A complete band gap requires $\Delta_{\mathrm{complete}}>0$. \textbf{Analytical absence of complete gaps in homogeneous Case~H:} For positive directional gradient stiffness and nonnegative micro-inertia, the transverse frequency is continuous, starts at zero and grows without bound along any fixed physical propagation direction. The physical transverse spectrum therefore covers all nonnegative frequencies. Reciprocal-lattice folding preserves this union of frequencies, so homogeneous Case~H has no complete spectral band gap. This result assumes positive gradient stiffness and does not generalise to heterogeneous Case~C or degenerate constitutive limits.
 
 We measure the orientation sensitivity of a directional gap by
 \begin{equation}
-S_\theta=\frac{\max_\theta\left|\frac{\partial\Delta}{\partial\theta}\right|}{\max_\theta\Delta}\quad[\mathrm{rad}^{-1}].
+S_\theta=\frac{\max_\theta\left|\partial\Delta/\partial\theta\right|}{\max_\theta\Delta}\quad[\mathrm{rad}^{-1}],
 \label{eq:S_theta_def}
 \end{equation}
-{\sloppy  We evaluate the angular derivative on the sampled $15^\circ$ orientation grid $\theta\in\{0^\circ,15^\circ,\ldots,90^\circ\}$, with a central difference at interior points and a one-sided difference at the $\theta=0^\circ$ and $90^\circ$ endpoints.\par}.
+defined only when $\max_\theta\Delta>0$. When all signed gap values are non-positive, or when the maximum is zero or negative, the ratio is not defined as a conventional positive sensitivity and is not reported. The angular derivative is evaluated with respect to $\theta$ measured in radians. On the sampled $15^\circ$ orientation grid $\theta\in\{0^\circ,15^\circ,\ldots,90^\circ\}$, angles are converted to radians before differentiation; a central difference is used at interior points and a one-sided difference at the endpoints. A sampled finite-difference estimate is not a continuous derivative maximum. The measure is ill-conditioned when $\max_\theta\Delta$ approaches zero: the denominator of $S_\theta$ becomes vanishingly small and the ratio is dominated by sampling noise rather than physical sensitivity. Such sampling-induced sensitivity is not a physical gap enhancement and must not be interpreted as one.
 
 The group velocity and its angular deviation from the wave vector are
 \begin{equation}
@@ -97,5 +121,6 @@ The group velocity and its angular deviation from the wave vector are
 \end{equation}
 \begin{equation}
 \delta=\angle\bmv_g-\angle\bmk.
-\label{eq:steering_angle}
+\label{eq:steering_angle_sec3}
 \end{equation}
+This is the same steering-angle definition as Eq.~\eqref{eq:steering_angle} of Section~\ref{sec:continuum}; it is restated here for local reference. The steering angle is defined only for nonzero wave vector $\bmk\neq\bm0$ and nonzero group velocity $\bmv_g\neq\bm0$, and only on differentiable dispersion branches. At crossings where branches are not differentiable, the steering angle is not defined; one must refer to the individual tracked branches rather than the ordered curves.

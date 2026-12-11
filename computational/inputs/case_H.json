@@ -1,0 +1,18 @@
+{
+  "case": "H",
+  "description": "Homogeneous reference cell (Case H)",
+  "L": 1.0,
+  "lambda": 1.0,
+  "mu": 1.0,
+  "rho": 1.0,
+  "l_iso": 0.20,
+  "ell_i": 0.20,
+  "AR": 1.0,
+  "theta_deg": 0.0,
+  "nx": 16,
+  "ny": 16,
+  "frequency_scale": 1.0,
+  "c_T": 1.0,
+  "c_L": 1.7320508075688772,
+  "notes": "Plane strain, isotropic length tensor, homogeneous material. Exact folded spectrum available for benchmark."
+}

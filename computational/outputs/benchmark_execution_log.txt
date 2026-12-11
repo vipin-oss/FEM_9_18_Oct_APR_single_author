@@ -1,0 +1,159 @@
+
+======================================================================
+Configuration: Isotropic (AR=1, th=0)
+  AR=1.0, theta=0.0 deg, l_iso=0.2, ell_i=0.2
+  L_tensor = [[0.04000000000000001, 0.0], [0.0, 0.04000000000000001]]
+======================================================================
+
+  Mesh 4x4 (full DOFs = 200, reduced = 128)
+    Gamma   : max_abs_err=5.384e-03, max_rel_err=inf, t_solve=0.01s, solver=dense
+    X       : max_abs_err=2.954e-03, max_rel_err=6.627e-04, t_solve=0.02s, solver=dense
+    M       : max_abs_err=2.771e-02, max_rel_err=5.254e-03, t_solve=0.02s, solver=dense
+    Generic : max_abs_err=6.663e-03, max_rel_err=1.449e-03, t_solve=0.02s, solver=dense
+
+  Mesh 8x8 (full DOFs = 648, reduced = 512)
+    Gamma   : max_abs_err=3.267e-04, max_rel_err=inf, t_solve=0.24s, solver=dense
+    X       : max_abs_err=1.791e-04, max_rel_err=4.019e-05, t_solve=0.33s, solver=dense
+    M       : max_abs_err=1.885e-03, max_rel_err=3.575e-04, t_solve=0.34s, solver=dense
+    Generic : max_abs_err=4.332e-04, max_rel_err=9.423e-05, t_solve=0.31s, solver=dense
+
+  Mesh 12x12 (full DOFs = 1352, reduced = 1152)
+    Gamma   : max_abs_err=6.355e-05, max_rel_err=1.271e-05, t_solve=1.64s, solver=dense
+    X       : max_abs_err=3.498e-05, max_rel_err=7.848e-06, t_solve=1.64s, solver=dense
+    M       : max_abs_err=3.785e-04, max_rel_err=7.176e-05, t_solve=1.65s, solver=dense
+    Generic : max_abs_err=8.605e-05, max_rel_err=1.872e-05, t_solve=1.68s, solver=dense
+
+======================================================================
+Configuration: Anisotropic unrotated (AR=5, th=0)
+  AR=5.0, theta=0.0 deg, l_iso=0.2, ell_i=0.2
+  L_tensor = [[0.20000000000000004, -0.0], [-0.0, 0.008000000000000002]]
+======================================================================
+
+  Mesh 4x4 (full DOFs = 200, reduced = 128)
+    Gamma   : max_abs_err=6.378e-02, max_rel_err=inf, t_solve=0.01s, solver=dense
+    X       : max_abs_err=9.634e-04, max_rel_err=2.133e-04, t_solve=0.02s, solver=dense
+    M       : max_abs_err=7.357e-03, max_rel_err=1.463e-03, t_solve=0.01s, solver=dense
+    Generic : max_abs_err=4.965e-02, max_rel_err=9.823e-03, t_solve=0.21s, solver=dense
+
+  Mesh 8x8 (full DOFs = 648, reduced = 512)
+    Gamma   : max_abs_err=2.208e-03, max_rel_err=inf, t_solve=0.24s, solver=dense
+    X       : max_abs_err=4.871e-05, max_rel_err=1.079e-05, t_solve=0.31s, solver=dense
+    M       : max_abs_err=4.494e-04, max_rel_err=8.934e-05, t_solve=0.31s, solver=dense
+    Generic : max_abs_err=2.964e-03, max_rel_err=5.863e-04, t_solve=0.38s, solver=dense
+
+  Mesh 12x12 (full DOFs = 1352, reduced = 1152)
+    Gamma   : max_abs_err=4.503e-04, max_rel_err=inf, t_solve=1.71s, solver=dense
+    X       : max_abs_err=8.784e-06, max_rel_err=1.945e-06, t_solve=1.78s, solver=dense
+    M       : max_abs_err=8.514e-05, max_rel_err=1.693e-05, t_solve=1.80s, solver=dense
+    Generic : max_abs_err=6.074e-04, max_rel_err=1.202e-04, t_solve=1.80s, solver=dense
+
+======================================================================
+Configuration: Anisotropic rotated (AR=5, th=30)
+  AR=5.0, theta=30.0 deg, l_iso=0.2, ell_i=0.2
+  L_tensor = [[0.15200000000000005, -0.08313843876330612], [-0.08313843876330612, 0.055999999999999994]]
+======================================================================
+
+  Mesh 4x4 (full DOFs = 200, reduced = 128)
+    Gamma   : max_abs_err=1.219e-02, max_rel_err=inf, t_solve=0.01s, solver=dense
+    X       : max_abs_err=3.970e-03, max_rel_err=9.543e-04, t_solve=0.02s, solver=dense
+    M       : max_abs_err=1.667e-01, max_rel_err=3.066e-02, t_solve=0.02s, solver=dense
+    Generic : max_abs_err=1.608e-01, max_rel_err=3.175e-02, t_solve=0.02s, solver=dense
+
+  Mesh 8x8 (full DOFs = 648, reduced = 512)
+    Gamma   : max_abs_err=8.384e-04, max_rel_err=1.783e-04, t_solve=0.24s, solver=dense
+    X       : max_abs_err=2.616e-04, max_rel_err=6.288e-05, t_solve=0.32s, solver=dense
+    M       : max_abs_err=5.310e-02, max_rel_err=9.767e-03, t_solve=0.30s, solver=dense
+    Generic : max_abs_err=1.155e-02, max_rel_err=2.281e-03, t_solve=0.34s, solver=dense
+
+  Mesh 12x12 (full DOFs = 1352, reduced = 1152)
+    Gamma   : max_abs_err=1.696e-04, max_rel_err=inf, t_solve=1.66s, solver=dense
+    X       : max_abs_err=5.218e-05, max_rel_err=1.254e-05, t_solve=1.70s, solver=dense
+    M       : max_abs_err=1.281e-02, max_rel_err=2.356e-03, t_solve=1.69s, solver=dense
+    Generic : max_abs_err=2.418e-03, max_rel_err=4.774e-04, t_solve=1.73s, solver=dense
+
+======================================================================
+Configuration: Classical elasticity (l_iso=0, ell_i=0)
+  AR=1.0, theta=0.0 deg, l_iso=0.0, ell_i=0.0
+  L_tensor = [[0.0, 0.0], [0.0, 0.0]]
+======================================================================
+
+  Mesh 4x4 (full DOFs = 200, reduced = 128)
+    Gamma   : max_abs_err=2.017e-03, max_rel_err=inf, t_solve=0.01s, solver=dense
+    X       : max_abs_err=9.661e-04, max_rel_err=1.375e-04, t_solve=0.02s, solver=dense
+    M       : max_abs_err=2.664e-05, max_rel_err=5.996e-06, t_solve=0.02s, solver=dense
+    Generic : max_abs_err=2.263e-03, max_rel_err=3.028e-04, t_solve=0.02s, solver=dense
+
+  Mesh 8x8 (full DOFs = 648, reduced = 512)
+    Gamma   : max_abs_err=5.328e-05, max_rel_err=inf, t_solve=0.23s, solver=dense
+    X       : max_abs_err=2.448e-05, max_rel_err=3.485e-06, t_solve=0.29s, solver=dense
+    M       : max_abs_err=5.020e-07, max_rel_err=1.130e-07, t_solve=0.33s, solver=dense
+    Generic : max_abs_err=6.152e-05, max_rel_err=8.231e-06, t_solve=0.33s, solver=dense
+
+  Mesh 12x12 (full DOFs = 1352, reduced = 1152)
+    Gamma   : max_abs_err=5.356e-06, max_rel_err=6.028e-07, t_solve=1.66s, solver=dense
+    X       : max_abs_err=2.425e-06, max_rel_err=3.452e-07, t_solve=1.64s, solver=dense
+    M       : max_abs_err=4.581e-08, max_rel_err=1.031e-08, t_solve=1.62s, solver=dense
+    Generic : max_abs_err=6.236e-06, max_rel_err=8.343e-07, t_solve=1.74s, solver=dense
+
+======================================================================
+Configuration: Micro-inertia only (l_iso=0, ell_i=0.2)
+  AR=1.0, theta=0.0 deg, l_iso=0.0, ell_i=0.2
+  L_tensor = [[0.0, 0.0], [0.0, 0.0]]
+======================================================================
+
+  Mesh 4x4 (full DOFs = 200, reduced = 128)
+    Gamma   : max_abs_err=5.214e-04, max_rel_err=inf, t_solve=0.02s, solver=dense
+    X       : max_abs_err=8.983e-04, max_rel_err=2.034e-04, t_solve=0.02s, solver=dense
+    M       : max_abs_err=1.284e-03, max_rel_err=2.874e-04, t_solve=0.02s, solver=dense
+    Generic : max_abs_err=5.236e-04, max_rel_err=1.210e-04, t_solve=0.18s, solver=dense
+
+  Mesh 8x8 (full DOFs = 648, reduced = 512)
+    Gamma   : max_abs_err=1.489e-05, max_rel_err=inf, t_solve=0.23s, solver=dense
+    X       : max_abs_err=2.850e-05, max_rel_err=6.452e-06, t_solve=0.33s, solver=dense
+    M       : max_abs_err=4.314e-05, max_rel_err=9.659e-06, t_solve=0.31s, solver=dense
+    Generic : max_abs_err=1.523e-05, max_rel_err=3.521e-06, t_solve=0.35s, solver=dense
+
+  Mesh 12x12 (full DOFs = 1352, reduced = 1152)
+    Gamma   : max_abs_err=1.557e-06, max_rel_err=inf, t_solve=1.62s, solver=dense
+    X       : max_abs_err=3.080e-06, max_rel_err=6.974e-07, t_solve=1.62s, solver=dense
+    M       : max_abs_err=4.866e-06, max_rel_err=1.090e-06, t_solve=1.67s, solver=dense
+    Generic : max_abs_err=1.599e-06, max_rel_err=3.696e-07, t_solve=1.68s, solver=dense
+
+======================================================================
+CONVERGENCE CHECK (error reduction under mesh refinement)
+======================================================================
+
+  Isotropic (AR=1, th=0):
+    Gamma   : N=4: 5.384e-03, N=8: 3.267e-04, N=12: 6.355e-05, ratios 4/8=16.5, 8/12=5.1, orders=[4.042435319783873, 4.037900243415254], converges
+    X       : N=4: 2.954e-03, N=8: 1.791e-04, N=12: 3.498e-05, ratios 4/8=16.5, 8/12=5.1, orders=[4.043588995044498, 4.0282247012481704], converges
+    M       : N=4: 2.771e-02, N=8: 1.885e-03, N=12: 3.785e-04, ratios 4/8=14.7, 8/12=5.0, orders=[3.877462516864568, 3.9601983210538463], converges
+    Generic : N=4: 6.663e-03, N=8: 4.332e-04, N=12: 8.605e-05, ratios 4/8=15.4, 8/12=5.0, orders=[3.9431089419449696, 3.9861222969492727], converges
+
+  Anisotropic unrotated (AR=5, th=0):
+    Gamma   : N=4: 6.378e-02, N=8: 2.208e-03, N=12: 4.503e-04, ratios 4/8=28.9, 8/12=4.9, orders=[4.852055423732641, 3.9218939750222104], converges
+    X       : N=4: 9.634e-04, N=8: 4.871e-05, N=12: 8.784e-06, ratios 4/8=19.8, 8/12=5.5, orders=[4.3057819340121215, 4.224722800992002], converges
+    M       : N=4: 7.357e-03, N=8: 4.494e-04, N=12: 8.514e-05, ratios 4/8=16.4, 8/12=5.3, orders=[4.033035290303099, 4.1029394279095035], converges
+    Generic : N=4: 4.965e-02, N=8: 2.964e-03, N=12: 6.074e-04, ratios 4/8=16.8, 8/12=4.9, orders=[4.066453480350626, 3.908949976177298], converges
+
+  Anisotropic rotated (AR=5, th=30):
+    Gamma   : N=4: 1.219e-02, N=8: 8.384e-04, N=12: 1.696e-04, ratios 4/8=14.5, 8/12=4.9, orders=[3.862273014799637, 3.9419122639637503], converges
+    X       : N=4: 3.970e-03, N=8: 2.616e-04, N=12: 5.218e-05, ratios 4/8=15.2, 8/12=5.0, orders=[3.9236521513391387, 3.9759713474527962], converges
+    M       : N=4: 1.667e-01, N=8: 5.310e-02, N=12: 1.281e-02, ratios 4/8=3.1, 8/12=4.1, orders=[1.6502558717445128, 3.5069929866481995], converges
+    Generic : N=4: 1.608e-01, N=8: 1.155e-02, N=12: 2.418e-03, ratios 4/8=13.9, 8/12=4.8, orders=[3.7989607326466075, 3.8573024994720737], converges
+
+  Classical elasticity (l_iso=0, ell_i=0):
+    Gamma   : N=4: 2.017e-03, N=8: 5.328e-05, N=12: 5.356e-06, ratios 4/8=37.9, 8/12=9.9, orders=[5.2428548725501765, 5.665747433315574], converges
+    X       : N=4: 9.661e-04, N=8: 2.448e-05, N=12: 2.425e-06, ratios 4/8=39.5, 8/12=10.1, orders=[5.302210341281857, 5.702473961230488], converges
+    M       : N=4: 2.664e-05, N=8: 5.020e-07, N=12: 4.581e-08, ratios 4/8=53.1, 8/12=11.0, orders=[5.729587627194573, 5.904496601726288], converges
+    Generic : N=4: 2.263e-03, N=8: 6.152e-05, N=12: 6.236e-06, ratios 4/8=36.8, 8/12=9.9, orders=[5.20117375807624, 5.64538896178498], converges
+
+  Micro-inertia only (l_iso=0, ell_i=0.2):
+    Gamma   : N=4: 5.214e-04, N=8: 1.489e-05, N=12: 1.557e-06, ratios 4/8=35.0, 8/12=9.6, orders=[5.129516171215024, 5.569701190589488], converges
+    X       : N=4: 8.983e-04, N=8: 2.850e-05, N=12: 3.080e-06, ratios 4/8=31.5, 8/12=9.3, orders=[4.978271763885853, 5.487124983560698], converges
+    M       : N=4: 1.284e-03, N=8: 4.314e-05, N=12: 4.866e-06, ratios 4/8=29.8, 8/12=8.9, orders=[4.895152524668647, 5.3816333602044555], converges
+    Generic : N=4: 5.236e-04, N=8: 1.523e-05, N=12: 1.599e-06, ratios 4/8=34.4, 8/12=9.5, orders=[5.1033714408510615, 5.55934368112459], converges
+
+Output written to /home/user/FEM_9_18_Oct_APR_single_author/computational/scripts/../outputs/benchmark_folded_spectrum_output.txt
+Data written to /home/user/FEM_9_18_Oct_APR_single_author/computational/scripts/../outputs/benchmark_folded_spectrum_data.json
+
+Overall convergence: YES

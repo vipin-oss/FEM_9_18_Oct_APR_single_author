@@ -1,0 +1,53 @@
+==============================================================================
+S03  Variational derivation, boundary operators and interface conditions
+==============================================================================
+  python 3.11.2, sympy 1.14.0, numpy 2.4.6
+
+1. Bulk identity and Eq. (eq:elastic_boundary_work) on a rectangle
+  [PASS] int_Omega (sigma d eps + tau d eta) = int_Omega (-sigma_,j + tau_,jk) du + int_Gamma [(sigma - tau_,k) n du + tau n d(du)]   LHS 153.6989928410, RHS 153.6989928410
+    int W variation = 153.6989928410; bulk -241.4290455116; boundary 395.1280383526
+
+2. Tangential integration by parts, surface divergence and corner forces
+  [PASS] pointwise: tau_ijk n_k du_i,j = R_i dn(du_i) + M_il dS_l(du_i) with R_i = n_j n_k tau_ijk, M_il = tau_ijk n_k P_jl
+  [PASS] int_Gamma tau_ijk n_k du_i,j = int_Gamma [R_i dn(du_i) - (divS_l M_il) du_i] + sum_corners e_i du_i   LHS -7.6037229905, RHS -7.6037229905
+  [PASS] p_i^el = (sigma_ij - tau_ijk,k) n_j - divS_l M_il inserted in Eq. (eq:elastic_boundary_work) reproduces the boundary work   boundary 395.1280383526, p^el + R + corners 395.1280383526
+    int R dn(du) = 3.2660435019; int divS(M) du = -10.8446003831; corner sum = -21.7143668755
+    Corner line force: e_i = M_il t_l at the end of an edge minus M_il t_l at the start of the next edge,
+    i.e. the jump of the co-normal double traction across a corner.
+
+3. Micro-inertia identity, dynamic traction and Appendix B
+  [PASS] int_Omega [rho uddot_i du_i + rho ell^2 uddot_i,j du_i,j] = int_Omega [rho uddot_i - (rho ell^2 uddot_i,j)_,j] du_i + int_Gamma rho ell^2 uddot_i,j n_j du_i   LHS 31.4140275433, RHS 31.4140275433
+  [PASS] weak form int delta W + int (rho uddot du + rho ell^2 uddot_,j du_,j) = int_Gamma [p^dyn_i du_i + R_i dn du_i] + corners + bulk, with p^dyn_i = p^el_i + rho ell^2 uddot_i,j n_j (sign as printed)   LHS 185.1130203843, RHS 185.1130203843
+  [PASS] the opposite sign of the micro-inertia boundary term (p^el - rho ell^2 uddot_i,j n_j) does NOT satisfy the weak form   mismatch 13.169269
+  [PASS] Appendix B flux on the boundary, pointwise: S_j n_j = -[p^dyn_i udot_i + R_i dn(udot_i) + divS_l(M_il udot_i)]
+  [PASS] Appendix B flux, integrated: int_Gamma S_j n_j = -int_Gamma [p^dyn_i udot_i + R_i dn(udot_i)] - sum_corners e_i udot_i   int S.n = -1506.2704698853, -(power + corners) = -1506.2704698853
+    The natural boundary quantity work-conjugate to u_i is p^dyn = p^el + rho ell^2 uddot_i,j n_j.
+    With the opposite sign convention (traction defined as minus the coefficient of du_i in delta(T - W)) the
+    same statement reads -p^dyn; the printed form is consistent with the flux of Appendix B.
+
+4. Surface divergence on a curved boundary (circle of radius r0)
+  [PASS] closed curved boundary: int_Gamma M_il dS_l(du_i) = -int_Gamma (divS_l M_il) du_i  (no corner terms)   LHS -15.4195534041, RHS -15.4195534041
+  [PASS] naive surface divergence P_jl d_l(n_k tau_ijk) differs from divS_l M_il by kappa R_i (kappa = 1/r0)   max |naive - divS - kappa R| = 2.22e-15
+  [PASS] dS_l(du_i) = t_l (1/r0) d_theta(du_i) on the circle
+    The printed shorthand divS_j(n_k tau_ijk) must therefore be read as the surface divergence of the
+    tangential part, divS_l M_il with M_il = tau_ijk n_k P_jl.  The revision writes M_il explicitly.
+
+5. Interface conditions for piecewise-constant coefficients (vertical interface x = c)
+  [PASS] weak form with piecewise-constant coefficients: LHS = bulk + int_I [[p^dyn]] du + int_I [[R]] dn(du) with [[f]] = f^(1) - f^(2) and the common normal n = +e1   LHS -0.6828087389, bulk + interface -0.6828087389
+  [PASS] the opposite sign of the interface terms does NOT satisfy the weak form   mismatch 0.295443
+    With a common normal n the natural interface conditions are [[R_i]] = 0 and [[p^dyn_i]] = 0;
+    the H^2-conforming space enforces [[u]] = 0 and [[dn u]] = 0.  The printed Section 2 does not state them.
+
+6. Bloch-pair cancellation (phase conventions of Sections 3-4)
+  [PASS] traction with the outward normal: p^dyn(L) = -exp(i k L) p^dyn(0)  (Bloch phase and normal reversal)
+  [PASS] double traction: R(L) = exp(i k L) R(0)  (no sign change)
+  [PASS] test trace with the conjugate phase: du(L) = exp(-i k L) du(0)
+  [PASS] normal derivative of the test trace: dn du(L) = -exp(-i k L) dn du(0)
+  [PASS] paired-face work of the traction cancels: p^dyn(L) du(L) + p^dyn(0) du(0) = 0
+  [PASS] paired-face work of the double traction cancels: R(L) dn du(L) + R(0) dn du(0) = 0
+    With the same phase for trial and test functions the reduced matrices T^H K T are Hermitian;
+    the cancellation above is the boundary-term statement in the conjugate-phase convention used in Section 4.
+
+==============================================================================
+S03 verdict: ALL CHECKS PASS
+==============================================================================

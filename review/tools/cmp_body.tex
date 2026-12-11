@@ -1,0 +1,114 @@
+% Body of Introduction_COMPARE.pdf (everything after the manuscript preamble).
+% review/build_review.sh wraps this file in the preamble copied from
+% 02_Blinded_Manuscript_IJES.tex and replaces
+%   \XREFSTUB  by review/tools/xref_stub.tex
+%   \OLDINTRO  by the baseline Introduction (commit eed5c8a)
+%   \NEWINTRO  by the revised Introduction (sections/sec01_intro.tex)
+% The verbatim appendix reads the captured cross-check output from review/,
+% which is two levels above the comparison build directory (review/build/cmp).
+\begin{frontmatter}
+\title{Introduction: baseline \texttt{eed5c8a} and the final Stage-1 revision, with the corrections applied}
+\end{frontmatter}
+\let\cite\citep
+\XREFSTUB
+
+\section*{Baseline Introduction (commit \texttt{eed5c8a})}
+\setcounter{section}{0}
+\OLDINTRO
+
+\section*{Revised Introduction (Stage 1, final)}
+\setcounter{section}{0}
+\NEWINTRO
+
+\section*{Corrections applied to the baseline, and where each is evidenced}
+\begin{enumerate}\setlength{\itemsep}{0.4ex}
+\item \textbf{Steering cross-check corrected.} The round-2 cross-check substituted the
+      nondimensional wavenumber $\bar{k}=0.5$ as a dimensional one. The manuscript's
+      Eq.~\texttt{eq:nondim\_defs} defines $\bar{k}=kL/\pi$, so $k=\pi\bar{k}/L=\pi/2$. With that
+      wavenumber, and with the second-moment factor kept at $1/10$ and no parameter changed,
+      the analytical peaks are $1.4162^\circ$ and $2.7940^\circ$ against the manuscript's
+      $1.4146^\circ$ and $2.7846^\circ$. The residual differences ($0.0016^\circ$ and
+      $0.0094^\circ$) are not attributed to a cause and no exact agreement is claimed. The
+      factor-of-ten discrepancy reported in round 2 is withdrawn. The secular equation is
+      written as stiffness minus inertia. Script: \path{review/steering_crosscheck.py};
+      output: \path{review/steering_crosscheck_output.txt}; report:
+      \path{review/Steering_Crosscheck.md}.
+\item \textbf{Isotropic-gradient statement.} ``An isotropic gradient solid has one length'' is
+      replaced by ``In the reduced strain-gradient model adopted here, the isotropic
+      characteristic length is generalised to a directional length tensor''.
+\item \textbf{Non-monotonicity restricted.} The projection argument no longer carries a general
+      claim; non-monotonicity is asserted only for the sampled directional reduced-zone
+      separation at fixed ellipse area.
+\item \textbf{Numerical-method statement.} A conforming primal formulation naturally requires
+      $H^2$ regularity; mixed and weakly imposed treatments are acknowledged; the subjective
+      ``simplest'' is removed.
+\item \textbf{Active control and metadamping.} The unsupported statement that these need no
+      structural contrast is replaced by a neutral one: they are further routes to modifying
+      wave propagation in periodic systems.
+\item \textbf{Citation grouping.} \texttt{IJESFuZhouQi2020} is moved from the nonlocal-kernel
+      clause to the isotropic strain-gradient clause. The mechanism attributed to
+      \texttt{papargyribeskou2009} is narrowed to what its title supports. The
+      \texttt{Danawe2023} statement is checked against the published abstract.
+\item \textbf{Analytical checks distinguished from finite-element verification.} The transverse
+      high-wavenumber limit is stated as an analytical result of Appendix~A; the finite-element
+      eigenvalues are stated as verified against the long-wavelength acoustic speeds and the
+      consistency tests of Section~5. No analytical result is attributed to the finite-element
+      spectra.
+\item \textbf{Language.} The round-2 phrases ``The contributions demonstrated are these'',
+      ``Conversely \ldots\ each treat their own combination'' and ``that regularity is decisive
+      here, not merely convenient'' are removed; no contribution is repeated in two paragraphs.
+      The word count by the same counter was 710 at round 3 (baseline 678, round 2 800).
+\item \textbf{Review package rebuilt.} All PDFs are rebuilt from the committed sources with
+      the same toolchain for baseline and revision; the build verification is printed by
+      \path{review/build_review.sh} and recorded in \path{review/Introduction_Audit.md}.
+\item \textbf{Scope.} Only \texttt{sections/sec01\_intro.tex} and review artefacts changed.
+      Sections 2--9, the appendices, the bibliography file, figures and tables are untouched.
+\item \textbf{Open item, not applied.} The bibliography entry \texttt{papargyribeskou2009} is
+      defective: the DOI in the \texttt{.bib} file resolves to an unrelated paper, and Crossref
+      records the cited title as Papargyri-Beskou, Polyzos \& Beskos, \emph{Structural
+      Engineering and Mechanics} 15(6):705--716, 2003. The key is needed by Section 5 and
+      Appendix C, so it is retained; the corrected entry is proposed in
+      \path{review/Citation_Verification.md}, and no bibliography edit was made in this stage.
+\item \textbf{Couple-stress kinematics.} The statement that ``couple-stress and micromorphic
+      theories enlarge the kinematics'' is replaced by a distinction: the micromorphic theory
+      introduces a micro-deformation field as an independent kinematic variable, whereas the
+      couple-stress theory keeps the displacement as the only kinematic field and adds a couple
+      stress work-conjugate to the gradient of the rotation, which is derived from the
+      displacement. Both sentences now carry their references.
+\item \textbf{Final revision after the independent audit.} The 2.5-page expansion of commit
+      \texttt{3f8a7a0} (1564 prose words, 2.51 pages) was reviewed and required revision. It has
+      been replaced by an integrated text of 1508 prose words by the same counter and 2.37 pages
+      measured from the heading to the end of the last paragraph in
+      \path{review/Manuscript_NEW_Stage1.pdf}: one narrative in nine paragraphs, each on a single
+      topic. All 50 citation keys and their 50 instances are retained, and no reference, equation,
+      figure, table, numerical result or other section was added or changed. Statements of the
+      expansion that were not supported by the manuscript or by the cited sources were removed or
+      restricted; \path{review/Introduction_Changes.md} Part G lists each one with its reason and
+      maps the corrections C1--C12 onto the final text. The word-level diff against the approved
+      round 3 is \path{review/Introduction_R3_vs_Final.pdf}.
+\item \textbf{Targeted patch after the reviewer's inspection.} The reviewer accepted that
+      revision and requested five corrections, applied verbatim with no other change: the phase
+      speed ``can depend'' on wavelength (¶2); the steering sentence of ¶7 restated with
+      equal-frequency contours, a possible deviation of the group velocity from the wave-vector
+      direction, and vanishing along principal or symmetry directions; the boundary-term
+      cancellation clause removed from ¶5; ``No complete band gap is found in the investigated
+      homogeneous configurations'' (¶9); ``a length tensor with unequal principal values'' in place
+      of ``non-spherical $\mathbf{L}$'' (¶3). The 50 citation keys and 50 instances are unchanged.
+      \path{review/Introduction_Changes.md} Part H and \path{review/Introduction_Audit.md}
+      Section J record the patch.
+\end{enumerate}
+
+\clearpage
+\begin{center}
+\rule{0.55\textwidth}{0.4pt}\\[0.5ex]
+\textbf{BIBLIOGRAPHY ONLY} \quad (\textit{not part of the Introduction})
+\end{center}
+\vspace{1ex}
+\bibliographystyle{elsarticle-num}
+\bibliography{references_IJES}
+
+\clearpage
+\section*{Appendix: cross-check output (\path{review/steering_crosscheck_output.txt})}
+{\small\ttfamily
+\verbatiminput{../../steering_crosscheck_output.txt}
+}

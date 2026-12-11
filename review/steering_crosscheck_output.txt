@@ -1,0 +1,92 @@
+==============================================================================
+Stage-1 steering cross-check  (corrected, round 3)
+==============================================================================
+  k_bar                = 0.5
+  k = pi*k_bar/L       = 1.5707963268 1/m   (eq:nondim_defs, L = 1.0 m)
+  l_iso, ell_i         = 0.2, 0.2 m
+  second-moment factor = 0.1   (Appendix A, unchanged)
+  theta                = 45 deg
+  angular domain       = [0, 360) deg (full domain)
+
+  secular equation used (stiffness minus inertia = 0):
+    mu k^2 (1 + (1/10) k.L.k) - rho omega^2 (1 + ell_i^2 k^2) = 0
+
+Check 1 - analytical grad_k omega vs central differences
+     AR     phi   |vg_analytic|         |vg_fd|     max|dv|
+    1.0    45.0    0.8819719680    0.8819719679    8.94e-11
+    5.0    45.0    0.8710656098    0.8710656096    7.44e-11
+   10.0    45.0    0.8696972275    0.8696972273    1.41e-10
+  worst |analytic - finite-difference| over all 18 samples = 2.19e-10
+
+Check 2 - peak |delta| on the ring |k| = pi*k_bar/L, theta = 45 deg
+  columns: round-2 error (k = k_bar = 0.5 used as dimensional k);
+           corrected k = pi*k_bar/L at 3600 and 36000 samples;
+           the manuscript's finite-element values (Table 7 / Fig. 12)
+     AR      k=k_bar   k=pi/2,3600   k=pi/2,36000  manuscript  difference
+    1.0    0.0000000     0.0000000      0.0000000      0.0000   0.0000000
+    5.0    0.1381641     1.4162018      1.4162038      1.4146   0.0016038
+   10.0    0.2835832     2.7940453      2.7940476      2.7846   0.0094476
+  (difference = |corrected analytical - manuscript|)
+
+Check 3 - sampling sensitivity of the peak over the full domain
+  AR= 5.0     360 samples over 360 deg -> peak = 1.41609686 deg
+  AR= 5.0     720 samples over 360 deg -> peak = 1.41618484 deg
+  AR= 5.0    3600 samples over 360 deg -> peak = 1.41620181 deg
+  AR= 5.0   36000 samples over 360 deg -> peak = 1.41620381 deg
+  AR=10.0     360 samples over 360 deg -> peak = 2.79385271 deg
+  AR=10.0     720 samples over 360 deg -> peak = 2.79400214 deg
+  AR=10.0    3600 samples over 360 deg -> peak = 2.79404530 deg
+  AR=10.0   36000 samples over 360 deg -> peak = 2.79404763 deg
+
+Check 4 - stiffness-minus-inertia convention
+  omega^2 in [2.247971e+00, 2.467401e+00]  -> positive on every sample
+  min stiffness term = 2.469836e+00 > 0;  min inertia term = 2.469836e+00 > 0
+  max |stiffness - inertia| / stiffness = 1.80e-16
+
+Check 5 - rotation invariance of the peak magnitude
+  (the sign of the signed peak is not a stable quantity: the deviation
+   field is antisymmetric about the mirror axes of the rotated tensor,
+   so +peak and -peak occur in pairs and which one a search returns
+   depends on tie-breaking.  Only the magnitude is reported.)
+
+    theta      |peak| AR=5     |peak| AR=10
+        0        1.4162018        2.7940453
+       15        1.4162018        2.7940453
+       30        1.4162018        2.7940453
+       45        1.4162018        2.7940453
+       60        1.4162018        2.7940453
+       75        1.4162018        2.7940453
+       90        1.4162018        2.7940453
+
+  spread over theta: AR=5 3.819e-14 deg, AR=10 2.132e-14 deg
+
+Check 6 - lobe directions in the first quadrant (Table 7, phi*)
+   theta    AR  +lobe phi       delta  -lobe phi       delta  Table 7 phi*  distance
+       0   5.0    43.6000  +1.4162018    46.4000  -1.4162018            45    1.4000
+      15   5.0    28.6000  +1.4162018    31.4000  -1.4162018            30    1.4000
+      30   5.0    13.6000  +1.4162018    16.4000  -1.4162018            15    1.4000
+      45   5.0    88.6000  +1.4162018     1.4000  -1.4162018             0    1.4000
+      60   5.0    73.6000  +1.4162018    76.4000  -1.4162018            75    1.4000
+      75   5.0    58.6000  +1.4162018    61.4000  -1.4162018            60    1.4000
+      90   5.0    43.6000  +1.4162018    46.4000  -1.4162018            45    1.4000
+       0  10.0    42.3000  +2.7940453    47.7000  -2.7940453            40    2.3000
+      15  10.0    27.3000  +2.7940453    32.7000  -2.7940453            35    2.3000
+      30  10.0    12.3000  +2.7940453    17.7000  -2.7940453            20    2.3000
+      45  10.0    87.3000  +2.7940453     2.7000  -2.7940453             5    2.3000
+      60  10.0    72.3000  +2.7940453    77.7000  -2.7940453            70    2.3000
+      75  10.0    57.3000  +2.7940453    62.7000  -2.7940453            55    2.3000
+      90  10.0    42.3000  +2.7940453    47.7000  -2.7940453            50    2.3000
+  largest distance from a Table 7 phi* to the nearest analytic lobe = 2.3000 deg
+  (the manuscript samples the ring every 5 deg, so directions are resolved to 5 deg)
+
+==============================================================================
+Verdict: with k = pi*k_bar/L and the second-moment factor kept at 1/10,
+the analytical peaks are 1.4162 deg (AR=5) and 2.7940 deg (AR=10) against
+the manuscript's 1.4146 deg and 2.7846 deg.  The residual differences
+(0.0016 deg and 0.0094 deg) are NOT attributed to a specific cause here;
+no exact agreement is claimed.  Peak magnitudes are invariant under
+rotation of the tensor, and the lobe directions agree with Table 7 to
+within the manuscript's 5 deg sampling step.  The round-2 factor-of-ten
+discrepancy is withdrawn: it was caused by this cross-check, not by the
+manuscript.
+==============================================================================

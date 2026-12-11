@@ -2,18 +2,18 @@
 \label{sec:continuum}
 
 \subsection{Ellipsoidal characteristic-length tensor}
-Isotropic gradient elasticity commonly uses one characteristic length $l$.For an oriented microstructure in plane strain, we now consider an in-plane averaging area $\mathcal{E}_0$ in the form of an ellipse of semi-axes $l_1$ and $l_2$ :
+Isotropic gradient elasticity commonly uses one characteristic length $l$. For an oriented microstructure in plane strain, we now consider an in-plane averaging region in the form of an ellipse of semi-axes $l_1$ and $l_2$ in the principal-coordinate frame $(x_1',x_2')$:
 \begin{equation}
-\mathcal{E}_0 = \left\{ (x_1', x_2') \in \mathbb{R}^2 \;\middle|\; \frac{(x_1')^2}{l_1^2} + \frac{(x_2')^2}{l_2^2} \le 1 \right\},
+\mathcal{E}_0 = \left\{ (x_1', x_2') \in \mathbb{R}^2 \; \middle| \; \frac{(x_1')^2}{l_1^2} + \frac{(x_2')^2}{l_2^2} \le 1 \right\},
 \label{eq:ellipse_def}
 \end{equation}
-The points $(x_1',x_2')$ are on the principal directions of the ellipse. The length tensor in these coordinates is defined by the squared semi-axes instead of the normalised covariance of a uniformly filled ellipse:
+where $(x_1',x_2')$ are coordinates of arbitrary points of the ellipse in its principal-coordinate frame. The length tensor in these coordinates is defined by the squared semi-axes:
 \begin{equation}
 \mathbf{L}_0 = \begin{bmatrix} l_1^2 & 0 \\ 0 & l_2^2 \end{bmatrix}.
 \label{eq:L0_mat}
 \end{equation}
 
-As the aspect ratio of the ellipse changes, the area of the ellipse remains fixed. With $l_{\mathrm{iso}}>0$ as the isotropic reference length, this condition gives:
+As the aspect ratio of the ellipse changes, its area remains fixed. With $l_{\mathrm{iso}}>0$ as the isotropic reference length, this condition gives:
 \begin{equation}
 \begin{split}
 l_1 &= l_{\mathrm{iso}}\sqrt{\mathrm{AR}}, \quad l_2 = \frac{l_{\mathrm{iso}}}{\sqrt{\mathrm{AR}}}, \\
@@ -22,7 +22,9 @@ l_1 &= l_{\mathrm{iso}}\sqrt{\mathrm{AR}}, \quad l_2 = \frac{l_{\mathrm{iso}}}{\
 \end{split}
 \label{eq:volume_equivalent}
 \end{equation}
-Here $\mathrm{AR}=l_1/l_2\ge1$. The second-moment factor of the three-dimensional averaging domain, an ellipsoidal solid, is $1/10$. This is a factor that is maintained throughout the process of the formulation, and in the case of the plane strain reduction. The law below is the scalar-length form used for the constitutive and stiffness expressions at $l_1=l_2$.
+Here $\mathrm{AR}=l_1/l_2\ge1$. The fixed-area condition preserves the product $l_1l_2$ and hence $\det(\mathbf{L}_0)$, but not the trace $\mathrm{tr}(\mathbf{L}_0)=l_1^2+l_2^2=l_{\mathrm{iso}}^2(\mathrm{AR}+1/\mathrm{AR})$, which grows with the aspect ratio. The adopted gradient stiffness is therefore anisotropic through a separable direction-dependent length tensor; this is a restricted separable Mindlin Form-II model, not the most general anisotropic constitutive law. The two-dimensional ellipse is the in-plane geometric representation, while the constitutive normalisation is inherited from the adopted three-dimensional convention.
+
+Ellipsoidal characteristic-length models have been considered in \cite{GuptaKumawatYadavMaruyamaAlmohsen2027,RezkKumawatLotfyYadavGupta2027}. For a uniformly filled three-dimensional ellipsoid, the normalised second moment along a principal axis is $\langle(x_i')^2\rangle=l_i^2/5$. In the present constitutive model, the gradient stiffness is scaled by the adopted normalisation factor $1/10$, which is distinct from the geometric second moment. The plane-strain formulation uses the in-plane principal tensor $\mathbf{L}_0$ and its rotated representation $\mathbf{L}(\theta)$ (Eq.~\eqref{eq:L_rotation}). The full tensor is retained at every aspect ratio, with the scalar-length form recovered when $l_1=l_2$.
 
 \subsubsection{Orientation convention and passive rotation}
 We take positive $\theta$ to denote a clockwise orientation of the principal axes relative to the global frame $(x_1,x_2)$. The passive map from global coordinates $\bmx$ to local principal coordinates $\bmx'$ is:
@@ -48,12 +50,17 @@ L_{22}(\theta) &= l_1^2 \sin^2\theta + l_2^2 \cos^2\theta, \label{eq:L22} \\
 L_{12}(\theta) &= L_{21}(\theta) = (l_2^2 - l_1^2)\cos\theta\sin\theta. \label{eq:L12}
 \end{align}
 \end{subequations}
-For an elongated microstructure ($l_1 > l_2$), the off-diagonal coupling $L_{12}(\theta)$ is negative for $0 < \theta < 90^\circ$ and reaches its minimum, $(l_2^2-l_1^2)/2$, at $\theta=45^\circ$. Figure~\ref{fig:ellipsoid_tensor} shows the ellipses and the orientation dependence of $L_{11}$, $L_{22}$ and $L_{12}$. Because $\bmR(\theta)$ is orthogonal, the eigenvalues of $\mathbf{L}(\theta)$ are invariant under rotation:
+For an elongated microstructure ($l_1 > l_2$), the off-diagonal coupling $L_{12}(\theta)$ is negative for $0<\theta<90^\circ$ and reaches its minimum, $(l_2^2-l_1^2)/2$, at $\theta=45^\circ$. Figure~\ref{fig:ellipsoid_tensor} shows the ellipses and the orientation dependence of $L_{11}$, $L_{22}$ and $L_{12}$. Because $\bmR(\theta)$ is orthogonal, the eigenvalues of $\mathbf{L}(\theta)$ are invariant under rotation:
 \begin{equation}
 \mathrm{spec}(\mathbf{L}(\theta)) \equiv \{l_1^2, l_2^2\} \quad \forall\,\theta \in [0, 2\pi).
 \label{eq:eigenvalues_invariant}
 \end{equation}
-For $l_1,l_2>0$, $\mathbf{L}(\theta)$ is positive definite at every orientation.
+For $l_1,l_2>0$, $\mathbf{L}(\theta)$ is positive definite at every orientation. The projection of $\mathbf{L}(\theta)$ on a unit direction $\hat{\bmk}=(\cos\phi,\sin\phi)$ of the global frame is
+\begin{equation}
+l_{\mathrm{eff}}^2(\phi,\theta) = \hat{\bmk}\cdot\mathbf{L}(\theta)\cdot\hat{\bmk} = l_1^2\cos^2(\phi+\theta) + l_2^2\sin^2(\phi+\theta),
+\label{eq:l_eff_projection}
+\end{equation}
+which equals $l_1^2$ along the major axis and $l_2^2$ along the minor axis. It is the directional length used in Appendix~\ref{app:asymptotics}.
 
 \begin{figure*}[htbp]
 \centering
@@ -63,9 +70,9 @@ For $l_1,l_2>0$, $\mathbf{L}(\theta)$ is positive definite at every orientation.
 \end{figure*}
 
 \subsection{Kinematics and constitutive response}
-We assume infinitesimal deformations and two-dimensional plane-strain conditions ($u_3 = 0, \partial(\cdot)/\partial x_3 = 0$). The classical displacement gradient gives the infinitesimal strain tensor $\bm\varepsilon$:
+We assume infinitesimal deformations and two-dimensional plane-strain conditions ($u_3 = 0$, $\partial(\cdot)/\partial x_3 = 0$). The classical displacement gradient gives the infinitesimal strain tensor $\bm\varepsilon$:
 \begin{equation}
-\varepsilon_{ij} = \frac{1}{2}(u_{i,j} + u_{j,i}), \quad i,j \in \{1, 2\}.
+\varepsilon_{ij} = \frac{1}{2}(u_{i,j} + u_{j,i}), \quad i,j \in \{1,2\}.
 \label{eq:strain_def}
 \end{equation}
 The strain-gradient tensor $\bm\eta$ is the spatial derivative of the strain:
@@ -73,67 +80,223 @@ The strain-gradient tensor $\bm\eta$ is the spatial derivative of the strain:
 \eta_{ijk} = \varepsilon_{ij,k} = \frac{1}{2}(u_{i,jk} + u_{j,ik}), \quad \eta_{ijk} = \eta_{jik}.
 \label{eq:strain_gradient_def}
 \end{equation}
-Under plane strain in 2D, $\bm\varepsilon$ has 3 independent components ($\varepsilon_{11}, \varepsilon_{22}, 2\varepsilon_{12}$), and $\bm\eta$ has 6 ($\eta_{111}, \eta_{112}, \eta_{221}, \eta_{222}, 2\eta_{121}, 2\eta_{122}$).
+Under plane strain in 2D, $\bm\varepsilon$ has three independent tensor components $(\varepsilon_{11},\varepsilon_{22},\varepsilon_{12})$, and $\bm\eta$ has six independent components $(\eta_{111},\eta_{112},\eta_{221},\eta_{222},\eta_{121},\eta_{122})$. The engineering-shear representation used in the FEM implementation instead lists $(\varepsilon_{11},\varepsilon_{22},2\varepsilon_{12})$ for the strain and $(2\eta_{121},2\eta_{122})$ among the gradient components, so factors of two must be tracked when converting between the tensor and engineering vector notations.
 
 \subsubsection{Mindlin Form-II constitutive law}
-In Mindlin's Form II, the strain-energy density $W$ has classical and strain-gradient contributions:
+In the adopted restricted Mindlin Form-II model \cite{mindlineshel1968}, the quadratic strain-energy density $W$ is the sum of a classical part and a strain-gradient part:
 \begin{equation}
-W = \frac{1}{2}\sigma_{ij}\varepsilon_{ij} + \frac{1}{2}\tau_{ijk}\eta_{ijk},
+W = \frac{1}{2} C_{ijmn}\varepsilon_{ij}\varepsilon_{mn} + \frac{1}{20} L_{kl} C_{ijmn}\eta_{ijk}\eta_{mnl},
 \label{eq:strain_energy_W}
 \end{equation}
-where $\bm\sigma$ is the Cauchy stress tensor and $\bm\tau$ is the third-order double-stress (or dipolar stress) tensor. For an isotropic base material parameterised by the Lam\'e constants $\lambda$ and $\mu$, the Cauchy stress satisfies Hooke's law:
+where $\bm\sigma$ is the classical constitutive (strain-conjugate) stress and $\bm\tau$ is the third-order double-stress (or dipolar stress) tensor. For an isotropic base material parameterised by the Lam\'e constants $\lambda$ and $\mu$,
 \begin{equation}
-\sigma_{ij} = C_{ijkl}\varepsilon_{kl} = \lambda \delta_{ij}\varepsilon_{kk} + 2\mu \varepsilon_{ij}.
+\sigma_{ij} = \frac{\partial W}{\partial\varepsilon_{ij}} = C_{ijmn}\varepsilon_{mn} = \lambda\delta_{ij}\varepsilon_{kk} + 2\mu\varepsilon_{ij},
 \label{eq:cauchy_stress}
 \end{equation}
-The double-stress tensor $\tau_{ijk}$ is conjugate to $\eta_{ijk}$ through the anisotropic gradient-elasticity law with $\mathbf{L}$:
+and the double stress, conjugate to the strain gradient through $\mathbf{L}$, is
 \begin{equation}
 \begin{split}
-\tau_{ijk} &= \frac{1}{10} L_{kl} C_{ijmn}\eta_{mnl} \\
-&= \frac{1}{10} L_{kl}\left(\lambda \delta_{ij}\eta_{mml} + 2\mu \eta_{ijl}\right),
+\tau_{ijk} &= \frac{\partial W}{\partial\eta_{ijk}} = \frac{1}{10} L_{kl} C_{ijmn}\eta_{mnl} \\
+&= \frac{1}{10} L_{kl}\left(\lambda\delta_{ij}\eta_{mml} + 2\mu\eta_{ijl}\right).
 \end{split}
 \label{eq:double_stress}
 \end{equation}
-For stable isotropic elastic constants ($\mu>0$ and $3\lambda+2\mu>0$) and positive-definite $\mathbf{L}$, the quadratic strain energy is non-negative and vanishes only when the strain and strain-gradient fields both vanish.
+The effective stress that enters the divergence-form equation of motion is
+\begin{equation}
+s_{ij} = \sigma_{ij} - \tau_{ijk,k}.
+\label{eq:effective_stress}
+\end{equation}
+For $\mu>0$ and $\lambda+\mu>0$ (the plane-strain restriction implied by the three-dimensional condition $3\lambda+2\mu>0$) and for positive-definite $\mathbf{L}$, the quadratic strain energy is positive definite: it vanishes only when the strain and strain-gradient fields both vanish. Positive strain energy does not exclude rigid-body displacement modes, for which both the strain and strain gradient vanish.
 
 \subsubsection{Gradient micro-inertia}
 We include gradient micro-inertia in the kinetic-energy density $T$:
 \begin{equation}
-T = \frac{1}{2}\rho \dot u_i \dot u_i + \frac{1}{2}\rho \ell_{\mathrm{i}}^2 \dot u_{i,j}\dot u_{i,j},
+T = \frac{1}{2}\rho\dot u_i\dot u_i + \frac{1}{2}\rho\ell_{\mathrm{i}}^2\dot u_{i,j}\dot u_{i,j},
 \label{eq:kinetic_energy_T}
 \end{equation}
-where $\rho$ is the macroscopic mass density and $\ell_{\mathrm{i}} > 0$ is the independent micro-inertia length parameter. Applying Hamilton's principle $\delta \int_{t_1}^{t_2} (T - W)\,\dif t = 0$ gives the strong-form equations of dynamic equilibrium in the bulk:
+where $\rho>0$ is the macroscopic mass density and $\ell_{\mathrm{i}}\ge0$ is the independent micro-inertia length parameter; the case $\ell_{\mathrm{i}}=0$ is the admissible no-gradient-inertia limit. The action integral over the spacetime domain $\Omega\times[t_1,t_2]$ is
 \begin{equation}
-\sigma_{ij,j} - \tau_{ijk,jk} = \rho\left(\ddot u_i - \ell_{\mathrm{i}}^2 \ddot u_{i,jj}\right), \quad \text{in } \Omega.
+\mathcal{A} = \int_{t_1}^{t_2}\int_\Omega \left(T - W\right)\,\dif\Omega\,\dif t,
+\label{eq:action}
+\end{equation}
+with vanishing variations at the temporal endpoints, $\delta u_i(\cdot,t_1)=\delta u_i(\cdot,t_2)=0$. Hamilton's principle $\delta\mathcal{A}=0$, with temporal endpoint conditions imposed and integration by parts in both space and time, gives the strong-form equations of dynamic equilibrium.
+
+For homogeneous constant coefficients in the bulk:
+\begin{equation}
+\sigma_{ij,j} - \tau_{ijk,jk} = \rho\left(\ddot u_i - \ell_{\mathrm{i}}^2\ddot u_{i,jj}\right), \quad \text{in } \Omega.
 \label{eq:strong_form}
 \end{equation}
-The operator $1-\ell_{\mathrm{i}}^2\nabla^2$ increases the effective inertia of spatially varying acceleration. It gives the transverse branch a finite high-wavenumber phase-speed limit, as derived in Appendix~\ref{app:asymptotics}.
+Written with the effective stress $s_{ij}=\sigma_{ij}-\tau_{ijk,k}$, this is $s_{ij,j}=\rho(\ddot u_i-\ell_{\mathrm{i}}^2\ddot u_{i,jj})$. Where $\rho$ or $\ell_{\mathrm{i}}$ varies in space, as in the two-phase cell of Case~C, the same balance is written in phase-wise divergence form:
+\begin{equation}
+\sigma_{ij,j} - \tau_{ijk,jk} = \rho\ddot u_i - \left(\rho\ell_{\mathrm{i}}^2\ddot u_{i,j}\right)_{,j}, \quad \text{in each phase}.
+\label{eq:strong_form_general}
+\end{equation}
+Equation~\eqref{eq:strong_form_general} reduces to Eq.~\eqref{eq:strong_form} for constant $\rho$ and $\ell_{\mathrm{i}}$. Across a material interface the coefficients are piecewise constant and are not ordinarily differentiable across the jump; the interface conditions below are therefore understood in the weak (distributional) sense obtained from the variational formulation, not from pointwise differentiation of discontinuous coefficients. The operator $1-\ell_{\mathrm{i}}^2\nabla^2$ increases the effective inertia of spatially varying acceleration and gives the transverse branch a finite high-wavenumber phase-speed limit when $\ell_{\mathrm{i}}>0$, as derived in Appendix~\ref{app:asymptotics}.
 
 \subsubsection{Model reductions}
-The model has four useful physical limits:
+The model admits the following limiting cases and symmetry relation:
 \begin{enumerate}[label=(\roman*)]
-  \item \textbf{Classical elasticity limit ($l_{\mathrm{iso}} \to 0$ at fixed finite $\mathrm{AR}$, $\ell_{\mathrm{i}} \to 0$):} Both principal gradient lengths and the double stresses vanish, and the classical Navier equations $\sigma_{ij,j}=\rho\ddot u_i$ are recovered with dispersionless acoustic speeds $c_T=\sqrt{\mu/\rho}$ and $c_L=\sqrt{(\lambda+2\mu)/\rho}$.
-  \item \textbf{Isotropic gradient elasticity ($\mathrm{AR} = 1$):} Here $l_1 = l_2 = l_{\mathrm{iso}}$, so $L_{11} = L_{22} = l_{\mathrm{iso}}^2$ and $L_{12} = 0$ for all $\theta$, recovering isotropic Form-II gradient elasticity.
-  \item \textbf{Gradient elasticity without micro-inertia ($\ell_{\mathrm{i}} = 0$):} The higher order stiffness is reserved, while the inertial correction is gone. For the transverse branch, $v_p\propto k$ as $k\to\infty$.
+  \item \textbf{Classical elasticity limit ($l_{\mathrm{iso}}\to0$ at fixed finite $\mathrm{AR}$, $\ell_{\mathrm{i}}\to0$):} Both principal gradient lengths and the double stresses vanish, and the classical Navier equations $\sigma_{ij,j}=\rho\ddot u_i$ are recovered with dispersionless acoustic speeds $c_T=\sqrt{\mu/\rho}$ and $c_L=\sqrt{(\lambda+2\mu)/\rho}$.
+  \item \textbf{Isotropic gradient elasticity ($\mathrm{AR}=1$):} Here $l_1=l_2=l_{\mathrm{iso}}$, so $L_{11}=L_{22}=l_{\mathrm{iso}}^2$ and $L_{12}=0$ for all $\theta$, recovering isotropic Form-II gradient elasticity.
+  \item \textbf{Gradient elasticity without micro-inertia ($\ell_{\mathrm{i}}=0$):} The gradient stiffness is retained while the inertial correction is absent. For the transverse branch, $v_p\propto k$ as $k\to\infty$ (requiring positive gradient stiffness).
+  \item \textbf{Micro-inertia without gradient stiffness ($l_{\mathrm{iso}}=0$):} The gradient stiffness vanishes while the micro-inertia is retained; the dispersion reduces to the classical form scaled by the inertial denominator.
   \item \textbf{Quarter-turn covariance:} For fixed $l_1,l_2$, a $90^\circ$ change of orientation interchanges the diagonal components and reverses the sign of the off-diagonal component: $L_{11}(\theta+90^\circ)=L_{22}(\theta)$, $L_{22}(\theta+90^\circ)=L_{11}(\theta)$, and $L_{12}(\theta+90^\circ)=-L_{12}(\theta)$.
 \end{enumerate}
 
 \subsection{Boundary operators}
-Suppose that the boundary $\Gamma=\partial\Omega$ is smooth and has the unit outward normal $\bm n$. The boundary contribution comes from the strain-energy term integrated by parts.
+Suppose that the boundary $\Gamma=\partial\Omega$ is smooth with unit outward normal $\bm n$. The first variation of the strain energy over $\Omega$ gives, after two integrations by parts (one for the classical stress divergence and two for the double-stress divergence),
 \begin{equation}
-\begin{split}
-\left.\delta\int_\Omega W\,\dif\Omega\right|_\Gamma
-={}& \int_\Gamma \Big[(\sigma_{ij}-\tau_{ijk,k})n_j\,\delta u_i \\
-&+ \tau_{ijk}n_k\,\delta u_{i,j}\Big] \,\dif\Gamma.
-\end{split}
+\delta\int_\Omega W\,\dif\Omega
+= -\int_\Omega \left(\sigma_{ij,j} - \tau_{ijk,jk}\right)\delta u_i\,\dif\Omega
++ \left.\delta\int_\Omega W\,\dif\Omega\right|_\Gamma,
 \label{eq:elastic_boundary_work}
 \end{equation}
-On a smooth boundary, we decompose $\delta u_{i,j}$ into normal and tangential parts. Integrating the tangential part by parts then gives the work-conjugate double traction and the effective elastic traction:
+where the boundary contribution is
+\begin{equation}
+\left.\delta\int_\Omega W\,\dif\Omega\right|_\Gamma
+= \int_\Gamma \Big[(\sigma_{ij}-\tau_{ijk,k})n_j\,\delta u_i
++ \tau_{ijk}n_k\,\delta u_{i,j}\Big]\,\dif\Gamma.
+\label{eq:elastic_boundary_work_term}
+\end{equation}
+On a smooth boundary we decompose $\delta u_{i,j}$ into normal and tangential parts using the tangential projector $P_{jl}=\delta_{jl}-n_jn_l$. Integrating the tangential part by parts gives the work-conjugate double traction, the tangential double-stress traction and the effective elastic traction:
 \begin{equation}
 \begin{split}
 R_i &= n_jn_k\tau_{ijk}, \\
-p_i^{\mathrm{el}} &= (\sigma_{ij}-\tau_{ijk,k})n_j - \nabla_j^S(n_k\tau_{ijk}),
+M_{il} &= \tau_{ijk}n_kP_{jl}, \\
+p_i^{\mathrm{el}} &= (\sigma_{ij}-\tau_{ijk,k})n_j - \nabla_l^S M_{il},
 \end{split}
 \label{eq:traction_def}
 \end{equation}
-where $\nabla_j^S$ denotes the surface divergence on the tangential component of $n_k\tau_{ijk}$. Additional line forces arise at boundary edges. The gradient micro-inertia adds $\rho\ell_{\mathrm{i}}^2\ddot u_{i,j}n_j$ to the dynamic traction, so $p_i^{\mathrm{dyn}}=p_i^{\mathrm{el}}+\rho\ell_{\mathrm{i}}^2\ddot u_{i,j}n_j$. The work-conjugate pairs are $(u_i,p_i^{\mathrm{dyn}})$ and $(\partial u_i/\partial n,R_i)$. The paired cell faces carry Bloch phase conditions instead of independent free-boundary conditions.
+where $\nabla_l^S M_{il}=P_{lm}M_{il,m}$ is the surface divergence of the tangential double-stress traction on $\Gamma$. At a corner where two boundary edges with unit tangents $\bm t$ meet, the tangential integration by parts leaves a concentrated corner force per unit out-of-plane thickness:
+\begin{equation}
+e_i = \left.M_{il}t_l\right|_{\mathrm{end}} - \left.M_{il}t_l\right|_{\mathrm{start}},
+\label{eq:corner_force}
+\end{equation}
+the jump of the co-normal double traction between the end of one edge and the start of the next, with tangents oriented consistently along the boundary. The gradient micro-inertia adds $\rho\ell_{\mathrm{i}}^2\ddot u_{i,j}n_j$ to the dynamic traction, so $p_i^{\mathrm{dyn}}=p_i^{\mathrm{el}}+\rho\ell_{\mathrm{i}}^2\ddot u_{i,j}n_j$. The work-conjugate pairs are $(u_i,p_i^{\mathrm{dyn}})$ and $(\partial u_i/\partial n,R_i)$.
+
+Collecting the bulk and boundary terms gives the principle of virtual work:
+\begin{equation}
+\begin{split}
+&\int_\Omega \left[\sigma_{ij}\delta\varepsilon_{ij} + \tau_{ijk}\delta\eta_{ijk} + \rho\ddot u_i\delta u_i + \rho\ell_{\mathrm{i}}^2\ddot u_{i,j}\delta u_{i,j}\right]\dif\Omega \\
+&\qquad = \int_\Gamma \left[p_i^{\mathrm{dyn}}\delta u_i + R_i\,\frac{\partial\delta u_i}{\partial n}\right]\dif\Gamma
++ \sum_{\mathrm{corners}} e_i\,\delta u_i .
+\end{split}
+\label{eq:weak_form}
+\end{equation}
+Across an internal interface $\Gamma_I$ at which the coefficients are piecewise constant, the same calculation leaves the interface work
+$\int_{\Gamma_I}\left([[p_i^{\mathrm{dyn}}]]\delta u_i + [[R_i]]\,\partial\delta u_i/\partial n\right)\dif\Gamma$,
+where $[[f]]=f^{(1)}-f^{(2)}$ is the jump across the interface for a common unit normal. The globally $H^2$-conforming displacement approximation enforces the kinematic continuity $[[u_i]]=0$ and $[[\partial u_i/\partial n]]=0$, and the natural interface conditions are $[[p_i^{\mathrm{dyn}}]]=0$ and $[[R_i]]=0$. These conditions follow from the adopted coherent higher-gradient interface model with no independent interfacial energy or interfacial inertia; they are not universal interface laws for all physical composites. For smooth closed interfaces without endpoints there are no corner terms. The paired cell faces carry Bloch phase conditions instead of independent free-boundary conditions.
+
+\subsection{Homogeneous plane-wave dispersion and energy-flow direction}
+For a homogeneous infinite medium with constant coefficients, substitute the time-harmonic plane-wave ansatz
+\begin{equation}
+u_i(\bmx,t) = U_i\,e^{\iu(\bmk\cdot\bmx-\omega t)},
+\label{eq:plane_wave_ansatz}
+\end{equation}
+into the strong form Eq.~\eqref{eq:strong_form}. The classical part of the governing operator gives the acoustic tensor
+\begin{equation}
+Q_{ij}(\bmk) = \mu k^2\delta_{ij} + (\lambda+\mu)k_i k_j,
+\label{eq:acoustic_tensor}
+\end{equation}
+and the gradient and inertia parts contribute the scalar directional multipliers
+\begin{equation}
+1 + \frac{\bmk\cdot\mathbf{L}\cdot\bmk}{10}
+= 1 + \frac{l_{\mathrm{eff}}^2 k^2}{10},
+\qquad
+\rho\left(1 + \ell_{\mathrm{i}}^2 k^2\right).
+\label{eq:multipliers}
+\end{equation}
+The plane-wave eigenproblem is therefore
+\begin{equation}
+Q_{ij}(\bmk)\,\biggl(1 + \frac{l_{\mathrm{eff}}^2 k^2}{10}\biggr) U_j
+= \rho\,\omega^2\left(1 + \ell_{\mathrm{i}}^2 k^2\right) U_i.
+\label{eq:plane_wave_eigenproblem}
+\end{equation}
+The two acoustic polarisations are:
+
+\noindent\textbf{Transverse branch} ($\mathbf{U}\perp\bmk$): $Q\mathbf{U}=\mu k^2\mathbf{U}$, giving
+\begin{equation}
+\omega_T^2(k,\phi) = c_T^2 k^2\,
+\frac{1 + l_{\mathrm{eff}}^2(\phi,\theta) k^2/10}{1 + \ell_{\mathrm{i}}^2 k^2},
+\qquad c_T = \sqrt{\mu/\rho}.
+\label{eq:dispersion_T}
+\end{equation}
+
+\noindent\textbf{Longitudinal branch} ($\mathbf{U}\parallel\bmk$): $Q\mathbf{U}=(\lambda+2\mu)k^2\mathbf{U}$, giving
+\begin{equation}
+\omega_L^2(k,\phi) = c_L^2 k^2\,
+\frac{1 + l_{\mathrm{eff}}^2(\phi,\theta) k^2/10}{1 + \ell_{\mathrm{i}}^2 k^2},
+\qquad c_L = \sqrt{(\lambda+2\mu)/\rho}.
+\label{eq:dispersion_L}
+\end{equation}
+
+These relations hold under the assumptions of a homogeneous material, constant coefficients, infinite-medium plane waves, the adopted separable gradient constitutive law, isotropic classical elasticity and isotropic scalar gradient micro-inertia. They are not extended to the heterogeneous composite.
+
+\subsubsection{Analytical limits and cancellation}
+Define
+\begin{equation}
+a(\phi) = \frac{l_{\mathrm{eff}}^2(\phi,\theta)}{10},
+\qquad
+b = \ell_{\mathrm{i}}^2.
+\label{eq:ab_def}
+\end{equation}
+Then $\omega_\alpha^2=c_\alpha^2 k^2(1+ak^2)/(1+bk^2)$, $\alpha\in\{T,L\}$. The classical long-wavelength limit ($k\to0$) recovers $\omega_\alpha/k\to c_\alpha$. The phase velocity along any fixed direction is
+\begin{equation}
+v_p = c_\alpha \sqrt{\frac{1+ak^2}{1+bk^2}},
+\label{eq:phase_velocity}
+\end{equation}
+with derivative
+\begin{equation}
+\frac{\mathrm{d}v_p}{\mathrm{d}k}
+= c_\alpha\,\frac{k\,(a-b)}
+{\sqrt{1+ak^2}\,(1+bk^2)^{3/2}}.
+\label{eq:phase_velocity_derivative}
+\end{equation}
+For $k>0$:
+\begin{itemize}
+  \item $a>b$: phase velocity increases with $k$;
+  \item $a=b$: phase velocity is constant (dispersion cancellation);
+  \item $a<b$: phase velocity decreases with $k$.
+\end{itemize}
+The isotropic gradient limit ($\mathrm{AR}=1$) gives $a=l_{\mathrm{iso}}^2/10$ independent of $\phi$. With $\ell_{\mathrm{i}}=0$, $\omega_\alpha=c_\alpha k\sqrt{1+ak^2}$ and $v_p\propto k$ as $k\to\infty$ (requiring positive directional gradient stiffness $a>0$). With $\ell_{\mathrm{i}}>0$, the high-wavenumber phase speed tends to the finite limit $v_{\alpha,\infty}=c_\alpha\sqrt{a/b}=c_\alpha l_{\mathrm{eff}}/(\sqrt{10}\,\ell_{\mathrm{i}})$.
+
+\textbf{Dispersion cancellation.} Along any direction where $a(\phi)=b$, i.e. $l_{\mathrm{eff}}^2(\phi,\theta)=10\ell_{\mathrm{i}}^2$, the numerator and denominator of $\omega_\alpha^2$ are identical and $\omega_\alpha=c_\alpha k$: the phase velocity is exactly nondispersive along that fixed direction. Cancellation directions exist when $10\ell_{\mathrm{i}}^2$ lies between $l_2^2$ and $l_1^2$, i.e. $l_2^2\le10\ell_{\mathrm{i}}^2\le l_1^2$. Phase-velocity dispersion cancellation along a direction is not equivalent to zero angular steering, as shown below.
+
+\subsubsection{Group velocity and energy-flow steering}
+In polar wave-vector coordinates $\bmk=k(\cos\phi,\sin\phi)$, the group-velocity vector is
+\begin{equation}
+\bmv_g = \bm{e}_k\,\frac{\partial\omega}{\partial k}
++ \bm{e}_\phi\,\frac{1}{k}\frac{\partial\omega}{\partial\phi}.
+\label{eq:group_velocity_polar}
+\end{equation}
+With $a=a(\phi)$ and $b$ constant, differentiation of $\omega=c_\alpha k\sqrt{(1+ak^2)/(1+bk^2)}$, $\alpha\in\{T,L\}$, gives
+\begin{equation}
+\frac{\partial\omega}{\partial k}
+= c_\alpha\,\frac{1+2ak^2+abk^4}{\sqrt{(1+ak^2)(1+bk^2)^3}},
+\qquad
+\frac{1}{k}\frac{\partial\omega}{\partial\phi}
+= c_\alpha\,\frac{k^2 a'(\phi)(1+bk^2)}{2\sqrt{(1+ak^2)(1+bk^2)^3}}.
+\label{eq:group_velocity_components}
+\end{equation}
+where
+\begin{equation}
+a'(\phi) = \frac{\partial a}{\partial\phi}
+= \frac{(l_2^2-l_1^2)\sin\bigl(2(\phi+\theta)\bigr)}{10}.
+\label{eq:a_prime}
+\end{equation}
+The steering angle $\delta$, the signed deviation of the energy-flow direction from the wave-vector direction, satisfies
+\begin{equation}
+\tan\delta =
+\frac{k^2 a'(\phi)(1+bk^2)}
+{2\left(1+2ak^2+abk^4\right)}.
+\label{eq:steering_angle}
+\end{equation}
+Consequences:
+\begin{itemize}
+  \item Zero steering for an isotropic length tensor ($a'(\phi)=0$).
+  \item Zero steering along principal directions ($\phi+\theta=0^\circ,90^\circ$), where $a'(\phi)=0$.
+  \item Identical steering angles for the transverse and longitudinal branches at the same wave vector, since $a$ and $a'$ are branch-independent.
+  \item Exact rotational covariance: rotating $\theta$ rotates the steering pattern without changing its continuous-angle peak magnitude.
+  \item The continuous-angle peak steering magnitude differs from sampled angular maxima (e.g. a $5^\circ$ grid), so reported peak values are sampling-dependent.
+\end{itemize}
+Using $k=\pi\bar{k}/L$ consistently, the steering angle is evaluated at the sampled normalised wavenumbers; angular sampling accounts for part of the difference between analytical and finite-element peak values, while any remaining discrepancy is unresolved. The group-velocity/energy-velocity equivalence applies to the lossless homogeneous plane-wave problem (see Appendix~\ref{app:energy_flux}).

@@ -1,0 +1,7 @@
+S03 Exact folded homogeneous Bloch spectrum output (CORRECTED, C1)
+======================================================================
+
+Case H: L=1.0, lambda=1.0, mu=1.0, rho=1.0
+l_iso=0.2, ell_i=0.2, c_T=1.000000, c_L=1.732051
+Polarisation: exactly 1 T + 1 L per reciprocal vector q
+

@@ -1,0 +1,127 @@
+==============================================================================
+S04  Exact 2-D dispersion relation (homogeneous anisotropic gradient solid)
+==============================================================================
+  python 3.11.2, sympy 1.14.0, numpy 2.4.6, mpmath 1.3.0
+
+1. Plane-wave reduction of the strong form (symbolic)
+  residual/phase, component 1 = -(-10*U1*ell_i**2*k1**2*omega**2*rho - 10*U1*ell_i**2*k2**2*omega**2*rho + U1*k1**4*l1sq*lambda*cos(theta)**2 + 2*U1*k1**4*l1sq*mu*cos(theta)**2 + U1*k1**4*l2sq*lambda*sin(theta)**2 + 2*U1*k1**4*l2sq*mu*sin(theta)**2 - U1*k1**3*k2*l1sq*lambda*sin(2*theta) - 2*U1*k1**3*k2*l1sq*mu*sin(2*theta) + U1*k1**3*k2*l2sq*lambda*sin(2*theta) + 2*U1*k1**3*k2*l2sq*mu*sin(2*theta) + U1*k1**2*k2**2*l1sq*lambda*sin(theta)**2 + 2*U1*k1**2*k2**2*l1sq*mu*sin(theta)**2 + U1*k1**2*k2**2*l1sq*mu*cos(theta)**2 + U1*k1**2*k2**2*l2sq*lambda*cos(theta)**2 + U1*k1**2*k2**2*l2sq*mu*sin(theta)**2 + 2*U1*k1**2*k2**2*l2sq*mu*cos(theta)**2 + 10*U1*k1**2*lambda + 20*U1*k1**2*mu - U1*k1*k2**3*l1sq*mu*sin(2*theta) + U1*k1*k2**3*l2sq*mu*sin(2*theta) + U1*k2**4*l1sq*mu*sin(theta)**2 + U1*k2**4*l2sq*mu*cos(theta)**2 + 10*U1*k2**2*mu - 10*U1*omega**2*rho + U2*k1**3*k2*l1sq*lambda*cos(theta)**2 + U2*k1**3*k2*l1sq*mu*cos(theta)**2 + U2*k1**3*k2*l2sq*lambda*sin(theta)**2 + U2*k1**3*k2*l2sq*mu*sin(theta)**2 - U2*k1**2*k2**2*l1sq*lambda*sin(2*theta) - U2*k1**2*k2**2*l1sq*mu*sin(2*theta) + U2*k1**2*k2**2*l2sq*lambda*sin(2*theta) + U2*k1**2*k2**2*l2sq*mu*sin(2*theta) + U2*k1*k2**3*l1sq*lambda*sin(theta)**2 + U2*k1*k2**3*l1sq*mu*sin(theta)**2 + U2*k1*k2**3*l2sq*lambda*cos(theta)**2 + U2*k1*k2**3*l2sq*mu*cos(theta)**2 + 10*U2*k1*k2*lambda + 10*U2*k1*k2*mu)/10
+  residual/phase, component 2 = -(U1*k1**3*k2*l1sq*lambda*cos(theta)**2 + U1*k1**3*k2*l1sq*mu*cos(theta)**2 + U1*k1**3*k2*l2sq*lambda*sin(theta)**2 + U1*k1**3*k2*l2sq*mu*sin(theta)**2 - U1*k1**2*k2**2*l1sq*lambda*sin(2*theta) - U1*k1**2*k2**2*l1sq*mu*sin(2*theta) + U1*k1**2*k2**2*l2sq*lambda*sin(2*theta) + U1*k1**2*k2**2*l2sq*mu*sin(2*theta) + U1*k1*k2**3*l1sq*lambda*sin(theta)**2 + U1*k1*k2**3*l1sq*mu*sin(theta)**2 + U1*k1*k2**3*l2sq*lambda*cos(theta)**2 + U1*k1*k2**3*l2sq*mu*cos(theta)**2 + 10*U1*k1*k2*lambda + 10*U1*k1*k2*mu - 10*U2*ell_i**2*k1**2*omega**2*rho - 10*U2*ell_i**2*k2**2*omega**2*rho + U2*k1**4*l1sq*mu*cos(theta)**2 + U2*k1**4*l2sq*mu*sin(theta)**2 - U2*k1**3*k2*l1sq*mu*sin(2*theta) + U2*k1**3*k2*l2sq*mu*sin(2*theta) + U2*k1**2*k2**2*l1sq*lambda*cos(theta)**2 + U2*k1**2*k2**2*l1sq*mu*sin(theta)**2 + 2*U2*k1**2*k2**2*l1sq*mu*cos(theta)**2 + U2*k1**2*k2**2*l2sq*lambda*sin(theta)**2 + 2*U2*k1**2*k2**2*l2sq*mu*sin(theta)**2 + U2*k1**2*k2**2*l2sq*mu*cos(theta)**2 + 10*U2*k1**2*mu - U2*k1*k2**3*l1sq*lambda*sin(2*theta) - 2*U2*k1*k2**3*l1sq*mu*sin(2*theta) + U2*k1*k2**3*l2sq*lambda*sin(2*theta) + 2*U2*k1*k2**3*l2sq*mu*sin(2*theta) + U2*k2**4*l1sq*lambda*sin(theta)**2 + 2*U2*k2**4*l1sq*mu*sin(theta)**2 + U2*k2**4*l2sq*lambda*cos(theta)**2 + 2*U2*k2**4*l2sq*mu*cos(theta)**2 + 10*U2*k2**2*lambda + 20*U2*k2**2*mu - 10*U2*omega**2*rho)/10
+  [PASS] strong-form residual equals the Christoffel form -F[mu k^2 U + (lambda+mu) k (k.U)] + rho w^2 (1+ell_i^2 k^2) U
+  [PASS] transverse polarisation k_perp is an eigenvector with eigenvalue F mu k^2
+  [PASS] longitudinal polarisation k is an eigenvector with eigenvalue F (lambda + 2 mu) k^2
+  [PASS] k_perp . k = 0 (orthogonal polarisations)
+  [PASS] residual vanishes for the transverse wave with omega^2 = c_T^2 k^2 (1 + k.L.k/10)/(1 + ell_i^2 k^2)
+  [PASS] residual vanishes for the longitudinal wave with omega^2 = c_L^2 k^2 (1 + k.L.k/10)/(1 + ell_i^2 k^2)
+  [PASS] transverse relation is not satisfied by the longitudinal polarisation (branches are distinct)
+  k.L.k = k1**2*l1sq*cos(theta)**2 + k1**2*l2sq*sin(theta)**2 - 2*k1*k2*l1sq*sin(theta)*cos(theta) + 2*k1*k2*l2sq*sin(theta)*cos(theta) + k2**2*l1sq*sin(theta)**2 + k2**2*l2sq*cos(theta)**2
+  omega_T^2 = (mu/rho) k^2 (1 + k.L.k/10)/(1 + ell_i^2 k^2)
+  omega_L^2 = ((lambda+2mu)/rho) k^2 (1 + k.L.k/10)/(1 + ell_i^2 k^2)
+  The polarisations are exactly transverse and longitudinal for every direction and every theta,
+  because (1/10) L_kl d_k d_l multiplies the whole isotropic Navier operator.
+
+2. Directional length l_eff (symbolic)
+  [PASS] l_eff^2 = l1^2 cos^2(phi+theta) + l2^2 sin^2(phi+theta)
+  [PASS] k.L.k = k^2 l_eff^2
+  d l_eff^2 / d phi = (-l1sq + l2sq)*sin(2*phi + 2*theta)
+
+3. Limits (symbolic)
+  [PASS] k -> 0: v_p -> c
+  [PASS] ell_i > 0, k -> inf: v_p -> c sqrt(a/b) = c l_eff/(sqrt(10) ell_i)
+  [PASS] ell_i = 0, k -> inf: v_p -> infinity
+  [PASS] ell_i = 0: v_p = c sqrt(1 + a k^2)
+  [PASS] l_iso -> 0 (a = 0): v_p = c sqrt(1/(1+b k^2)), classical when ell_i = 0 too
+  [PASS] cancellation a = b (l_eff^2/10 = ell_i^2): omega = c k exactly (non-dispersive)
+  [PASS] cancellation a = b: v_g = c
+  [PASS] isotropic AR = 1: l_eff^2 = l_iso^2 for all phi and theta
+
+4. Numerical checks of the dispersion relation
+  [PASS] 2000 random (AR, theta, phi, kbar): eigenvalues of the Christoffel matrix equal c^2 k^2 F/(1+ell_i^2 k^2)   max relative deviation 7.42e-16
+  [PASS] analytic group velocity equals the gradient of omega(k1,k2) (central differences, h = 1e-6)   max component deviation 2.22e-10
+  [PASS] steering angle atan[(domega/dphi)/(k domega/dk)] equals angle(v_g) - angle(k) on a 1 deg grid   max deviation 1.95e-08 deg
+  [PASS] AR = 1: steering angle is zero for every direction
+
+5. Comparisons with values printed in the manuscript (no FEM calculation is performed)
+  exact omega_bar_T(k=(0.31 pi/L, 0.22 pi/L), AR=1) = 1.1648553893289133395
+  Table 10, 16x16 mesh: 1.164855389383 (printed relative error 4.63e-11)
+  Table 10, 32x32 mesh: 1.164855389329 (printed relative error 2.48e-15)
+  |FE16 - exact|/exact = 4.643e-11 ; |FE32 - exact|/exact = 7.44e-14
+  [PASS] exact relation is consistent with the Table 10 16x16 value to the printed error 4.63e-11   computed 4.64e-11
+  [PASS] exact relation rounded to the 12 printed decimals equals the Table 10 32x32 value   exact 1.164855389328913, printed 1.164855389329, |difference| = 8.67e-14
+  [PASS] the Table 10 32x32 value is within the rounding of 12 decimals of the exact relation   |difference| = 8.67e-14
+  gradient-energy fraction at kbar=0.1 (AR=5, theta=0, l_eff^2=l1^2=0.2 m^2): 0.1970 %   (Section 7 prints 0.2 %)
+  [PASS] Section 7 energy fraction at kbar=0.1 reproduced (AR=5, theta=0)
+  gradient-energy fraction at kbar=1.0 (AR=5, theta=0, l_eff^2=l1^2=0.2 m^2): 16.4852 %   (Section 7 prints 16.49 %)
+  [PASS] Section 7 energy fraction at kbar=1.0 reproduced (AR=5, theta=0)
+  the same fraction with an energy coefficient 1/10 instead of 1/20 would be 28.30 % at kbar=1
+  [PASS] printed 16.49 % discriminates the energy coefficient 1/20 from 1/10
+  v_p(kbar=200) with micro-inertia   = 0.3163179   (Appendix A and Section 7 print 0.3163)
+  asymptote 1/sqrt(10)               = 0.3162278
+  relative difference                = 2.849e-04   (Table 4 prints 2.85e-4)
+  v_p(kbar=200) without micro-inertia = 39.75093   (Section 7 prints 39.75)
+  [PASS] v_p(kbar=200) rounds to 0.3163
+  [PASS] v_p(kbar=200) - asymptote = 2.85e-4 (Table 4)
+  [PASS] v_p(kbar=200) without micro-inertia rounds to 39.75
+  NOTE: 0.3163 and 39.75 are the values of the analytical relation at kbar = 200; a 16x16 BFS mesh
+        (h = L/16) has 0.16 elements per wavelength at kbar = 200 and cannot resolve that wave.
+
+6. Group-velocity steering on the ring |k| = 0.5 pi/L
+   The manuscript samples the ring every 5 deg and reports the maximum of |delta| on that grid.
+   Below: continuous peak, grid maximum, three-point parabola through the grid maximum,
+   and the rigid-shift rule phi*(theta) = psi* - theta (mod 90 deg) with psi = phi + theta.
+  AR=5:
+    continuous peak of |delta|           : 1.416204 deg at psi = 46.352 deg
+    5 deg grid maximum                   : 1.414628 deg at psi = 45 deg
+    parabola through the grid maximum    : 1.416149 deg at psi = 46.333 deg
+    manuscript (Table 7 and Section 6)   : 1.4146 deg
+    |grid maximum - manuscript|          : 2.79e-05 deg
+    (manuscript - continuous)/continuous : -0.113 %
+  [PASS] AR=5: the printed peak equals the 5 deg grid maximum of the exact relation within 5e-4 deg
+  [PASS] AR=5: the parabola through the grid maximum reproduces the continuous peak within 1e-3 deg
+    Table 7 lobe directions phi*(theta) against the rigid-shift rule (psi_grid - theta) mod 90:
+      theta= 0 deg: Table 7 45 deg, predicted 45 deg
+      theta=15 deg: Table 7 30 deg, predicted 30 deg
+      theta=30 deg: Table 7 15 deg, predicted 15 deg
+      theta=45 deg: Table 7  0 deg, predicted  0 deg
+      theta=60 deg: Table 7 75 deg, predicted 75 deg
+      theta=75 deg: Table 7 60 deg, predicted 60 deg
+      theta=90 deg: Table 7 45 deg, predicted 45 deg
+  [PASS] AR=5: the lobe location psi* and the peak are independent of theta (exact relation)   delta(phi;theta) = delta(phi+theta; 0) by construction
+  [PASS] AR=5: delta(phi;theta) = delta(phi+180deg;theta) (headless periodicity)
+  [PASS] AR=5: delta(phi;theta) = -delta(90deg-phi; 90deg-theta) (mirror relation, with sign change)   max |delta + delta_mirror| = 1.11e-15 deg
+  [PASS] AR=5: the unsigned equality delta(phi;theta) = +delta(90deg-phi; 90deg-theta) does NOT hold   max |delta - delta_mirror| = 2.832 deg
+  AR=10:
+    continuous peak of |delta|           : 2.794048 deg at psi = 47.663 deg
+    5 deg grid maximum                   : 2.784618 deg at psi = 50 deg
+    parabola through the grid maximum    : 2.794246 deg at psi = 47.650 deg
+    manuscript (Table 7 and Section 6)   : 2.7846 deg
+    |grid maximum - manuscript|          : 1.84e-05 deg
+    (manuscript - continuous)/continuous : -0.338 %
+  [PASS] AR=10: the printed peak equals the 5 deg grid maximum of the exact relation within 5e-4 deg
+  [PASS] AR=10: the parabola through the grid maximum reproduces the continuous peak within 1e-3 deg
+    Table 7 lobe directions phi*(theta) against the rigid-shift rule (psi_grid - theta) mod 90:
+      theta= 0 deg: Table 7 40 deg, predicted 50 deg   <-- differs by -10 deg
+      theta=15 deg: Table 7 35 deg, predicted 35 deg
+      theta=30 deg: Table 7 20 deg, predicted 20 deg
+      theta=45 deg: Table 7  5 deg, predicted  5 deg
+      theta=60 deg: Table 7 70 deg, predicted 80 deg   <-- differs by -10 deg
+      theta=75 deg: Table 7 55 deg, predicted 65 deg   <-- differs by -10 deg
+      theta=90 deg: Table 7 50 deg, predicted 50 deg
+  [PASS] AR=10: the lobe location psi* and the peak are independent of theta (exact relation)   delta(phi;theta) = delta(phi+theta; 0) by construction
+  [PASS] AR=10: delta(phi;theta) = delta(phi+180deg;theta) (headless periodicity)
+  [PASS] AR=10: delta(phi;theta) = -delta(90deg-phi; 90deg-theta) (mirror relation, with sign change)   max |delta + delta_mirror| = 2.22e-15 deg
+  [PASS] AR=10: the unsigned equality delta(phi;theta) = +delta(90deg-phi; 90deg-theta) does NOT hold   max |delta - delta_mirror| = 5.588 deg
+
+7. X-point frequencies quoted in Section 6 (AR = 5), exact relation at kbar = 1
+  theta=  0.0 deg: exact omega_bar_T(X) = 2.91081 (Section 6 prints 2.915), exact omega_bar_L(X) = 5.04168 (prints 5.05)
+  theta= 90.0 deg: exact omega_bar_T(X) = 2.67057 (Section 6 prints 2.672), exact omega_bar_L(X) = 4.62556 (prints 4.628)
+  [PASS] Section 6 X-point values agree with the exact relation to 0.2 % (T and L, both orientations)
+
+==============================================================================
+S04 verdict: ALL CHECKS PASS
+Items recorded for the audit (not pass/fail):
+  - steering AR=5: continuous peak 1.416204 deg (psi*=46.352); 5 deg grid maximum 1.414628 deg at psi=45; manuscript 1.4146 deg
+  - steering AR=10: continuous peak 2.794048 deg (psi*=47.663); 5 deg grid maximum 2.784618 deg at psi=50; manuscript 2.7846 deg
+  - Table 7 AR=10: phi* differs from the rigid-shift prediction at theta = [0, 60, 75] deg
+  - X-point theta=0.0: exact T 2.91081 / L 5.04168; manuscript 2.915 / 5.05
+  - X-point theta=90.0: exact T 2.67057 / L 4.62556; manuscript 2.672 / 4.628
+==============================================================================

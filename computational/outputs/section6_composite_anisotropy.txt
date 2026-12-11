@@ -1,0 +1,25 @@
+Section 6 Investigation A: Composite Anisotropy/Orientation
+============================================================
+
+Geometry: epoxy-YBCO composite, r0/L=0.30, L=1.0 m
+Matrix: isotropic epoxy. Inclusion: YBCO with optional anisotropy.
+Mesh: 16x16, N_GAUSS=4, N_SUB=4
+
+
+Isotropic YBCO (AR=1):
+----------------------------------------
+  Gamma: omega_3_bar=0.912885, omega_4_bar=1.456170, gap_bar=+0.543285, orth_dev=1.87e-09, max_rel_res=1.00e+00
+  X: omega_3_bar=1.225320, omega_4_bar=1.442957, gap_bar=+0.217637, orth_dev=1.60e-10, max_rel_res=2.16e-09
+  M: omega_3_bar=0.949255, omega_4_bar=1.507276, gap_bar=+0.558022, orth_dev=2.21e-11, max_rel_res=6.99e-09
+
+Anisotropic YBCO (AR=5, theta=0):
+----------------------------------------
+  Gamma: omega_3_bar=0.916818, omega_4_bar=1.440664, gap_bar=+0.523845, orth_dev=1.51e-01, max_rel_res=1.00e+00
+  X: omega_3_bar=1.231271, omega_4_bar=1.464311, gap_bar=+0.233040, orth_dev=1.30e-10, max_rel_res=4.78e-09
+  M: omega_3_bar=0.964785, omega_4_bar=1.513641, gap_bar=+0.548856, orth_dev=2.86e-10, max_rel_res=2.66e-09
+
+Anisotropic YBCO (AR=5, theta=45):
+----------------------------------------
+  Gamma: omega_3_bar=0.921441, omega_4_bar=1.460662, gap_bar=+0.539221, orth_dev=6.14e-01, max_rel_res=9.99e-01
+  X: omega_3_bar=1.233326, omega_4_bar=1.453473, gap_bar=+0.220147, orth_dev=7.42e-11, max_rel_res=3.77e-08
+  M: omega_3_bar=0.966511, omega_4_bar=1.508026, gap_bar=+0.541515, orth_dev=8.64e-11, max_rel_res=3.03e-09

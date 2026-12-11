@@ -1,0 +1,225 @@
+Section 5 Verification: Case C (Epoxy-YBCO Composite, Sparse Solver)
+======================================================================
+
+Description: Epoxy-YBCO composite (Case C)
+Unit cell size L = 1.0
+
+Frequency scale verification:
+  cT_matrix = 1138.407651
+  pi * cT / L = 3576.413112
+  JSON frequency_scale = 3576.4
+  Ratio = 1.000004
+  Non-dimensional: omega_bar = omega * L / (cT_matrix * pi)
+
+----------------------------------------------------------------------
+Mass-Orthonormalization (Löwdin symmetric orthogonalization)
+----------------------------------------------------------------------
+Sparse eigenvectors are post-processed to enforce Zᴴ M Z = I.
+This handles degenerate/nearly-degenerate eigenvalues where
+eigsh shift-invert returns non-orthogonal vectors within a cluster.
+
+----------------------------------------------------------------------
+Inclusion Area Convergence
+----------------------------------------------------------------------
+  N= 4: area_num=0.29687500, area_exact=0.28274334, rel_err=4.998e-02
+  N= 8: area_num=0.27734375, area_exact=0.28274334, rel_err=1.910e-02
+  N=16: area_num=0.28320312, area_exact=0.28274334, rel_err=1.626e-03
+  N=32: area_num=0.28247070, area_exact=0.28274334, rel_err=9.643e-04
+  Exact circle area: 0.28274334
+
+----------------------------------------------------------------------
+Subcell Refinement at N=16 (X point)
+----------------------------------------------------------------------
+  n_sub=4: omega=['2235.3', '2877.5', '4382.2', '5160.6', '5408.4', '5750.4'], ZᴴMZ dev=7.41e-11
+  n_sub=8: omega=['2234.1', '2873.0', '4375.8', '5153.2', '5399.2', '5743.0'], ZᴴMZ dev=5.20e-11
+
+----------------------------------------------------------------------
+Gap Width Estimation
+----------------------------------------------------------------------
+Primary gap: Bands 3-4 (1-indexed), Δ = min(ω₄) - max(ω₃)
+Secondary: Bands 2-3, Δ = min(ω₃) - max(ω₂) (transparency)
+
+  N= 4: Bands 3-4: max(ω₃)=4783.791081, min(ω₄)=5585.113376, Δ=+801.322294
+           Bands 2-3: max(ω₂)=3710.190308, min(ω₃)=3517.739603, Δ=-192.450705
+  N= 8: Bands 3-4: max(ω₃)=4458.740087, min(ω₄)=5252.451812, Δ=+793.711725
+           Bands 2-3: max(ω₂)=3449.565481, min(ω₃)=3279.541005, Δ=-170.024476
+  N=16: Bands 3-4: max(ω₃)=4382.249307, min(ω₄)=5160.609529, Δ=+778.360222
+           Bands 2-3: max(ω₂)=3394.927014, min(ω₃)=3201.796379, Δ=-193.130635
+  N=32: Bands 3-4: max(ω₃)=4332.070686, min(ω₄)=5098.764027, Δ=+766.693341
+           Bands 2-3: max(ω₂)=3351.833151, min(ω₃)=3156.611387, Δ=-195.221763
+
+  NOTE: The Bands 3-4 gap is positive at all mesh sizes but
+  NOT yet converged — it narrows with mesh refinement.
+  No converged gap width is claimed.
+
+----------------------------------------------------------------------
+Mesh Convergence Results
+----------------------------------------------------------------------
+
+  Mesh 4x4 (full DOFs = 200)
+    Gamma    (kx=0.0000, ky=0.0000):
+      omega = ['0.000161', '0.000848', '3615.401810', '5628.692656', '5934.933347', '5934.933347', '6516.130148', '6592.948694']
+      omega_bar = ['0.000000', '0.000000', '1.010902', '1.573837', '1.659465', '1.659465', '1.821974', '1.843453']
+      max_rel_residual = 5.194e-14
+      max_abs_residual_zero = 8.498e-06
+      ZᴴMZ deviation = 4.441e-16
+      ZᴴMZ max off-diag = 4.183e-16
+      n_zero_modes = 2
+      solver = dense
+      has_inf_or_nan = False
+    X        (kx=3.1416, ky=0.0000):
+      omega = ['2359.305186', '3117.036359', '4783.791081', '5597.377202', '5878.718637', '5999.212420', '6542.107658', '6630.904369']
+      omega_bar = ['0.659685', '0.871554', '1.337595', '1.565081', '1.643747', '1.677438', '1.829237', '1.854066']
+      max_rel_residual = 1.042e-13
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 4.441e-16
+      ZᴴMZ max off-diag = 3.143e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    M        (kx=3.1416, ky=3.1416):
+      omega = ['2725.599369', '3710.190308', '3710.190308', '5585.113376', '6106.695614', '6106.695614', '6552.141688', '6564.192701']
+      omega_bar = ['0.762104', '1.037405', '1.037405', '1.561652', '1.707492', '1.707492', '1.832043', '1.835412']
+      max_rel_residual = 8.421e-14
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 6.700e-16
+      ZᴴMZ max off-diag = 6.700e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    Generic  (kx=1.1624, ky=0.6597):
+      omega = ['1491.352475', '2830.553975', '3517.739603', '5615.675324', '5918.726795', '5964.091119', '6526.585737', '6540.203253']
+      omega_bar = ['0.416997', '0.791451', '0.983594', '1.570198', '1.654934', '1.667618', '1.824897', '1.828705']
+      max_rel_residual = 2.606e-13
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 9.040e-16
+      ZᴴMZ max off-diag = 9.040e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+
+  Mesh 8x8 (full DOFs = 648)
+    Gamma    (kx=0.0000, ky=0.0000):
+      omega = ['0.000634', '0.001017', '3349.451845', '5294.155024', '5294.155024', '5461.318584', '5907.490138', '5907.490138']
+      omega_bar = ['0.000000', '0.000000', '0.936539', '1.480297', '1.480297', '1.527038', '1.651792', '1.651792']
+      max_rel_residual = 1.452e-13
+      max_abs_residual_zero = 2.815e-05
+      ZᴴMZ deviation = 4.441e-16
+      ZᴴMZ max off-diag = 3.886e-16
+      n_zero_modes = 2
+      solver = dense
+      has_inf_or_nan = False
+    X        (kx=3.1416, ky=0.0000):
+      omega = ['2268.157404', '2940.808493', '4458.740087', '5252.451812', '5434.601826', '5778.737172', '5944.099017', '5965.836642']
+      omega_bar = ['0.634199', '0.822279', '1.246707', '1.468637', '1.519568', '1.615791', '1.662028', '1.668106']
+      max_rel_residual = 4.621e-13
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 6.661e-16
+      ZᴴMZ max off-diag = 5.863e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    M        (kx=3.1416, ky=3.1416):
+      omega = ['2685.142520', '3449.565481', '3449.565481', '5416.952047', '5587.105371', '5860.813080', '5860.813080', '6062.378812']
+      omega_bar = ['0.750792', '0.964532', '0.964532', '1.514633', '1.562209', '1.638741', '1.638741', '1.695100']
+      max_rel_residual = 2.740e-13
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 8.257e-16
+      ZᴴMZ max off-diag = 8.257e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+    Generic  (kx=1.1624, ky=0.6597):
+      omega = ['1400.575235', '2719.810127', '3279.541005', '5314.111563', '5374.545991', '5450.714036', '5893.519530', '5916.729838']
+      omega_bar = ['0.391615', '0.760485', '0.916992', '1.485877', '1.502775', '1.524073', '1.647886', '1.654375']
+      max_rel_residual = 1.932e-12
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 7.079e-16
+      ZᴴMZ max off-diag = 7.079e-16
+      n_zero_modes = 0
+      solver = dense
+      has_inf_or_nan = False
+
+  Mesh 16x16 (full DOFs = 2312)
+    Gamma    (kx=0.0000, ky=0.0000):
+      omega = ['0.000000', '0.000000', '3264.852385', '5207.864693', '5207.864693', '5431.514138', '5870.390949', '5870.390950']
+      omega_bar = ['0.000000', '0.000000', '0.912885', '1.456170', '1.456170', '1.518704', '1.641419', '1.641419']
+      max_rel_residual = 4.556e-10
+      max_abs_residual_zero = 1.033e-03
+      ZᴴMZ deviation = 2.186e-09
+      ZᴴMZ max off-diag = 2.186e-09
+      n_zero_modes = 2
+      solver = sparse
+      has_inf_or_nan = False
+    X        (kx=3.1416, ky=0.0000):
+      omega = ['2235.326984', '2877.478557', '4382.249307', '5160.609529', '5408.402769', '5750.427101', '5899.709241', '5906.076630']
+      omega_bar = ['0.625019', '0.804571', '1.225320', '1.442957', '1.512242', '1.607876', '1.649616', '1.651397']
+      max_rel_residual = 1.803e-09
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 1.091e-10
+      ZᴴMZ max off-diag = 1.091e-10
+      n_zero_modes = 0
+      solver = sparse
+      has_inf_or_nan = False
+    M        (kx=3.1416, ky=3.1416):
+      omega = ['2645.627975', '3394.927014', '3394.927014', '5390.642555', '5484.853484', '5829.578473', '5829.578473', '6017.012640']
+      omega_bar = ['0.739743', '0.949255', '0.949255', '1.507276', '1.533619', '1.630007', '1.630007', '1.682415']
+      max_rel_residual = 2.763e-09
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 2.601e-11
+      ZᴴMZ max off-diag = 2.601e-11
+      n_zero_modes = 0
+      solver = sparse
+      has_inf_or_nan = False
+    Generic  (kx=1.1624, ky=0.6597):
+      omega = ['1377.217462', '2681.998865', '3201.796379', '5229.741169', '5292.653957', '5422.042861', '5855.974043', '5878.025465']
+      omega_bar = ['0.385083', '0.749913', '0.895254', '1.462287', '1.479878', '1.516056', '1.637387', '1.643553']
+      max_rel_residual = 1.718e-10
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 1.705e-10
+      ZᴴMZ max off-diag = 1.705e-10
+      n_zero_modes = 0
+      solver = sparse
+      has_inf_or_nan = False
+
+  Mesh 32x32 (full DOFs = 8712)
+    Gamma    (kx=0.0000, ky=0.0000):
+      omega = ['0.000000', '0.010629', '3217.282947', '5151.950150', '5151.950155', '5398.581699', '5838.989454', '5838.989461']
+      omega_bar = ['0.000000', '0.000003', '0.899584', '1.440536', '1.440536', '1.509496', '1.632638', '1.632638']
+      max_rel_residual = 8.095e-08
+      max_abs_residual_zero = 1.462e-02
+      ZᴴMZ deviation = 1.418e-07
+      ZᴴMZ max off-diag = 1.418e-07
+      n_zero_modes = 2
+      solver = sparse
+      has_inf_or_nan = False
+    X        (kx=3.1416, ky=0.0000):
+      omega = ['2218.400057', '2838.710523', '4332.070686', '5098.764027', '5378.286327', '5721.233738', '5864.475845', '5875.312783']
+      omega_bar = ['0.620286', '0.793731', '1.211289', '1.425664', '1.503821', '1.599713', '1.639765', '1.642795']
+      max_rel_residual = 1.442e-08
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 1.774e-10
+      ZᴴMZ max off-diag = 1.774e-10
+      n_zero_modes = 0
+      solver = sparse
+      has_inf_or_nan = False
+    M        (kx=3.1416, ky=3.1416):
+      omega = ['2620.332583', '3351.833151', '3351.833151', '5359.562225', '5426.499214', '5798.969079', '5798.969079', '5978.652850']
+      omega_bar = ['0.732671', '0.937205', '0.937205', '1.498586', '1.517302', '1.621448', '1.621448', '1.671690']
+      max_rel_residual = 8.511e-09
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 4.689e-11
+      ZᴴMZ max off-diag = 4.689e-11
+      n_zero_modes = 0
+      solver = sparse
+      has_inf_or_nan = False
+    Generic  (kx=1.1624, ky=0.6597):
+      omega = ['1360.044641', '2658.737438', '3156.611387', '5174.101496', '5240.216862', '5390.086513', '5824.163991', '5846.032281']
+      omega_bar = ['0.380282', '0.743409', '0.882619', '1.446729', '1.465216', '1.507121', '1.628493', '1.634608']
+      max_rel_residual = 1.826e-09
+      max_abs_residual_zero = 0.000e+00
+      ZᴴMZ deviation = 1.852e-09
+      ZᴴMZ max off-diag = 1.852e-09
+      n_zero_modes = 0
+      solver = sparse
+      has_inf_or_nan = False

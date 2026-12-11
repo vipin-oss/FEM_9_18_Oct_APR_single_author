@@ -1,0 +1,85 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{url}
+\begin{document}
+\section*{Stage 2 record --- Section 2 revision}
+
+\textbf{File changed:} \texttt{sections/sec02\_continuum.tex} only.
+
+\textbf{Branch:} \texttt{arena/7c507f8d-fem-9-18-oct-apr-single-author}, from \texttt{main} at \texttt{eed5c8a}; working tree at \texttt{94a8a76}.
+
+\textbf{Status:} Targeted corrections C1--C7 complete; 10-PDF review build passes.
+
+\subsection*{Size}
+
+No existing label is renamed or removed, so nothing outside Section 2 needs a cross-reference update.
+
+\subsection*{Targeted corrections applied (C1--C7)}
+
+\textbf{C1 --- Sign error in \texttt{eq:elastic\_boundary\_work}:} Negative sign inserted before bulk integral in first variation of strain energy. Wording corrected from "after one integration by parts" to "after two integrations by parts". Independent regression test added. Boundary contribution, governing equations and weak formulation unchanged.
+
+\textbf{C2 --- Notation collision:} Branch index \texttt{b} $\rightarrow$ $\alpha\in\{T,L\}$ in $\omega_\alpha$, $c_\alpha$, $v_{\alpha,\infty}$. Scalar coefficients $a$ and $b$ retained. Applied to phase velocity, high-wavenumber limit, group-velocity equations.
+
+\textbf{C3 --- Admissibility conditions:} $\rho>0$ and $\ell_{\mathrm{i}}\ge0$ explicitly stated. Positive definiteness clarified; rigid-body modes acknowledged. "Four useful physical limits" $\rightarrow$ "the following limiting cases and symmetry relation" (five entries).
+
+\textbf{C4 --- Constitutive normalisation and literature attribution:} 1/10 described as adopted constitutive normalisation; Gupta/Rezk retained as background only (not equation-verified). Geometric second moment $l_i^2/5$ and constitutive normalisation 1/10 stated as distinct, not equated. No complete averaging derivation claimed. $\mathbf{L}_0$ = in-plane principal tensor, $\mathbf{L}(\theta)$ = rotated representation. Defensive reviewer-response-style wording removed.
+
+\textbf{C5 --- Phase-velocity monotonicity:} Added $v_p = c_\alpha\sqrt{(1+ak^2)/(1+bk^2)}$ (eq:phase\_velocity) and derivative (eq:phase\_velocity\_derivative). For $k>0$: $a>b$ increasing, $a=b$ constant, $a<b$ decreasing. Limiting cases checked.
+
+\textbf{C6 --- Steering and energy-flow interpretation:} Group-velocity/steering formulas preserved. Signed steering angle defined consistently. Energy-velocity/group-velocity equivalence stated for lossless homogeneous plane-wave problem (Appendix B reference). Residuals attributed to angular sampling (5deg grid); unexplained residual distinguished from sampling effect. "Not to a different constitutive law" removed; FEM discretisation attribution removed.
+
+\textbf{C7 --- Final concise academic editing:} Redundant phrase removed. No general rewrite; no additional equations beyond C5.
+
+\subsection*{Edits applied (detailed)}
+
+\begin{enumerate}
+\item l. 5 --- missing space: \texttt{l.For} $\rightarrow$ \texttt{l. For}.
+\item l. 25 --- 1/10 factor: Rewritten per C4 --- distinct quantities, no averaging derivation claim, $\mathbf{L}_0$ vs $\mathbf{L}(\theta)$ clarification.
+\item After Eq. \texttt{eq:eigenvalues\_invariant} --- new Eq. \texttt{eq:l\_eff\_projection}: directional projection of $\mathbf{L}(\theta)$ on unit wave direction.
+\item Mindlin Form-II law: added \texttt{\textbackslash cite\{mindlineshel1968\}} attribution.
+\item Stability sentence: \texttt{3*lambda+2*mu>0} $\rightarrow$ \texttt{lambda+mu>0}, plane-strain restriction.
+\item After Eq. \texttt{eq:strong\_form} --- new Eq. \texttt{eq:strong\_form\_general}: variable-rho/variable-li balance for Case C two-phase cell.
+\item Boundary operators: Eq. \texttt{eq:traction\_def} defines $M_{il}$ and $p_i^{\mathrm{el}}$; new Eq. \texttt{eq:corner\_force}; new Eq. \texttt{eq:weak\_form}; interface conditions stated.
+\item C1 sign correction: \texttt{eq:elastic\_boundary\_work} bulk term sign corrected; "two integrations by parts" wording.
+\item C2 notation collision: \texttt{b} branch index $\rightarrow$ $\alpha\in\{T,L\}$ throughout dispersion/cancellation/group-velocity discussion.
+\item C3 admissibility: $\rho>0$ added; "four limits" $\rightarrow$ "five limiting cases and symmetry relation".
+\item C4 literature attribution: 1/10 paragraph rewritten; $\mathbf{L}_0$/$\mathbf{L}(\theta)$ clarified.
+\item C5 phase-velocity monotonicity: New eq:phase\_velocity and eq:phase\_velocity\_derivative; monotonicity conditions; limiting cases.
+\item C6 steering/energy-flow: Residual attribution clarified; FEM discretisation attribution removed; "not to a different constitutive law" removed.
+\item C7 editing: Redundant phrase "not points constrained to lie on the principal directions" removed.
+\end{enumerate}
+
+\subsection*{Cross-references outside Section 2 (unchanged, unaffected)}
+
+\begin{itemize}
+\item \texttt{sections/sec01\_intro.tex} l. 6 $\rightarrow$ \texttt{sec:continuum}.
+\item \texttt{sections/appB\_energy\_flux.tex} ll. 11, 31 $\rightarrow$ \texttt{eq:strain\_energy\_W}, \texttt{eq:kinetic\_energy\_T}, \texttt{eq:strong\_form}.
+\end{itemize}
+
+\subsection*{Consistency with already-verified Stage 2 scripts}
+
+\begin{itemize}
+\item S01 (\texttt{review/stage02/scripts/s01\_length\_tensor.py}, rc=0): matches \texttt{eq:l\_eff\_projection} and \texttt{eq:volume\_equivalent}.
+\item S02 (\texttt{.../s02\_kinematics\_constitutive.py}, rc=0, 32 checks): matches rewritten stability sentence and \texttt{eq:double\_stress}.
+\item S03 (\texttt{.../s03\_variational\_boundary.py}, rc=0, 20 checks): matches boundary-operator subsection.
+\item S04 (\texttt{.../s04\_dispersion.py}, rc=0, 44 checks): matches \texttt{eq:dispersion\_T}/\texttt{eq:dispersion\_L}.
+\end{itemize}
+
+\subsection*{Decisions}
+
+\begin{itemize}
+\item No \texttt{\textbackslash cite} beyond the three added; \texttt{references\_IJES.bib} (71 entries) is not modified.
+\item Downstream items (S07/S08 findings: sec06 l.21, Figure 8, Table 5, Table 8) recorded in \texttt{S02\_Downstream\_Items.md}, not patched.
+\item Critical Numerical Issues (Issue A--D) preserved in \texttt{Critical\_Numerical\_Issues.md}; not marked resolved.
+\item Introduction replacement sentence prepared but NOT applied (awaiting author approval).
+\item Appendix A/B/Section 6 corrections prepared but NOT applied (awaiting author approval).
+\end{itemize}
+
+\textbf{STAGE 2 --- FINAL TARGETED CORRECTIONS COMPLETE. AWAITING INDEPENDENT CHATGPT APPROVAL.}
+
+\end{document}
