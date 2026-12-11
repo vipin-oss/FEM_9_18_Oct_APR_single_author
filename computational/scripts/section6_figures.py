@@ -132,7 +132,7 @@ def make_fig6():
 
         ax.set_xticks(x_positions)
         ax.set_xticklabels(x_labels, fontsize=10)
-        ax.set_ylabel(r'$\omega$ (rad/s)', fontsize=10)
+        ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
         ax.set_title(f'{label}\nCase H: $L={L}$, $c_T={cT:.3f}$, $c_L={cL:.3f}$',
                      fontsize=10)
         ax.grid(True, alpha=0.3)
@@ -181,8 +181,8 @@ def make_fig8():
     ax.plot(thetas, wT_X, 'b-', linewidth=2, label='Transverse (fundamental)')
     ax.plot(thetas, wL_X, 'r-', linewidth=2, label='Longitudinal (fundamental)')
     ax.set_xlabel(r'$\theta$ (deg)', fontsize=10)
-    ax.set_ylabel(r'$\omega$ at X (rad/s)', fontsize=10)
-    ax.set_title('AR=5, X point ($k=\pi/L, 0$)', fontsize=10)
+    ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
+    ax.set_title(r'AR=5, X point ($\bar{k}=0.5$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
     # Mark endpoint values
@@ -198,8 +198,8 @@ def make_fig8():
     ax.plot(thetas, wT_M, 'b-', linewidth=2, label='Transverse (fundamental)')
     ax.plot(thetas, wL_M, 'r-', linewidth=2, label='Longitudinal (fundamental)')
     ax.set_xlabel(r'$\theta$ (deg)', fontsize=10)
-    ax.set_ylabel(r'$\omega$ at M (rad/s)', fontsize=10)
-    ax.set_title('AR=5, M point ($k=\pi/L, \pi/L$)', fontsize=10)
+    ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
+    ax.set_title(r'AR=5, M point ($\bar{k}=\sqrt{2}/2$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
 
@@ -235,8 +235,8 @@ def make_fig9():
     ax.plot(ARs, wT_X, 'b-', linewidth=2, label='Transverse')
     ax.plot(ARs, wL_X, 'r-', linewidth=2, label='Longitudinal')
     ax.set_xlabel('Aspect ratio AR', fontsize=10)
-    ax.set_ylabel(r'$\omega$ at X (rad/s)', fontsize=10)
-    ax.set_title(f'theta=45°, X point', fontsize=10)
+    ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
+    ax.set_title(r'theta=45°, X point ($\bar{k}=0.5$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
 
@@ -245,8 +245,8 @@ def make_fig9():
     ax.plot(ARs, wT_M, 'b-', linewidth=2, label='Transverse')
     ax.plot(ARs, wL_M, 'r-', linewidth=2, label='Longitudinal')
     ax.set_xlabel('Aspect ratio AR', fontsize=10)
-    ax.set_ylabel(r'$\omega$ at M (rad/s)', fontsize=10)
-    ax.set_title(f'theta=45°, M point', fontsize=10)
+    ax.set_ylabel(r'$\bar{\omega}$', fontsize=10)
+    ax.set_title(r'theta=45°, M point ($\bar{k}=\sqrt{2}/2$)', fontsize=10)
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=9)
 
