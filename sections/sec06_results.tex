@@ -40,7 +40,7 @@ At $\theta=45^\circ$, the aspect-ratio sweep in Figure~\ref{fig:ar_sweep} change
 No homogeneous configuration has a complete band gap. Table~\ref{tab:gap_summary} gives the directional and complete-gap measures, with mesh changes in Appendix~\ref{app:numerical_checks}. All directional separations are sampled, exploratory quantities from finite wave-vector sampling; they are not fully converged and are not Bragg gaps. The continuous-domain investigation (Section~\ref{sec:bloch}) found 41 touching configurations and one overlapping configuration (AR=10, theta=0) among the 42 sampled designs.
 
 \subsection{Sampling convergence of the directional separation}
-The directional separation $\Delta_{GX}$ is a sampled quantity that depends on the wave-vector grid used to evaluate it. Among the 42 sampled Case-H designs, the largest 41-point sampled value is $0.0677$ at $(\theta,\mathrm{AR})=(0^\circ,7)$. Refinement of the wave-vector sampling reduces this value: $0.0186$ at 81 points and $\approx 0.0003$ at 5121 points, where the continuous-domain result is touching. The dependence on aspect ratio is not monotone because both the transverse and longitudinal branches share the same dispersion factor $F(k)=(1+ak^2)/(1+bk^2)$; the separation between them arises from the different classical wave speeds $c_T$ and $c_L$, not from branch-dependent dispersion.
+The directional separation $\Delta_{GX}$ is a sampled quantity that depends on the wave-vector grid used to evaluate it. Among the 42 sampled Case-H designs, the largest 41-point sampled value is $0.0677$ at $(\theta,\mathrm{AR})=(0^\circ,7)$. Refinement of the wave-vector sampling reduces this value: $0.0186$ at 81 points and $\approx 0.0003$ at 5121 points, where the continuous-domain result is touching. The dependence on aspect ratio is not monotone because the effective gradient length projection $l_{\mathrm{eff}}(\phi,\theta)$ changes with orientation and aspect ratio; the separation between the transverse and longitudinal branches arises from the different classical wave speeds $c_T$ and $c_L$, not from branch-dependent dispersion.
 
 The sampled directional separation should be read as a sampling-resolution illustration, not as a converged physical gap or optimisation result. No homogeneous configuration has a complete band gap: the continuous-domain analysis found 41 touching configurations and one overlapping configuration (AR=10, $\theta=0^\circ$) among the 42 sampled designs.
 
@@ -98,11 +98,4 @@ On the constant-wavenumber ring $\bar{k}=|\mathbf{k}|L/\pi=0.5$ anisotropy cause
 \label{fig:ifc_wave_steering}
 \end{figure*}
 
-The orientation sweep uses $\theta=0^\circ,15^\circ,\ldots,90^\circ$ at $\mathrm{AR}=5$ and $10$ (Figure~\ref{fig:s7_steering_sweep}). Directions are sampled every $5^\circ$ along the wavenumber ring; the continuous maxima differ slightly from the sampled maxima.
 
-\begin{figure*}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/fig14_s7_steering_sweep.pdf}
-\caption{Orientation-dependent steering on $\bar{k}=|\mathbf{k}|L/\pi=0.5$. (a) Peak deviation and lobe direction for $\mathrm{AR}=5,10$. (b) Mirrored deviation fields at $\theta=0^\circ$ and $90^\circ$. Sampled peak values are resolution-dependent; continuous maxima differ slightly from sampled maxima.}
-\label{fig:s7_steering_sweep}
-\end{figure*}
