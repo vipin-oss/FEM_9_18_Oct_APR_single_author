@@ -1,0 +1,37 @@
+{
+  "mesh_results": [
+    {
+      "N": 4,
+      "computed_omega": 1.1648554069080304,
+      "exact_omega": 1.1648553893289133,
+      "rel_error": 1.5091244125197238e-08,
+      "solver": "dense"
+    },
+    {
+      "N": 8,
+      "computed_omega": 1.1648553902126424,
+      "exact_omega": 1.1648553893289133,
+      "rel_error": 7.586599143570637e-10,
+      "solver": "dense"
+    },
+    {
+      "N": 16,
+      "computed_omega": 1.1648553893802747,
+      "exact_omega": 1.1648553893289133,
+      "rel_error": 4.409247712662753e-11,
+      "solver": "dense"
+    },
+    {
+      "N": 32,
+      "computed_omega": 1.1648553893152145,
+      "exact_omega": 1.1648553893289133,
+      "rel_error": 1.1760103427204754e-11,
+      "solver": "sparse"
+    }
+  ],
+  "exact_omega": 1.1648553893289133,
+  "convergence_rates": {
+    "p_4_8": 4.314114625178631,
+    "p_8_16": 4.104848876113477
+  }
+}

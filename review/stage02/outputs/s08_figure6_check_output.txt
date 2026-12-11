@@ -1,0 +1,97 @@
+/tmp/pdftools/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+==============================================================================
+S08  Figure 6 against the exact relation of Section 2
+==============================================================================
+  python 3.11.2, numpy 2.4.6, PyMuPDF PyMuPDF 2.2: Python bindings for the MuPDF 1.28.6 library.
+
+1. Exact plane-wave spectrum along Gamma-X-M-Gamma
+    case          bands 1-4 at X                    bands 1-4 at M                    L(0,0) at X   L(0,0) at M
+    isotropic     [2.7121 2.7121 2.7121 2.7121]  [3.4498 3.4498 3.4498 3.4498]  4.6975        5.9752
+    AR10_th0      [3.1416 3.1416 3.1416 3.1416]  [3.9279 3.9279 3.9279 3.9279]  5.4414        6.8033
+    AR10_th45     [2.9132 2.9132 2.9132 2.9132]  [3.3343 3.3343 3.3343 3.3343]  5.0458        5.7751
+
+2. Geometry and curves read from the PDF
+  [PASS] each panel has 4 vertical grid lines (Gamma, X, M, Gamma) and 6 horizontal ones (0, ..., 5)   x [34.29, 100.73, 167.17, 261.13] y [27.64, 62.75, 97.85, 132.95, 168.06, 203.16]; x [276.8, 343.24, 409.68, 503.64] y [27.64, 62.75, 97.85, 132.95, 168.06, 203.16]
+  [PASS] panel (a): four dashed black and four solid blue curves; panel (b): four dashed black and four solid red curves   panel (a) ['black dashed', 'black dashed', 'black dashed', 'black dashed', 'blue solid', 'blue solid', 'blue solid', 'blue solid']; panel (b) ['black dashed', 'black dashed', 'black dashed', 'black dashed', 'red solid', 'red solid', 'red solid', 'red solid']
+  [PASS] every curve has 3N + 1 = 121 points (40 intervals per leg, Table 8)
+  [PASS] the path coordinate of every point is j/40, j = 0..120   largest deviation 5.6e-05
+
+3. Which mode does each curve follow?
+    panel (a) black dashed isotropic  max dev 1.1e-04 | G-X: T(0,0) [0] -> L(0,0) [1-37] -> T(0,-1) [38-40] | X-M: T(0,-1) [0-39] -> T(0,0) [40] | M-G: T(0,0) [0-40]
+    panel (a) black dashed isotropic  max dev 1.1e-04 | G-X: T(0,0) [0-40] | X-M: T(0,0) [0-40] | M-G: T(0,0) [0] -> T(-1,-1) [1-15] -> L(0,0) [16-39] -> T(0,0) [40]
+    panel (a) black dashed isotropic  max dev 6.5e-05 | G-X: T(-1,0) [0] -> T(0,-1) [1-40] | X-M: T(0,-1) [0-39] -> T(0,0) [40] | M-G: T(0,0) [0] -> T(-1,0) [1-40]
+    panel (a) black dashed isotropic  max dev 6.5e-05 | G-X: T(-1,0) [0-39] -> T(0,0) [40] | X-M: T(0,0) [0-40] | M-G: T(0,0) [0] -> T(-1,0) [1-40]
+    panel (a) blue solid   AR10_th0   max dev 1.1e-04 | G-X: T(0,0) [0] -> L(0,0) [1-33] -> T(0,-1) [34-40] | X-M: T(0,-1) [0-39] -> T(0,0) [40] | M-G: T(0,0) [0] -> T(-1,0) [1-16] -> T(0,1) [17-39] -> T(0,-1) [40]
+    panel (a) blue solid   AR10_th0   max dev 1.1e-04 | G-X: T(0,0) [0-40] | X-M: T(0,0) [0-40] | M-G: T(0,0) [0] -> T(0,-1) [1-40]
+    panel (a) blue solid   AR10_th0   max dev 1.1e-04 | G-X: T(0,-1) [0-40] | X-M: T(0,-1) [0-39] -> T(0,0) [40] | M-G: T(0,0) [0-40]
+    panel (a) blue solid   AR10_th0   max dev 1.0e-04 | G-X: T(0,-1) [0-25] -> T(-1,0) [26-39] -> T(0,0) [40] | X-M: T(0,0) [0-40] | M-G: T(0,0) [0] -> T(-1,-1) [1-11] -> T(0,1) [12-13] -> L(0,0) [14-39] -> T(0,0) [40]
+    panel (b) black dashed isotropic  max dev 1.1e-04 | G-X: T(0,0) [0] -> L(0,0) [1-37] -> T(0,-1) [38-40] | X-M: T(0,-1) [0-39] -> T(0,0) [40] | M-G: T(0,0) [0-40]
+    panel (b) black dashed isotropic  max dev 1.1e-04 | G-X: T(0,0) [0-40] | X-M: T(0,0) [0-40] | M-G: T(0,0) [0] -> T(-1,-1) [1-15] -> L(0,0) [16-39] -> T(0,0) [40]
+    panel (b) black dashed isotropic  max dev 6.5e-05 | G-X: T(-1,0) [0] -> T(0,-1) [1-40] | X-M: T(0,-1) [0-39] -> T(0,0) [40] | M-G: T(0,0) [0] -> T(-1,0) [1-40]
+    panel (b) black dashed isotropic  max dev 6.5e-05 | G-X: T(-1,0) [0-39] -> T(0,0) [40] | X-M: T(0,0) [0-40] | M-G: T(0,0) [0] -> T(-1,0) [1-40]
+    panel (b) red solid    AR10_th45  max dev 1.0e-03 | G-X: T(0,0) [0] -> L(0,0) [1-35] -> T(0,1) [36-40] | X-M: T(0,1) [0-12] -> T(1,1) [13-33] -> T(0,-1) [34-39] -> T(-1,0) [40] | M-G: T(-1,0) [0-18] -> T(1,1) [19-39] -> T(-1,-1) [40]
+    panel (b) red solid    AR10_th45  max dev 1.1e-04 | G-X: T(0,0) [0-40] | X-M: T(0,0) [0] -> T(-1,0) [1-40] | M-G: T(-1,0) [0-12] -> L(0,0) [13-39] -> T(0,0) [40]
+    panel (b) red solid    AR10_th45  max dev 1.4e-04 | G-X: T(-1,-1) [0] -> T(1,1) [1-12] -> T(-1,0) [13-39] -> T(0,0) [40] | X-M: T(0,0) [0-40] | M-G: T(0,0) [0-40]
+    panel (b) red solid    AR10_th45  max dev 8.7e-05 | G-X: T(-1,-1) [0-39] -> T(0,1) [40] | X-M: T(0,1) [0] -> T(-1,-1) [1-39] -> T(0,0) [40] | M-G: T(0,0) [0] -> T(-1,-1) [1-40]
+  [PASS] every plotted point lies on a plane-wave branch of the exact Section 2 relation for the case named in the legend   largest deviation 1.0e-03
+
+4. Are the plotted curves the frequency-ordered bands 1-4 of Sections 3-4?
+    panel (a) isotropic : plotted at Gamma [0.0, 0.0, 4.21, 4.21], at X [2.712, 2.712, 4.457, 4.457], at M [3.45, 3.45, 3.45, 3.45]; frequency-ordered bands 1-4 at X [2.712, 2.712, 2.712, 2.712], at M [3.45, 3.45, 3.45, 3.45]; L(0,0) at X 4.697
+  [FINDING] panel (a), isotropic: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [2.712, 2.712, 4.457, 4.457] while bands 1-4 are [2.712, 2.712, 2.712, 2.712] and the longitudinal branch L(0,0) is at 4.697; at Gamma they take [0.0, 0.0, 4.21, 4.21]
+    panel (a) AR10_th0  : plotted at Gamma [0.0, 0.0, 3.943, 3.943], at X [3.142, 3.142, 4.838, 4.838], at M [3.928, 3.928, 3.928, 3.928]; frequency-ordered bands 1-4 at X [3.142, 3.142, 3.142, 3.142], at M [3.928, 3.928, 3.928, 3.928]; L(0,0) at X 5.441
+  [FINDING] panel (a), AR10_th0: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [3.142, 3.142, 4.838, 4.838] while bands 1-4 are [3.142, 3.142, 3.142, 3.142] and the longitudinal branch L(0,0) is at 5.441; at Gamma they take [0.0, 0.0, 3.943, 3.943]
+    panel (b) isotropic : plotted at Gamma [0.0, 0.0, 4.21, 4.21], at X [2.712, 2.712, 4.457, 4.457], at M [3.45, 3.45, 3.45, 3.45]; frequency-ordered bands 1-4 at X [2.712, 2.712, 2.712, 2.712], at M [3.45, 3.45, 3.45, 3.45]; L(0,0) at X 4.697
+  [FINDING] panel (b), isotropic: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [2.712, 2.712, 4.457, 4.457] while bands 1-4 are [2.712, 2.712, 2.712, 2.712] and the longitudinal branch L(0,0) is at 4.697; at Gamma they take [0.0, 0.0, 4.21, 4.21]
+    panel (b) AR10_th45 : plotted at Gamma [0.0, 0.0, 4.426, 4.426], at X [2.913, 2.913, 4.49, 4.49], at M [3.334, 3.334, 4.443, 4.443]; frequency-ordered bands 1-4 at X [2.913, 2.913, 2.913, 2.913], at M [3.334, 3.334, 3.334, 3.334]; L(0,0) at X 5.046
+  [FINDING] panel (b), AR10_th45: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [2.913, 2.913, 4.49, 4.49] while bands 1-4 are [2.913, 2.913, 2.913, 2.913] and the longitudinal branch L(0,0) is at 5.046; at Gamma they take [0.0, 0.0, 4.426, 4.426]
+
+5. Acoustic origin and zone-edge values
+  [PASS] panel (a), isotropic: two of the four curves start at zero frequency at Gamma ('the two acoustic branches have a common origin at Gamma')   2 curves start at 0
+  [PASS] panel (a), AR10_th0: two of the four curves start at zero frequency at Gamma ('the two acoustic branches have a common origin at Gamma')   2 curves start at 0
+  [PASS] panel (b), isotropic: two of the four curves start at zero frequency at Gamma ('the two acoustic branches have a common origin at Gamma')   2 curves start at 0
+  [PASS] panel (b), AR10_th45: two of the four curves start at zero frequency at Gamma ('the two acoustic branches have a common origin at Gamma')   2 curves start at 0
+  [PASS] isotropic: the lowest curve passes through the exact transverse values at X and M   figure 2.7120 / 3.4498, exact 2.7121 / 3.4498
+  [PASS] AR10_th0: the lowest curve passes through the exact transverse values at X and M   figure 3.1416 / 3.9279, exact 3.1416 / 3.9279
+  [PASS] AR10_th45: the lowest curve passes through the exact transverse values at X and M   figure 2.9132 / 3.3343, exact 2.9132 / 3.3343
+
+6. Gap measures of Section 6 and Table 5 from the plotted branches
+    definition tested: at every sample the four plotted values are sorted; band 2 and band 3 are the second
+    and third of them; Delta = min(band 3) - max(band 2) over the leg (GX, XM, MG) or the whole path
+    isotropic  figure data: Delta_GX = +0.0406, Delta_XM = +0.0000, Delta_MG = -0.2224, Delta_path = -0.3235   (GX: band 3 minimum at sample 26, band 2 maximum at sample 27)
+  [PASS] isotropic: the quoted Delta_GX = +0.041 and Delta_path = -0.32 (Table 5) follow from the plotted branches   figure data +0.0406 / -0.3235
+    AR10_th0   figure data: Delta_GX = -0.0018, Delta_XM = +0.0000, Delta_MG = -0.2193, Delta_path = -0.2364   (GX: band 3 minimum at sample 0, band 2 maximum at sample 29)
+  [PASS] AR10_th0: the quoted Delta_GX = -0.002 and Delta_path = -0.24 (Table 5) follow from the plotted branches   figure data -0.0018 / -0.2364
+      at sample 29: 2.2776 = T(0,0), 3.9451 = L(0,0), 4.0056 = T(-1,0), 4.4280 = T(0,-1);  at sample 0: 0.0000 = T(0,0), 0.0000 = T(0,0), 3.9432 = T(0,-1), 3.9432 = T(0,-1)
+    AR10_th45  figure data: Delta_GX = +0.0043, Delta_XM = +0.0252, Delta_MG = +0.0098, Delta_path = -0.2882   (GX: band 3 minimum at sample 28, band 2 maximum at sample 28)
+  [PASS] AR10_th45: the quoted Delta_GX = +0.004 and Delta_path = -0.29 (Table 5) follow from the plotted branches   figure data +0.0043 / -0.2882
+      at sample 28: 2.1089 = T(0,0), 3.6530 = L(0,0), 3.6573 = T(-1,0), 4.3982 = T(-1,-1);  at sample 28: 2.1089 = T(0,0), 3.6530 = L(0,0), 3.6573 = T(-1,0), 4.3982 = T(-1,-1)
+    the same quantity from the exact relation with the tracked set, N intervals on Gamma-X:
+      isotropic  N=40: +0.0406, N=80: +0.0202, N=160: +0.0093, N=320: +0.0051, N=5120: +0.0001
+  [PASS] isotropic: the exact relation reproduces the figure value of Delta_GX on the 41-sample leg   N=40: +0.0406, figure +0.0406
+  [FINDING] isotropic: Delta_GX = +0.0406 depends on the path sampling: the exact relation gives +0.0202 with 81 samples and +0.0001 with 5121 samples, because the longitudinal branch L(0,0) crosses a folded transverse branch exactly on Gamma-X; the value is a residual of that crossing, not a spectral separation
+      AR10_th0   N=40: -0.0018, N=80: -0.0231, N=160: -0.0359, N=320: -0.0359, N=5120: -0.0401
+  [PASS] AR10_th0: the exact relation reproduces the figure value of Delta_GX on the 41-sample leg   N=40: -0.0018, figure -0.0018
+  [FINDING] AR10_th0: Delta_GX = -0.0018 depends on the path sampling: the exact relation gives -0.0231 with 81 samples and -0.0401 with 5121 samples; band 2 attains its maximum on a single sample next to the crossing of L(0,0) and T(-1,0) at k = 0.732 pi/L
+      AR10_th45  N=40: +0.0043, N=80: +0.0043, N=160: +0.0043, N=320: +0.0043, N=5120: +0.0000
+  [PASS] AR10_th45: the exact relation reproduces the figure value of Delta_GX on the 41-sample leg   N=40: +0.0043, figure +0.0043
+  [FINDING] AR10_th45: Delta_GX = +0.0043 depends on the path sampling: the exact relation gives +0.0043 with 81 samples and +0.0000 with 5121 samples, because the longitudinal branch L(0,0) crosses a folded transverse branch exactly on Gamma-X; the value is a residual of that crossing, not a spectral separation
+  [PASS] (theta, AR) = (0 deg, 7): the largest design-map value Delta_GX = 0.0677 is reproduced with the tracked set {T(0,0), L(0,0), T(-1,0), T(0,1)}   exact relation, 41 samples: +0.0677; 81 samples: +0.0186
+
+7. Legend and rendering
+  [PASS] the legend has two handles per panel: a dashed black line and a solid coloured line   4 handles, 2 dashed
+  [PASS] the legend texts are 'AR = 1 (Isotropic)' and 'AR = 10, theta = 0 deg / 45 deg'
+  [PASS] the theta and degree glyphs are vector outlines (not text spans): they render correctly but are not extractable   9 glyph outlines of the size of theta and the degree sign
+  [FINDING] pairs of curves of the same case coincide on whole legs and are drawn on top of each other (two dashed curves then look like one solid line): panel (a) black dashed, leg XM: 2 pair(s); panel (a) black dashed, leg MG: 1 pair(s); panel (a) blue solid, leg XM: 2 pair(s); panel (b) black dashed, leg XM: 2 pair(s); panel (b) black dashed, leg MG: 1 pair(s)
+
+==============================================================================
+S08 verdict: FIGURE DATA REPRODUCED BY THE SECTION 2 RELATION; 8 DOWNSTREAM FINDING(S)
+  - panel (a), isotropic: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [2.712, 2.712, 4.457, 4.457] while bands 1-4 are [2.712, 2.712, 2.712, 2.712] and the longitudinal branch L(0,0) is at 4.697; at Gamma they take [0.0, 0.0, 4.21, 4.21]
+  - panel (a), AR10_th0: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [3.142, 3.142, 4.838, 4.838] while bands 1-4 are [3.142, 3.142, 3.142, 3.142] and the longitudinal branch L(0,0) is at 5.441; at Gamma they take [0.0, 0.0, 3.943, 3.943]
+  - panel (b), isotropic: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [2.712, 2.712, 4.457, 4.457] while bands 1-4 are [2.712, 2.712, 2.712, 2.712] and the longitudinal branch L(0,0) is at 4.697; at Gamma they take [0.0, 0.0, 4.21, 4.21]
+  - panel (b), AR10_th45: the four curves are tracked modes, not the frequency-ordered bands 1-4 of the full spectrum: at X they take the values [2.913, 2.913, 4.49, 4.49] while bands 1-4 are [2.913, 2.913, 2.913, 2.913] and the longitudinal branch L(0,0) is at 5.046; at Gamma they take [0.0, 0.0, 4.426, 4.426]
+  - isotropic: Delta_GX = +0.0406 depends on the path sampling: the exact relation gives +0.0202 with 81 samples and +0.0001 with 5121 samples, because the longitudinal branch L(0,0) crosses a folded transverse branch exactly on Gamma-X; the value is a residual of that crossing, not a spectral separation
+  - AR10_th0: Delta_GX = -0.0018 depends on the path sampling: the exact relation gives -0.0231 with 81 samples and -0.0401 with 5121 samples; band 2 attains its maximum on a single sample next to the crossing of L(0,0) and T(-1,0) at k = 0.732 pi/L
+  - AR10_th45: Delta_GX = +0.0043 depends on the path sampling: the exact relation gives +0.0043 with 81 samples and +0.0000 with 5121 samples, because the longitudinal branch L(0,0) crosses a folded transverse branch exactly on Gamma-X; the value is a residual of that crossing, not a spectral separation
+  - pairs of curves of the same case coincide on whole legs and are drawn on top of each other (two dashed curves then look like one solid line): panel (a) black dashed, leg XM: 2 pair(s); panel (a) black dashed, leg MG: 1 pair(s); panel (a) blue solid, leg XM: 2 pair(s); panel (b) black dashed, leg XM: 2 pair(s); panel (b) black dashed, leg MG: 1 pair(s)
+==============================================================================

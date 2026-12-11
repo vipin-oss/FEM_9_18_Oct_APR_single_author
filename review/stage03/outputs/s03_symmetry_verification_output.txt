@@ -1,0 +1,61 @@
+==============================================================================
+S03  Symmetry classification verification
+==============================================================================
+
+1. Direct and reciprocal lattice vectors
+   a1 = [1. 0.], a2 = [0. 1.]
+   b1 = [6.28318531 0.        ], b2 = [0.         6.28318531]
+   a1.b1 = 6.28e+00 (should be 2*pi = 6.28e+00)
+   a1.b2 = 0.00e+00 (should be 0)
+   a2.b1 = 0.00e+00 (should be 0)
+   a2.b2 = 6.28e+00 (should be 2*pi = 6.28e+00)
+   Orthogonality a_i . b_j = 2*pi*delta_ij: PASS
+
+2. First Brillouin zone: [-pi/L, pi/L]^2 = [-3.141593, 3.141593]^2
+   Gamma = (0, 0)
+   X = (pi/L, 0) = (3.141593, 0)
+   Y = (0, pi/L) = (0, 3.141593)
+   M = (pi/L, pi/L) = (3.141593, 3.141593)
+
+3. Point-group symmetry of L(theta) via Q^T L Q = L
+      AR    theta    C4v  C2v-axial   C2v-diag     C2
+       1        0   True       True       True   True
+       1       45   True       True       True   True
+       1       30   True       True       True   True
+       1       90   True       True       True   True
+       5        0  False       True      False   True
+       5       45  False      False       True   True
+       5       30  False      False      False   True
+       5       90  False       True      False   True
+      10        0  False       True      False   True
+      10       45  False      False       True   True
+      10       30  False      False      False   True
+      10       90  False       True      False   True
+
+4. Expected classification:
+   AR=1:        C4v (all theta equivalent by rotation)
+   AR>1, th=0:  C2v with axial reflections (Rx, Ry)
+   AR>1, th=90: C2v with axial reflections (Rx, Ry)
+   AR>1, th=45: C2v with diagonal reflections (Rd, Rd2)
+   AR>1, other: C2 (180-degree rotation only)
+
+5. k -> -k spectral symmetry (time-reversal / reciprocity)
+   For a real conservative system, spectrum(k) = spectrum(-k).
+   k=(0.300,0.200) pi/L, AR=10.0, theta=30.0: max |omega(-k) - omega(k)| = 0.00e+00 PASS
+   k=(0.700,-0.400) pi/L, AR=5.0, theta=60.0: max |omega(-k) - omega(k)| = 0.00e+00 PASS
+   k=(1.000,0.000) pi/L, AR=10.0, theta=45.0: max |omega(-k) - omega(k)| = 0.00e+00 PASS
+
+6. Case C symmetry (epoxy-YBCO periodic cell)
+   Inclusion geometry: circular inclusion at cell center, r0/L = 0.30
+   Circular inclusion is invariant under C4v (all rotations/reflections).
+   However, the two-phase material distribution (epoxy matrix + YBCO inclusion)
+   with different constitutive properties in each phase preserves the same
+   point-group symmetry as the inclusion geometry: C4v for the cell itself.
+   Case C does NOT inherit Case H's orientation-dependent symmetry reduction
+   because the material contrast is isotropic within each phase and the
+   inclusion is circular (orientation-independent).
+   Case C symmetry: C4v (circular inclusion, isotropic phases).
+
+==============================================================================
+S03 verdict: SYMMETRY CLASSIFICATION VERIFIED
+==============================================================================

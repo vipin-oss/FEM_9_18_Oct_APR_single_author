@@ -1,0 +1,60 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{url}
+\begin{document}
+\section*{Section 2 dependency map --- Stage 2}
+
+\textbf{Scope:} \texttt{sections/sec02\_continuum.tex} is the only file edited in Stage 2.
+\textbf{Candidate commit:} \texttt{94a8a76} (branch \texttt{arena/7c507f8d-fem-9-18-oct-apr-single-author}).
+
+\subsection*{Labels in Section 2 (all retained; none renamed)}
+
+\texttt{sec:continuum}, \texttt{eq:ellipse\_def}, \texttt{eq:L0\_mat}, \texttt{eq:volume\_equivalent}, \texttt{eq:R\_matrix}, \texttt{eq:L\_rotation}, \texttt{eq:L\_components} (\texttt{eq:L11}/\texttt{eq:L22}/\texttt{eq:L12}), \texttt{eq:eigenvalues\_invariant}, \texttt{fig:ellipsoid\_tensor}, \texttt{eq:strain\_def}, \texttt{eq:strain\_gradient\_def}, \texttt{eq:strain\_energy\_W}, \texttt{eq:cauchy\_stress}, \texttt{eq:double\_stress}, \texttt{eq:kinetic\_energy\_T}, \texttt{eq:strong\_form}, \texttt{eq:strong\_form\_general}, \texttt{eq:effective\_stress}, \texttt{eq:action}, \texttt{eq:strong\_form\_general}, \texttt{eq:elastic\_boundary\_work}, \texttt{eq:elastic\_boundary\_work\_term}, \texttt{eq:traction\_def}, \texttt{eq:corner\_force}, \texttt{eq:weak\_form}, \texttt{eq:l\_eff\_projection}, \texttt{eq:plane\_wave\_ansatz}, \texttt{eq:acoustic\_tensor}, \texttt{eq:multipliers}, \texttt{eq:plane\_wave\_eigenproblem}, \texttt{eq:dispersion\_T}, \texttt{eq:dispersion\_L}, \texttt{eq:ab\_def}, \texttt{eq:phase\_velocity}, \texttt{eq:phase\_velocity\_derivative}, \texttt{eq:a\_prime}, \texttt{eq:group\_velocity\_polar}, \texttt{eq:group\_velocity\_components}, \texttt{eq:steering\_angle}.
+
+\subsection*{Labels referenced outside Section 2 (unaffected --- no update needed)}
+
+\begin{itemize}
+\item \texttt{sections/sec01\_intro.tex} l. 6 $\rightarrow$ \texttt{sec:continuum}.
+\item \texttt{sections/appB\_energy\_flux.tex} l. 11 $\rightarrow$ \texttt{eq:strain\_energy\_W}, \texttt{eq:kinetic\_energy\_T}.
+\item \texttt{sections/appB\_energy\_flux.tex} l. 31 $\rightarrow$ \texttt{eq:strong\_form}.
+\end{itemize}
+
+New labels \texttt{eq:l\_eff\_projection}, \texttt{eq:corner\_force}, \texttt{eq:weak\_form}, \texttt{eq:strong\_form\_general}, \texttt{eq:phase\_velocity}, \texttt{eq:phase\_velocity\_derivative} are referenced only inside Section 2 (\texttt{eq:l\_eff\_projection} references \texttt{app:asymptotics}, which exists).
+
+\subsection*{External inputs read by Section 2}
+
+\begin{itemize}
+\item \texttt{figures/fig01\_ellipsoid\_tensor.pdf} --- read-only input (Fig. \texttt{eq:fig:ellipsoid\_tensor}).
+\item \texttt{tables/tab01\_case\_parameters.tex} --- Case C parameters referenced from Section 6 and Appendix C, not from Section 2.
+\item \texttt{references\_IJES.bib} --- 71 entries, unmodified; three keys cited from Section 2 after the revision: \texttt{mindlineshel1968}, \texttt{GuptaKumawatYadavMaruyamaAlmohsen2027}, \texttt{RezkKumawatLotfyYadavGupta2027} (all present).
+\end{itemize}
+
+\subsection*{Scripts that verify Section 2 content (rc=0)}
+
+\begin{itemize}
+\item \texttt{review/stage02/scripts/s01\_length\_tensor.py} --- length-tensor rotation, determinant, trace, $l_{\mathrm{eff}}$ projection.
+\item \texttt{review/stage02/scripts/s02\_kinematics\_constitutive.py} --- elasticity tensor, positivity, energy/double-stress factors.
+\item \texttt{review/stage02/scripts/s03\_variational\_boundary.py} --- boundary operators, corner forces, weak form, interface conditions.
+\item \texttt{review/stage02/scripts/s04\_dispersion.py} --- plane-wave dispersion at X-point.
+\end{itemize}
+
+\subsection*{Downstream consumers of Section 2 (read-only for Stage 2)}
+
+\begin{itemize}
+\item \texttt{sections/sec03\_bloch.tex} --- plane-wave dispersion from the strong form; \texttt{sec:continuum} not cited there.
+\item \texttt{sections/sec04\_fem.tex} --- element stiffness uses $L_{kl}$ at sec04 l. 48 ($K^g = (1/10) \sum_k \sum_l L_{kl} (B^g_k)^T C B^g_l$); Bloch phase cancellation l. 82.
+\item \texttt{sections/sec06\_results.tex} --- X-point values at l. 21 (downstream discrepancy recorded in \texttt{S02\_Downstream\_Items.md}).
+\item \texttt{sections/appB\_energy\_flux.tex} --- energy flux from \texttt{eq:strain\_energy\_W}, \texttt{eq:kinetic\_energy\_T}, \texttt{eq:strong\_form}.
+\item \texttt{sections/sec01\_intro.tex} --- cites \texttt{sec:continuum} l. 6.
+\end{itemize}
+
+\subsection*{Notation note}
+
+$l_{\mathrm{i}}$ (micro-inertia length) and $l_{\mathrm{iso}}$/$l_1$/$l_2$ (gradient lengths) are independent; Section 2 does not define per-phase lengths. $l_{\mathrm{eff}}$ is directional (\texttt{eq:l\_eff\_projection}) and is the length entering Appendix A's high-wavenumber limit $v_{p,\infty} = c_T l_{\mathrm{eff}}/(\sqrt{10} l_{\mathrm{i}})$. Branch index is $\alpha\in\{T,L\}$; scalar coefficients are $a = l_{\mathrm{eff}}^2/10$ and $b = \ell_{\mathrm{i}}^2$.
+
+\end{document}

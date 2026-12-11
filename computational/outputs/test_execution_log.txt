@@ -1,0 +1,194 @@
+======================================================================
+BFS FEM Solver — Unit Test Report
+======================================================================
+
+
+--- Test 1: BFS nodal interpolation ---
+  PASS:   N_value[0] at own node
+  PASS:   N_value[0] at corner 1 = 0
+  PASS:   N_value[0] at corner 2 = 0
+  PASS:   N_value[0] at corner 3 = 0
+  PASS:   dN_dx/dx[0] at own node
+  PASS:   dN_dy/dy[0] at own node
+  PASS:   d2N_dxy/dxdy[0] at own node
+  PASS:   N_value[1] at own node
+  PASS:   N_value[1] at corner 0 = 0
+  PASS:   N_value[1] at corner 2 = 0
+  PASS:   N_value[1] at corner 3 = 0
+  PASS:   dN_dx/dx[1] at own node
+  PASS:   dN_dy/dy[1] at own node
+  PASS:   d2N_dxy/dxdy[1] at own node
+  PASS:   N_value[2] at own node
+  PASS:   N_value[2] at corner 0 = 0
+  PASS:   N_value[2] at corner 1 = 0
+  PASS:   N_value[2] at corner 3 = 0
+  PASS:   dN_dx/dx[2] at own node
+  PASS:   dN_dy/dy[2] at own node
+  PASS:   d2N_dxy/dxdy[2] at own node
+  PASS:   N_value[3] at own node
+  PASS:   N_value[3] at corner 0 = 0
+  PASS:   N_value[3] at corner 1 = 0
+  PASS:   N_value[3] at corner 2 = 0
+  PASS:   dN_dx/dx[3] at own node
+  PASS:   dN_dy/dy[3] at own node
+  PASS:   d2N_dxy/dxdy[3] at own node
+
+--- Test 2: Polynomial reproduction ---
+  PASS:   Polynomial reproduction (u=x+y^2)
+
+--- Test 3: Physical-coordinate derivative scaling ---
+  PASS:   dN_dx/dx scaling ax=0.25,ay=0.25,v=0
+  PASS:   dN_dy/dy scaling ax=0.25,ay=0.25,v=0
+  PASS:   d2N_dxy/dxdy scaling ax=0.25,ay=0.25,v=0
+  PASS:   dN_dx/dx scaling ax=0.25,ay=0.25,v=1
+  PASS:   dN_dy/dy scaling ax=0.25,ay=0.25,v=1
+  PASS:   d2N_dxy/dxdy scaling ax=0.25,ay=0.25,v=1
+  PASS:   dN_dx/dx scaling ax=0.25,ay=0.25,v=2
+  PASS:   dN_dy/dy scaling ax=0.25,ay=0.25,v=2
+  PASS:   d2N_dxy/dxdy scaling ax=0.25,ay=0.25,v=2
+  PASS:   dN_dx/dx scaling ax=0.25,ay=0.25,v=3
+  PASS:   dN_dy/dy scaling ax=0.25,ay=0.25,v=3
+  PASS:   d2N_dxy/dxdy scaling ax=0.25,ay=0.25,v=3
+  PASS:   dN_dx/dx scaling ax=0.5,ay=0.3,v=0
+  PASS:   dN_dy/dy scaling ax=0.5,ay=0.3,v=0
+  PASS:   d2N_dxy/dxdy scaling ax=0.5,ay=0.3,v=0
+  PASS:   dN_dx/dx scaling ax=0.5,ay=0.3,v=1
+  PASS:   dN_dy/dy scaling ax=0.5,ay=0.3,v=1
+  PASS:   d2N_dxy/dxdy scaling ax=0.5,ay=0.3,v=1
+  PASS:   dN_dx/dx scaling ax=0.5,ay=0.3,v=2
+  PASS:   dN_dy/dy scaling ax=0.5,ay=0.3,v=2
+  PASS:   d2N_dxy/dxdy scaling ax=0.5,ay=0.3,v=2
+  PASS:   dN_dx/dx scaling ax=0.5,ay=0.3,v=3
+  PASS:   dN_dy/dy scaling ax=0.5,ay=0.3,v=3
+  PASS:   d2N_dxy/dxdy scaling ax=0.5,ay=0.3,v=3
+  PASS:   dN_dx/dx scaling ax=1.0,ay=0.5,v=0
+  PASS:   dN_dy/dy scaling ax=1.0,ay=0.5,v=0
+  PASS:   d2N_dxy/dxdy scaling ax=1.0,ay=0.5,v=0
+  PASS:   dN_dx/dx scaling ax=1.0,ay=0.5,v=1
+  PASS:   dN_dy/dy scaling ax=1.0,ay=0.5,v=1
+  PASS:   d2N_dxy/dxdy scaling ax=1.0,ay=0.5,v=1
+  PASS:   dN_dx/dx scaling ax=1.0,ay=0.5,v=2
+  PASS:   dN_dy/dy scaling ax=1.0,ay=0.5,v=2
+  PASS:   d2N_dxy/dxdy scaling ax=1.0,ay=0.5,v=2
+  PASS:   dN_dx/dx scaling ax=1.0,ay=0.5,v=3
+  PASS:   dN_dy/dy scaling ax=1.0,ay=0.5,v=3
+  PASS:   d2N_dxy/dxdy scaling ax=1.0,ay=0.5,v=3
+
+--- Test 4: Interelement C1 continuity ---
+  PASS:   C1 continuity: displacement match across edge
+
+--- Test 5: Classical element stiffness symmetry ---
+  PASS:   Classical stiffness symmetry
+
+--- Test 6: Gradient stiffness off-diagonal terms ---
+  PASS:   L12 != 0 for AR=5, theta=30
+  PASS:   Gradient stiffness symmetry (anisotropic)
+  PASS:   Gradient stiffness has off-diagonal contributions
+
+--- Test 7: Classical mass and gradient mass ---
+  PASS:   M0 symmetry
+  PASS:   Mg symmetry
+  PASS:   M0 positive definite
+  PASS:   Mg positive semidefinite
+
+--- Test 8: Rigid-body null modes ---
+  PASS:   Rigid-body translation x: K d ≈ 0
+  PASS:   Rigid-body translation y: K d ≈ 0
+  PASS:   Rigid-body rotation: K d ≈ 0
+
+--- Test 9: Quadrature exactness ---
+  PASS:   Kc quadrature exactness (4x4 vs 8x8)
+  PASS:   Kg quadrature exactness (4x4 vs 8x8)
+
+--- Test 10: Global matrix assembly ---
+  PASS:   Global DOF count
+  PASS:   Global stiffness symmetry
+  PASS:   Global mass symmetry
+
+--- Test 11: Bloch phase and corner mapping ---
+  PASS:   T shape
+  PASS:   Phase entries have unit modulus
+  PASS:   Corner (0,0) is a master DOF
+  PASS:   Corner (N,N) phase = exp(i(kx+ky)L)
+
+--- Test 12: Full and reduced DOF counts ---
+  PASS:   N=4: full DOFs = 8(N+1)^2
+  PASS:   N=4: reduced DOFs = 8N^2
+  PASS:   N=8: full DOFs = 8(N+1)^2
+  PASS:   N=8: reduced DOFs = 8N^2
+  PASS:   N=16: full DOFs = 8(N+1)^2
+  PASS:   N=16: reduced DOFs = 8N^2
+  PASS:   N=16: full = 2312
+  PASS:   N=16: reduced = 2048
+
+--- Test 13: Matrix Hermiticity and definiteness ---
+  PASS:   Kbar Hermitian
+  PASS:   Mbar Hermitian
+  PASS:   Mbar positive definite
+  PASS:   Kbar positive semidefinite
+
+--- Test 14: Generalised eigenvalue residuals ---
+  PASS:   Eigen residual mode 0
+  PASS:   Eigen residual mode 1
+  PASS:   Eigen residual mode 2
+  PASS:   Eigen residual mode 3
+  PASS:   Eigen residual mode 4
+  PASS:   Eigen residual mode 5
+
+--- Test 15: Gamma-point translational zero modes ---
+  PASS:   Gamma point: exactly 2 zero modes
+
+--- Test 16: Reciprocal-lattice periodicity ---
+  PASS:   Spectrum(k+G) = Spectrum(k)
+
+--- Test 17: Time-reversal symmetry ---
+  PASS:   Spectrum(-k) = Spectrum(k)
+
+--- Test 18: Classical and isotropic limiting cases ---
+  PASS:   Classical limit: Kg → 0
+  PASS:   Classical limit: Ke = Kc
+  PASS:   Isotropic: L11=L22
+  PASS:   Isotropic: L12=0
+  PASS:   Zero micro-inertia: M = M0
+  PASS:   Zero micro-inertia: Me = M0
+
+--- Test 19: Anisotropic rotation consistency ---
+  PASS:   Quarter-turn: L11(0.0+90)=L22(0.0)
+  PASS:   Quarter-turn: L12(0.0+90)=-L12(0.0)
+  PASS:   Quarter-turn: L11(30.0+90)=L22(30.0)
+  PASS:   Quarter-turn: L12(30.0+90)=-L12(30.0)
+  PASS:   Quarter-turn: L11(60.0+90)=L22(60.0)
+  PASS:   Quarter-turn: L12(60.0+90)=-L12(60.0)
+
+--- Test 20: Composite material assignment and interface integration ---
+  PASS:   Matrix vs inclusion stiffness differ
+  PASS:   Density affects mass matrix
+  PASS:   Element stiffness is real
+  PASS:   Element mass is real
+
+--- Test 21: Regression tests for known implementation bugs ---
+  PASS:   R1: Bg2 includes d2u2/dxdy for u2 DOFs
+  PASS:   R2: Global assembly DOF mapping correct (K symmetric)
+  PASS:   R3: Mg has cross-vertex contributions
+  PASS:   R4: Mg has no spurious u1-u2 cross-component entries
+  PASS:   R5: BFS vertex indexing correct at all corners
+  PASS:   R6: Bloch corner (N,N) phase = exp(i(kx+ky)L)
+  PASS:   R7: Constant-displacement global mass = rho*L^2
+  PASS:   R8: Affine field u1=x strain energy = 0.375
+
+--- Test 22: Sparse execution and verification ---
+  PASS:   Sparse: global assembly returns sparse matrices
+  PASS:   Sparse: Bloch T has exactly one nonzero per row
+  PASS:   Sparse: sparse/dense eigenvalue agreement at nonzero k
+  PASS:   Sparse: complex Hermitian mass matrix handled
+  PASS:   Sparse: significant negative eigenvalue rejection
+  PASS:   Sparse: phase-dependent micro-inertia (ell_i scaling)
+  PASS:   Sparse: quadrature-based inclusion area convergence
+  PASS:   Sparse: composite Gamma-point translational zero modes
+  PASS:   Sparse: eigenvalue residuals and M-weighted orthogonality
+
+======================================================================
+Unit Test Summary: 140 passed, 0 failed out of 140
+======================================================================
+
+All 22 unit tests PASSED.

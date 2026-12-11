@@ -1,0 +1,46 @@
+==============================================================================
+S05  Gradient micro-inertia and the mass operator
+==============================================================================
+  python 3.11.2, sympy 1.14.0, numpy 2.4.6
+
+1. Euler-Lagrange operator (1D reduction)
+  [PASS] Euler-Lagrange expression of T - W equals (sigma_,x - tau_,xx) - rho (uddot - ell^2 uddot_,xx) = 0   EL = -E*l**2*u_x_x_x_x/10 + E*u_x_x + ell**2*rho*u_t_t_x_x - rho*u_t_t
+  [PASS] 1D form of Eq. (eq:strong_form): sigma_,x - tau_,xx = rho (uddot - ell^2 uddot_,xx) with sigma = E u_,x and tau = (l^2/10) E u_,xx
+
+2. Plane-wave symbol
+  [PASS] substitution of u = U exp(i(kx - wt)) gives -(E k^2 + E l^2 k^4/10) + rho w^2 (1 + ell^2 k^2) = 0   symbol -E*k**4*l**2/10 - E*k**2 + ell**2*k**2*omega**2*rho + omega**2*rho
+  [PASS] stiffness symbol E k^2 (1 + l^2 k^2/10) and inertia symbol rho w^2 (1 + ell^2 k^2) reproduce Eq. (eq:appA_vp)
+
+3. Mass form on a rectangle (Gauss-Legendre quadrature)
+  [PASS] m(u,v) = int rho (u.v + ell^2 grad u : grad v) is symmetric
+  [PASS] m(u,u) = rho ||u||^2 + rho ell^2 ||grad u||^2 >= rho ||u||^2 > 0 for u != 0 (positive definite)   smallest excess over rho||u||^2 in 20 random fields: 4.311e-01
+  [PASS] equality m(u,u) = rho ||u||^2 holds exactly for a constant field (grad u = 0)
+
+4. Cubic-Hermite element matrices (1D reduction of Eqs. eq:Mg_int)
+  [PASS] M0 matches the closed form h/420 [[156,22h,54,-13h],[22h,4h^2,13h,-3h^2],[54,13h,156,-22h],[-13h,-3h^2,-22h,4h^2]]
+  [PASS] Mg = int N_,x^T N_,x matches the closed form 1/(30h) [[36,3h,-36,3h],[3h,4h^2,-3h,-h^2],[-36,-3h,36,-3h],[3h,-h^2,-3h,4h^2]]
+  [PASS] Kg = int N_,xx^T N_,xx matches the closed form 1/h^3 [[12,6h,-12,6h],[6h,4h^2,-6h,2h^2],[-12,-6h,12,-6h],[6h,2h^2,-6h,4h^2]]
+  [PASS] M0 and Mg are symmetric
+  [PASS] M0 is positive semi-definite   eigenvalues [2.480e-05 1.402e-04 8.995e-02 1.857e-01]
+  [PASS] Mg is positive semi-definite with null space span{constant}   eigenvalues [2.9247e-17 3.0804e-02 6.1667e-02 6.4927e+00]
+  [PASS] M^e = M0 + ell_i^2 Mg is strictly positive definite for any ell_i > 0   smallest eigenvalue 1.2571e-03 (ell_i = 0.2, h = 0.37)
+  [PASS] four Gauss-Legendre points integrate the element matrices exactly (integrand degree <= 6)   max relative difference to the 8-point rule 6.1e-16, 9.6e-16, 9.6e-16, 1.9e-15
+
+5. Discrete dispersion relation (Bloch-reduced Hermite elements) and convergence
+  [PASS] transverse branch, kbar = 0.5: fourth-order convergence to the exact relation (exact 1.505961)   rel. errors 2.14e-07, 1.09e-08, 6.44e-10, 3.94e-11; order 4.29
+  [PASS] transverse branch, kbar = 1.0: fourth-order convergence to the exact relation (exact 2.712090)   rel. errors 1.23e-05, 6.65e-07, 3.98e-08, 2.46e-09; order 4.21
+  [PASS] transverse branch, kbar = 1.5: fourth-order convergence to the exact relation (exact 3.578401)   rel. errors 1.21e-04, 7.05e-06, 4.30e-07, 2.67e-08; order 4.11
+  [PASS] longitudinal branch (lambda + 2 mu = 3), kbar = 1: fourth-order convergence (exact 4.697478)   rel. errors 1.23e-05, 6.65e-07, 3.98e-08, 2.46e-09
+
+6. Effect of the micro-inertia mass
+  [PASS] with micro-inertia every frequency is lower than without it
+  [PASS] the ratio equals (1 + ell_i^2 k^2)^(-1/2) (micro-inertia rescales the inertia only)   max deviation 2.26e-10
+
+7. High-wavenumber phase-speed limit (Appendix A)
+  [PASS] v_p(k) -> c_T l_eff/(sqrt(10) ell_i) as k -> infinity for five (l_eff, ell_i) pairs   (0.200,0.20): 0.31623; (0.447,0.20): 0.70711; (0.089,0.20): 0.14142; (0.300,0.10): 0.94868; (0.100,0.50): 0.06325
+  [PASS] without micro-inertia (ell_i = 0) the phase speed grows without bound, v_p ~ c_T l_eff k/sqrt(10)   ratios 1.0001250, 1.0000012, 1.0000000
+  [PASS] Case H, kbar = 200: v_p = 0.3163179; relative excess over the asymptote 1/sqrt(10) is 2.849e-4 (0.0285 %, reported as 0.03 % in Section 7 and as 2.85e-4 in Appendix C)   v_p = 0.3163179, absolute excess 9.0096e-05, relative excess 2.8491e-04
+
+==============================================================================
+S05 verdict: ALL CHECKS PASS
+==============================================================================

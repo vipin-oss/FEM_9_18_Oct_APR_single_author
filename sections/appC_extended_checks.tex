@@ -51,18 +51,5 @@ The normalised directional widths for the representative Case-H designs in the m
 \input{tables/tab10_mesh_details.tex}
 \end{table}
 
-Table~\ref{tab:s3_mesh} contains the mesh data. The fit to the $4^2$, $8^2$ and $16^2$ points gives $p=4.17$ (95\% CI $[3.15,5.20]$). The $32^2$ result is considered resolution-limited, as its error is smaller than three times the measured reproducibility. The operational mesh-change floor $\varepsilon_\Delta=4.63\times10^{-11}$, is different from the eigensolver reproducibility at the finest level.
-\subsection{Gap resolution in the context of case and parameter sensitivity}
-\label{app:caseC_resolution}
-The influence of the finite-element mesh and the Brillouin-zone sampling on the Case-C complete gap is separated in Table~\ref{tab:s4_caseC_mesh}. At the $4\times4$ mesh, the four leg/path values are $\Delta[\Gamma\text{--}X]=2.6114$, $\Delta[X\text{--}M]=2.7563$, $\Delta[M\text{--}\Gamma]=3.2871$, and $\Delta[\mathrm{path}]=2.5732$, compared with $\Delta[\mathrm{complete}]=2.5732$. On the coarsest mesh, the gap at $X$ is larger than the full gap since the lowest frequency of the upper band is at an off $X$ point on the $\Gamma$--$M$ diagonal. The values of $X$ (and the complete gaps) are consistent to the degree shown, beginning with $8\times8$.
-
-\begin{table}[htbp]
-\centering
-\caption{Case-C: Complete Gap and $X$-point Gap values with mesh refinement.}
-\label{tab:s4_caseC_mesh}
-% Alt text (retained in alt_text_for_revision.txt): The complete gap for the epoxy--YBCO cell decreases monotonically as the finite-element mesh is refined from $4\times4$ to $64\times64$, indicating that the coarse-mesh gap is not converged.
-\input{tables/tab11_caseC_resolution.tex}
-\end{table}
-
-At the $4\times4$ mesh, increasing the Brillouin-zone grid from $11\times11$ to $21\times21$ leaves the complete gap at $2.5732$. The $41\times41$ grid gives $2.5728$. The upper edge is shifted from $7.1430$ to $7.1426$ when the minimum along $\Gamma$--$M$ is better-resolved. For $8\times8$ and $16\times16$ meshes, the $11\times11$ and $21\times21$ grids agree to four decimals. For $32\times32$ and $64\times64$, they agree to six decimals. With the finite-element mesh fixed at $4\times4$, using $4\times4$, $6\times6$, and $8\times8$ Gauss points per cut element gives $X$-point gaps of $2.7563$, $2.7226$, and $2.7862$, respectively (changes of $-1.22\%$ and $+1.08\%$ relative to the $4\times4$ rule). Varying the radius over $r_0/L=0.20$--$0.40$ covers filling fractions of $12.6\%$--$50.3\%$. The complete gap changes from $0.8288$ ($16.61\%$) at $r_0/L=0.20$ to $2.5732$ ($43.94\%$) at $0.30$, then to $2.4426$ ($37.00\%$) at $0.40$. As seen in Table~\ref{tab:s4_caseC_mesh}, the maximum of the mesh is not converged, with the width gaps decreasing as you get to the higher meshes.
+Table~\ref{tab:s3_mesh} contains the mesh data. The fit to the $4^2$, $8^2$ and $16^2$ points gives $p=4.17$ (95\% CI $[3.15,5.20]$). The $32^2$ result is considered resolution-limited, as its error is smaller than three times the measured reproducibility. The mesh-change floor $\varepsilon_\Delta=4.63\times10^{-11}$, is different from the eigensolver reproducibility at the finest level.
 

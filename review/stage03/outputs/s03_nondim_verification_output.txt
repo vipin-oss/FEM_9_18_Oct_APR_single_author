@@ -1,0 +1,40 @@
+==============================================================================
+S03  Nondimensionalisation verification
+==============================================================================
+
+1. Case H nondimensionalisation (Table 1)
+   L = 1.0 m, lambda = 1.0 Pa, mu = 1.0 Pa, rho = 1.0 kg/m^3
+   l_iso = 0.2 m, ell_i = 0.2 m
+
+   omega_0 = sqrt(mu/(rho L^2)) = 1.000000 rad/s
+   (expected 1.0 since mu=rho=L=1)
+
+   c_T = sqrt(mu/rho) = 1.000000 (expected 1.0)
+   c_L = sqrt((lambda+2*mu)/rho) = 1.732051 (expected sqrt(3) = 1.732051)
+
+   Poisson ratio (3D): nu = lambda/(2*(lambda+mu)) = 0.250000 (expected 0.25)
+   Check: lambda/mu = 1.0 -> nu = 0.25: PASS
+
+   l_iso/L = 0.200000 (dimensionless)
+   ell_i/L = 0.200000 (dimensionless)
+
+   k = 1.0 1/m -> kbar = k*L/pi = 0.318310 (expected 1/pi = 0.318310)
+   omega = c_T*k = 1.000000 -> omegabar = 1.000000
+   v_p/c_T = 1.000000 (expected 1.0 at k->0)
+
+2. Case C reference scales (Table 1)
+   epoxy matrix: rho_m = 1142.0 kg/m^3, mu_m = 1.48e+09 Pa
+   c_t,m = sqrt(mu_m/rho_m) = 1138.41 m/s (Table 1: 1138.4 m/s)
+   omega_0,C = pi*c_t,m/L = 3576.41 rad/s (Table 1: 3576.4 rad/s)
+   Match c_t,m: PASS
+   Match omega_0,C: PASS
+
+   YBCO inclusion: rho_i = 6333 kg/m^3, mu_i = 37.0 GPa, lambda_i = 95.0 GPa
+   Contrast chi_mu = mu_i/mu_m = 25.00 (Table 1: 25.0)
+   Contrast chi_rho = rho_i/rho_m = 5.5455 (Table 1: 5.546)
+
+   r0/L = 0.30, filling fraction = pi*(0.30)^2 = 0.2827 = 28.27% (Table 1: 28.27%)
+
+==============================================================================
+S03 verdict: NONDIMENSIONALISATION VERIFIED
+==============================================================================

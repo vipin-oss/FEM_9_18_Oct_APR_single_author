@@ -1,0 +1,127 @@
+==============================================================================
+S01  Ellipsoidal characteristic-length tensor
+==============================================================================
+  python 3.11.2, sympy 1.14.0, numpy 2.4.6
+  l_iso = 0.2 m, cell L = 1.0 m
+
+1. Passive rotation and tensor components (symbolic)
+  R(theta) = [[cos(theta), -sin(theta)], [sin(theta), cos(theta)]]
+  R^T R = [[1, 0], [0, 1]]
+  [PASS] R is orthogonal
+  [PASS] det R = +1 (proper rotation)
+  first principal axis in global coordinates: R^T e1 = [[cos(theta)], [-sin(theta)]]
+  [PASS] major axis direction is (cos th, -sin th): clockwise-positive convention
+  L11 = l_iso**2*(AR**2*cos(theta)**2 + sin(theta)**2)/AR
+  L22 = l_iso**2*(AR**2*sin(theta)**2 + cos(theta)**2)/AR
+  L12 = l_iso**2*(1 - AR**2)*sin(2*theta)/(2*AR)
+  [PASS] L11 = l1^2 cos^2 + l2^2 sin^2
+  [PASS] L22 = l1^2 sin^2 + l2^2 cos^2
+  [PASS] L12 = (l2^2 - l1^2) cos th sin th  (negative for 0<th<90deg, l1>l2)
+  [PASS] L is symmetric
+  eigenvalues: {l_iso**2/AR: 1, AR*l_iso**2: 1}
+  [PASS] eigenvalues are {l1^2, l2^2} for every theta
+  [PASS] det L = l1^2 l2^2 = l_iso^4 (independent of AR and theta)
+  [PASS] trace L = l1^2 + l2^2 = l_iso^2 (AR + 1/AR) (independent of theta, NOT of AR)
+  [PASS] positive definite for l1, l2 > 0 (Sylvester: L11 > 0 and det > 0)
+
+2. Special orientations, covariance and periodicity (symbolic)
+  [PASS] theta = 0: L = diag(l1^2, l2^2)
+  [PASS] theta = 45deg: L12 = (l2^2 - l1^2)/2 (minimum over 0..90deg)
+  [PASS] theta = 90deg: L = diag(l2^2, l1^2)
+  [PASS] theta = 180deg: L = L0 (period pi)
+  [PASS] periodicity L(theta + pi) = L(theta)
+  [PASS] quarter-turn: L11(th+90) = L22(th)
+  [PASS] quarter-turn: L22(th+90) = L11(th)
+  [PASS] quarter-turn: L12(th+90) = -L12(th)
+  [PASS] isotropic limit AR = 1: L = l_iso^2 I for every theta
+  dL12/dtheta = 0 at theta = [pi/4, 3*pi/4] (mod pi)
+  [PASS] extrema of L12 at theta = pi/4 (minimum) and 3pi/4 (maximum)
+
+3. Directional projection l_eff^2 = k_hat^T L k_hat (symbolic)
+  k_hat^T L k_hat = l_iso**2*(AR**2*((2*cos(phi)**2 - 1)*(2*cos(theta)**2 - 1) - 4*sin(phi)*sin(theta)*cos(phi)*cos(theta)) + AR**2 - (2*cos(phi)**2 - 1)*(2*cos(theta)**2 - 1) + 4*sin(phi)*sin(theta)*cos(phi)*cos(theta) + 1)/(2*AR)
+  [PASS] l_eff^2 = l1^2 cos^2(phi + theta) + l2^2 sin^2(phi + theta)
+  [PASS] l_eff^2 = l1^2 along the major axis (phi = -theta)
+  [PASS] l_eff^2 = l2^2 along the minor axis (phi = pi/2 - theta)
+  angular mean of l_eff^2 = l_iso**2*(AR**2 + 1)/(2*AR)
+
+4. Normalised second moments (symbolic integration)
+  2D ellipse: area = pi*a*b, <x^2> = a**2/4, <y^2> = b**2/4
+  [PASS] 2D ellipse: area = pi a b
+  [PASS] 2D ellipse: <x_i^2> = l_i^2 / 4
+  3D ellipsoid: volume = 4*pi*a*b*c/3, <x^2> = a**2/5, <y^2> = b**2/5, <z^2> = c**2/5
+  [PASS] 3D ellipsoid: volume = 4 pi a b c / 3
+  [PASS] 3D ellipsoid: <xi_i^2> = l_i^2 / 5
+  1D segment [-l, l]: <x^2> = a**2/3
+  [PASS] 1D segment: <x^2> = l^2 / 3
+  coefficient c in the second-order average  eps_bar = eps + c L_ij eps_,ij  (Taylor factor 1/2):
+    1D: 1/2 x a**2/3 = a**2/6  -> coefficient 1/6
+    2D: 1/2 x a**2/4 = a**2/8  -> coefficient 1/8
+    3D: 1/2 x a**2/5 = a**2/10  -> coefficient 1/10
+  [PASS] Taylor factor 1/2 gives 1/6 (1D), 1/8 (2D), 1/10 (3D)
+  NOTE: 1/10 is the coefficient of the *kinematic* second-order average over a 3D ellipsoid.
+        The energy coefficient 1/20 (double stress 1/10) is a separate constitutive choice
+        (Gupta et al. 2027, Eqs. 7, 12, 17); the 2D ellipse alone would give 1/8 (1/16).
+
+5. Numerical spot checks, AR = 1, 3, 5, 7 (l_iso = 0.20 m)
+    AR  theta          L11          L22          L12         eig1         eig2          det        trace
+     1      0     0.040000     0.040000     0.000000     0.040000     0.040000     0.001600     0.080000
+     1     45     0.040000     0.040000     0.000000     0.040000     0.040000     0.001600     0.080000
+     1     90     0.040000     0.040000     0.000000     0.040000     0.040000     0.001600     0.080000
+     1    180     0.040000     0.040000    -0.000000     0.040000     0.040000     0.001600     0.080000
+  [PASS] AR=1: passive R^T L0 R equals active Q L0 Q^T with Q = R(-theta) (same matrix)   max diff 4.65e-19
+  [PASS] AR=1: eigenvalues l1^2, l2^2 at every tested theta
+  [PASS] AR=1: det L = l_iso^4 = 0.001600 at every theta
+  [PASS] AR=1: trace L = l_iso^2 (AR + 1/AR) = 0.080000 at every theta
+  [PASS] AR=1: L12 = 0 for every theta (isotropic limit)
+  [PASS] AR=1: minimum of L12 over [0, 90deg] is (l2^2 - l1^2)/2 = 0.000000 at 45deg
+     3      0     0.120000     0.013333    -0.000000     0.120000     0.013333     0.001600     0.133333
+     3     45     0.066667     0.066667    -0.053333     0.120000     0.013333     0.001600     0.133333
+     3     90     0.013333     0.120000    -0.000000     0.120000     0.013333     0.001600     0.133333
+     3    180     0.120000     0.013333     0.000000     0.120000     0.013333     0.001600     0.133333
+  [PASS] AR=3: passive R^T L0 R equals active Q L0 Q^T with Q = R(-theta) (same matrix)   max diff 1.39e-17
+  [PASS] AR=3: eigenvalues l1^2, l2^2 at every tested theta
+  [PASS] AR=3: det L = l_iso^4 = 0.001600 at every theta
+  [PASS] AR=3: trace L = l_iso^2 (AR + 1/AR) = 0.133333 at every theta
+  [PASS] AR=3: L12 < 0 for 0 < theta < 90deg
+  [PASS] AR=3: minimum of L12 over [0, 90deg] is (l2^2 - l1^2)/2 = -0.053333 at 45deg
+     5      0     0.200000     0.008000    -0.000000     0.200000     0.008000     0.001600     0.208000
+     5     45     0.104000     0.104000    -0.096000     0.200000     0.008000     0.001600     0.208000
+     5     90     0.008000     0.200000    -0.000000     0.200000     0.008000     0.001600     0.208000
+     5    180     0.200000     0.008000     0.000000     0.200000     0.008000     0.001600     0.208000
+  [PASS] AR=5: passive R^T L0 R equals active Q L0 Q^T with Q = R(-theta) (same matrix)   max diff 2.78e-17
+  [PASS] AR=5: eigenvalues l1^2, l2^2 at every tested theta
+  [PASS] AR=5: det L = l_iso^4 = 0.001600 at every theta
+  [PASS] AR=5: trace L = l_iso^2 (AR + 1/AR) = 0.208000 at every theta
+  [PASS] AR=5: L12 < 0 for 0 < theta < 90deg
+  [PASS] AR=5: minimum of L12 over [0, 90deg] is (l2^2 - l1^2)/2 = -0.096000 at 45deg
+     7      0     0.280000     0.005714    -0.000000     0.280000     0.005714     0.001600     0.285714
+     7     45     0.142857     0.142857    -0.137143     0.280000     0.005714     0.001600     0.285714
+     7     90     0.005714     0.280000    -0.000000     0.280000     0.005714     0.001600     0.285714
+     7    180     0.280000     0.005714     0.000000     0.280000     0.005714     0.001600     0.285714
+  [PASS] AR=7: passive R^T L0 R equals active Q L0 Q^T with Q = R(-theta) (same matrix)   max diff 2.78e-17
+  [PASS] AR=7: eigenvalues l1^2, l2^2 at every tested theta
+  [PASS] AR=7: det L = l_iso^4 = 0.001600 at every theta
+  [PASS] AR=7: trace L = l_iso^2 (AR + 1/AR) = 0.285714 at every theta
+  [PASS] AR=7: L12 < 0 for 0 < theta < 90deg
+  [PASS] AR=7: minimum of L12 over [0, 90deg] is (l2^2 - l1^2)/2 = -0.137143 at 45deg
+
+  fixed-area parameterisation (l1 = l_iso sqrt(AR), l2 = l_iso / sqrt(AR)):
+    AR         l1         l2      l1 l2       l1^2       l2^2      trace        det
+     1   0.200000   0.200000   0.040000   0.040000   0.040000   0.080000   0.001600
+     2   0.282843   0.141421   0.040000   0.080000   0.020000   0.100000   0.001600
+     3   0.346410   0.115470   0.040000   0.120000   0.013333   0.133333   0.001600
+     5   0.447214   0.089443   0.040000   0.200000   0.008000   0.208000   0.001600
+     7   0.529150   0.075593   0.040000   0.280000   0.005714   0.285714   0.001600
+    10   0.632456   0.063246   0.040000   0.400000   0.004000   0.404000   0.001600
+  [PASS] product l1 l2 = l_iso^2 for every AR
+  [PASS] trace increases with AR (not preserved by the fixed-area family)
+
+6. Numerical quadrature of the second moments (independent of the symbolic result)
+  ellipse a=0.4472136, b=0.0894427: area = 0.12566368 (exact 0.12566368), <x^2>/a^2 = 0.25000000, <y^2>/b^2 = 0.25000000
+  [PASS] 2D quadrature: <x_i^2>/l_i^2 = 1/4
+  ellipsoid 0.4472136, 0.0894427, 0.20: volume = 0.03351031 (exact 0.03351031), <xi_i^2>/l_i^2 = 0.20000000, 0.20000000, 0.20000000
+  [PASS] 3D quadrature: <xi_i^2>/l_i^2 = 1/5
+
+==============================================================================
+S01 verdict: ALL CHECKS PASS
+==============================================================================
