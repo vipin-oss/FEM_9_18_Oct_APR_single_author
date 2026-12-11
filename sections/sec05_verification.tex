@@ -1,7 +1,7 @@
 \section{Verification and numerical resolution}
 \label{sec:verification}
 
-We check the implementation against analytical limits, transfer-matrix identities and mesh refinement. Where parameters or numerical curves are missing, published bilayer plots allow only a visual comparison.
+The numerical formulation is assessed through analytical limits, transfer-matrix identities and mesh refinement. Where parameters or numerical curves are missing, published bilayer plots allow only a visual comparison.
 
 \subsection{Analytical limits and bilayer comparison}
 In the isotropic homogeneous limit, the long-wavelength phase velocities recover the classical transverse and longitudinal speeds:
@@ -24,7 +24,7 @@ As a classical reference, we analyse a periodic AlN/BaTiO$_3$ bilayer with $a_A=
 \end{equation}
 where $k_m=\omega\sqrt{\rho_m/c_{33,m}}$, $v_m=\sqrt{c_{33,m}/\rho_m}$, and $Z_m=\rho_m v_m$. The single-layer transfer-matrix identity and the identical-material bilayer reduction match their analytical limits to $6.47\times10^{-16}$ and $7.22\times10^{-16}$, respectively. The heterogeneous transfer-matrix trace reproduces the Rytov relation to $2.22\times10^{-16}$. The first three calculated stop-band intervals are $[0.4806,0.5209]$, $[0.9812,1.0215]$, and $[1.4993,1.5028]$ in normalised frequency. We compare the result with the published B1 plot visually because tabulated source data are unavailable. We do not infer a percentage error from the curves.
 
-We reproduce two gradient-elastic bilayer cases, but do not treat them as external validations. One published length-scale definition is dimensionally ambiguous. For the other, the plotted parameter set and normalisation are unspecified, and the numerical curves are unavailable. We document the parameter interpretations and limitations in Appendix~\ref{app:transfer_checks}. Reproducing the printed dipolar layer matrix checks its algebra, not the published band curves.
+Two gradient-elastic bilayer cases provide qualitative comparisons. One published length-scale definition is dimensionally ambiguous. For the other, the plotted parameter set and normalisation are unspecified, and the numerical curves are unavailable. The parameter conventions are discussed in Appendix~\ref{app:transfer_checks}. Reproducing the printed dipolar layer matrix checks its algebra, not the published band curves.
 
 \subsection{Numerical consistency and mesh convergence}
 Table~\ref{tab:consistency_suite} reports eight checks covering matrix properties, reciprocal-space periodicity, rotational symmetry, acoustic limits, micro-inertia and energy transport. Closed-form Case-H harmonic fields and the sign convention of Appendix~\ref{app:energy_flux} are employed in the energy-flux check. The velocity obtained from the flux agrees with the group velocity of the central-difference branch in the directions and acoustic branches tested, with an error of $6.91\times10^{-10}.$ Appendix~\ref{app:numerical_checks} gives further diagnostics.
@@ -42,7 +42,7 @@ We investigate the convergence of the mesh at a point $\bmk=(0.31\pi/L,0.22\pi/L
 \begin{center}
 \begin{threeparttable}
 \tablebodyfont
-\caption{Numerical consistency checks. The energy-flux identity uses closed-form Case-H fields. Other checks assess the Bloch finite-element implementation.}
+\caption{Numerical discrepancies for the Bloch formulation and the homogeneous energy-flux identity. Except for the energy-flux calculation, the tabulated values are from the earlier numerical dataset.}
 \label{tab:consistency_suite}
 \input{tables/tab04_consistency_suite.tex}
 \end{threeparttable}
